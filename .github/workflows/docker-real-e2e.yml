@@ -146,6 +146,8 @@ jobs:
             api_key_env: MODEL_API_KEY
             api_mode: chat_completions
             context_length: 128000
+            reasoning_effort: low
+            reasoning_summary: auto
             max_output_tokens: 4096
           hermes:
             retry:
@@ -193,6 +195,8 @@ jobs:
             api_key_env: MODEL_API_KEY
             api_mode: chat_completions
             context_length: 128000
+            reasoning_effort: low
+            reasoning_summary: auto
             max_output_tokens: 4096
           hermes:
             retry:
@@ -238,6 +242,8 @@ jobs:
                 api_key_env: EVALUATOR_MODEL_API_KEY
                 api_mode: chat_completions
                 context_length: 128000
+                reasoning_effort: low
+                reasoning_summary: auto
                 max_output_tokens: 4096
               max_turns: 5
               timeout_seconds: 300
