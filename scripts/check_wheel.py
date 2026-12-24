@@ -86,7 +86,9 @@ def check_installed(source_root: Path) -> None:
     if not pkg_file.is_relative_to(prefix):
         raise AssertionError(f"blender_universe imported outside venv ({prefix}): {pkg_file}")
     if pkg_file.is_relative_to(repo_root):
-        raise AssertionError(f"blender_universe imported from source tree ({repo_root}): {pkg_file}")
+        raise AssertionError(
+            f"blender_universe imported from source tree ({repo_root}): {pkg_file}"
+        )
 
     root_res = resources.files("blender_universe")
     schema_rels = [
