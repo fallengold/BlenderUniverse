@@ -32,7 +32,7 @@ blendkit-clean = "blender_universe.blendkit.clean_cli:main"
 hermes-agent = { path = "externals/hermes-agent", editable = true }
 
 [dependency-groups]
-dev = ["pytest==9.0.2", "ruff==0.15.10", "ty==0.0.21"]
+dev = ["pytest==9.0.2", "pytest-asyncio>=1,<2", "ruff==0.15.10", "ty==0.0.21"]
 agent = [
   "casadi==3.8.0",
   "control==0.10.2",
