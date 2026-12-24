@@ -241,12 +241,15 @@ def benchmark_source_metadata(benchmark_root: Path) -> dict[str, str] | None:
 
 
 def _git_output(directory: Path, *arguments: str) -> str | None:
-    result = subprocess.run(
-        ["git", "-C", str(directory), *arguments],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(directory), *arguments],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError:
+        return None
     if result.returncode != 0:
         return None
     value = result.stdout.strip()
