@@ -117,16 +117,23 @@ Evaluate existing deliveries from a JSONL manifest (`{"task": "...", "submission
 The shared runtime image extends `blender-driver` and adds bundled fonts, `blender-universe`, `hermes-agent`, `/opt/agent-env`, and packaged skills. Build context is the repository root:
 
 ```bash
-docker build -t blender-driver:latest externals/blender-driver
+docker build \
+  --build-arg BASE_IMAGE=ubuntu:24.04 \
+  --build-arg UV_IMAGE=ghcr.io/astral-sh/uv:0.9.26 \
+  --build-arg DRIVER_UID="$(id -u)" \
+  --build-arg DRIVER_GID="$(id -g)" \
+  -t blender-driver:latest externals/blender-driver
 docker build -f docker/Dockerfile --build-arg DRIVER_IMAGE=blender-driver:latest -t blender-universe:latest .
 ```
 
-Run a single Harbor 1.4 source-format task across two isolated containers (Producer only mounts `environment/inputs/`; Verifier only mounts `submission.blend` and `tests/dataset/`):
+Run a single Harbor 1.4 source-format task across two isolated containers (Producer only mounts `environment/inputs/` and a minimal public `benchmark.yaml`; Verifier only mounts `submission.blend` and `tests/dataset/`). See [docs/HARBOR_AND_EVALUATION.md](docs/HARBOR_AND_EVALUATION.md) for the container-absolute paths required inside `producer.yaml` and `verifier.yaml`:
 
 ```bash
 IMAGE=blender-universe:latest \
-BLENDER_DIR=/path/to/blender \
-CONFIG=configs/blender-universe.yaml \
+BLENDER_DIR=/path/to/linux-blender \
+PRODUCER_CONFIG=/path/to/producer.yaml \
+VERIFIER_CONFIG=/path/to/verifier.yaml \
+SHM_SIZE=2g \
 docker/run-harbor-task.sh ../BlenderUniverse-v1-public/tasks/<task-id> /tmp/harbor-run
 ```
 

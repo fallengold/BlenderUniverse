@@ -37,8 +37,11 @@ Validation invariants enforced by `load_task()` and `validate-benchmark`:
 
 - **Native execution** enforces workspace-level isolation: `allocate_run_workspace()` copies only `environment/inputs/` into the Producer workspace (`input/task/`). It never reads or copies `tests/`, `rubrics/`, or `evaluation/`. Because a native agent runs with host user permissions, native mode is documented as trusted local execution.
 - **Container execution** (`docker/run-harbor-task.sh`) enforces OS-level mount isolation across two separate containers:
-  1. Producer container mounts only `environment/inputs/:ro`, `instruction.md:ro`, `task.toml:ro`, and a writable run directory.
+  1. Producer container mounts only `environment/inputs/:ro`, `instruction.md:ro`, `task.toml:ro`, a minimal public `benchmark.yaml` (`/config/public-benchmark.yaml:ro`), and a writable run directory.
   2. Verifier container mounts only `output/submission.blend:ro` and `tests/dataset/:ro`, and runs `blender-universe evaluate`.
+  - Pass separate `PRODUCER_CONFIG` (without an `evaluation:` block) and `VERIFIER_CONFIG` (with `evaluation:`).
+  - Use container-absolute paths inside both YAMLs: `runtime.python: /opt/blender-driver/.venv/bin/python`, `blender.project_dir: /opt/blender-driver`, `blender.executable: /opt/blender/blender`, `system_prompt.path: /opt/blender-universe/configs/prompts/{producer,artifact-evaluator}.md`, Producer `benchmark: /config/public-benchmark.yaml`, and Verifier `benchmark: /tests/dataset/benchmark.yaml`.
+  - `docker/run-harbor-task.sh` defaults to `SHM_SIZE=2g` (for Blender Driver checkpoints under `/dev/shm`), and supports optional `GPUS` and `DOCKER_NETWORK` overrides. Build `blender-driver` with `--build-arg DRIVER_UID=$(id -u) --build-arg DRIVER_GID=$(id -g)` so mounted output directories are writable by the container user.
 
 ## Independent Evaluator Protocol
 

@@ -84,6 +84,7 @@ WORKDIR /opt/blender-universe
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ ./src/
 COPY externals/hermes-agent/ ./externals/hermes-agent/
+COPY configs/prompts/ ./configs/prompts/
 COPY scripts/install_agent_skills.py ./scripts/install_agent_skills.py
 
 ENV UV_PYTHON_DOWNLOADS=never
@@ -98,6 +99,9 @@ RUN UV_PROJECT_ENVIRONMENT=/opt/blender-universe/.venv \
     && chown -R driver:driver /opt/blender-universe /opt/agent-env /opt/agent-skills
 
 ENV PATH=/opt/blender-universe/.venv/bin:/opt/blender-driver/.venv/bin:/opt/blender:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    HOME=/tmp \
+    UV_CACHE_DIR=/tmp/uv-cache \
+    XDG_CACHE_HOME=/tmp/.cache \
     PYTHONNOUSERSITE=1 \
     PYTHONPATH=
 
