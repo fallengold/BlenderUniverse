@@ -35,8 +35,3 @@ jobs:
 
       - name: Test
         run: uv run --no-sync pytest -q
-
-      - name: Show Hermes probe log on failure
-        if: failure()
-        run: |
-          find /tmp -name "producer.log" -maxdepth 4 -exec head -n 60 {} + 2>/dev/null || true
