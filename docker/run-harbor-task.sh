@@ -96,8 +96,15 @@ fi
 
 printf "[2/2] Separate Verifier container (submission + tests/dataset only)...\n"
 MANIFEST="$OUT_DIR/verifier/deliveries.jsonl"
+TASK_ID="$(basename "$TASK_DIR")"
+if [[ ! -d "$TASK_DIR/tests/dataset/tasks/$TASK_ID" ]]; then
+    mapfile -t _task_candidates < <(find "$TASK_DIR/tests/dataset/tasks" -mindepth 1 -maxdepth 1 -type d | sort)
+    if [[ ${#_task_candidates[@]} -eq 1 ]]; then
+        TASK_ID="$(basename "${_task_candidates[0]}")"
+    fi
+fi
 printf "{\"task\":\"/tests/dataset/tasks/%s\",\"submission\":\"/delivery/submission.blend\"}\n" \
-    "$(basename "$TASK_DIR")" > "$MANIFEST"
+    "$TASK_ID" > "$MANIFEST"
 
 docker run --rm \
     "${DOCKER_ARGS[@]}" \
