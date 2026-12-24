@@ -226,6 +226,9 @@ jobs:
               initial:
                 max_turns: 4
                 timeout_seconds: 300
+              repair:
+                max_turns: 2
+                timeout_seconds: 120
           evaluation:
             evaluator:
               _class_name: blender_universe.evaluators.agent.AgentRubricEvaluator
