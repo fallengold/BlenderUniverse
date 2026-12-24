@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Evaluation"
+  short_description: "Evaluate Blender evidence under a supplied Rubric"
+  default_prompt: "Use $blender-evaluation to inspect this Blender work and evaluate it under the supplied Rubric."

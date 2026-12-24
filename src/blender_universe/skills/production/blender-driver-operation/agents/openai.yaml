@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Driver Operation"
+  short_description: "Operate Blender reliably through the Driver contract"
+  default_prompt: "Use $blender-driver-operation to route Blender work through the existing Driver Environment with correct role, recovery, revision, Workspace, Desktop, and render-job semantics."

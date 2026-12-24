@@ -1,0 +1,89 @@
+name: Docker Harbor Smoke
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "docker/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/docker-harbor-smoke.yml"
+
+jobs:
+  docker-harbor-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout with submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
+
+      - name: Build blender-driver base image
+        run: |
+          docker build \
+            --build-arg BASE_IMAGE=ubuntu:24.04 \
+            --build-arg UV_IMAGE=ghcr.io/astral-sh/uv:0.9.26 \
+            -t blender-driver:ci \
+            externals/blender-driver
+
+      - name: Build blender-universe runtime image
+        run: |
+          docker build \
+            -f docker/Dockerfile \
+            --build-arg DRIVER_IMAGE=blender-driver:ci \
+            -t blender-universe:ci \
+            .
+
+      - name: Smoke check CLI, driver, blendkit, fonts, and agent-env
+        run: |
+          docker run --rm blender-universe:ci --help
+          docker run --rm --entrypoint blender-driver blender-universe:ci --help
+          docker run --rm --entrypoint blendkit-auth blender-universe:ci --help
+          docker run --rm --entrypoint blendkit-clean blender-universe:ci --help
+          docker run --rm --entrypoint fc-match blender-universe:ci "Source Han Sans SC"
+          docker run --rm --entrypoint /opt/agent-env/bin/python blender-universe:ci -c "import numpy, scipy, sympy"
+
+      - name: Two-container Harbor isolation smoke
+        run: |
+          mkdir -p /tmp/harbor_smoke/task/environment/inputs/resources \
+                   /tmp/harbor_smoke/task/tests/dataset/tasks/smoke \
+                   /tmp/harbor_smoke/producer /tmp/harbor_smoke/verifier
+          cat > /tmp/harbor_smoke/task/task.toml << 'TOML'
+          schema_version = "1.4"
+          artifacts = ["/workspace/output", "/workspace/work"]
+          [metadata]
+          source_task_id = "smoke"
+          [environment]
+          workdir = "/workspace"
+          [verifier]
+          environment_mode = "separate"
+          [verifier.environment]
+          workdir = "/workspace"
+          TOML
+          echo "Build a unit cube." > /tmp/harbor_smoke/task/instruction.md
+          echo "Build a unit cube." > /tmp/harbor_smoke/task/environment/inputs/task.md
+          cat > /tmp/harbor_smoke/task/environment/inputs/public-context.json << 'JSON'
+          {"id": "smoke", "instructions": "Build a unit cube.", "resources": []}
+          JSON
+          echo "SECRET_VERIFIER_TOKEN" > /tmp/harbor_smoke/task/tests/dataset/secret.txt
+
+          # Producer container must NOT see tests/dataset/secret.txt
+          docker run --rm \
+            -v /tmp/harbor_smoke/task/environment/inputs:/task/environment/inputs:ro \
+            -v /tmp/harbor_smoke/task/instruction.md:/task/instruction.md:ro \
+            -v /tmp/harbor_smoke/task/task.toml:/task/task.toml:ro \
+            -v /tmp/harbor_smoke/producer:/workspace/out \
+            --entrypoint blender-universe \
+            blender-universe:ci validate-task /task
+          docker run --rm \
+            -v /tmp/harbor_smoke/task/environment/inputs:/task/environment/inputs:ro \
+            --entrypoint python3 \
+            blender-universe:ci -c "import os, sys; sys.exit(1 if os.path.exists(\"/tests/dataset/secret.txt\") else 0)"
+
+          # Verifier container sees tests/dataset/secret.txt and NOT producer internals
+          docker run --rm \
+            -v /tmp/harbor_smoke/task/tests/dataset:/tests/dataset:ro \
+            --entrypoint python3 \
+            blender-universe:ci -c "from pathlib import Path; assert Path(\"/tests/dataset/secret.txt\").read_text().strip() == \"SECRET_VERIFIER_TOKEN\""

@@ -1,0 +1,5 @@
+name: single-task
+version: 1.0.0
+description: Preserve the initial task and compact execution history into recorded facts.
+provides_hooks:
+  - pre_api_request

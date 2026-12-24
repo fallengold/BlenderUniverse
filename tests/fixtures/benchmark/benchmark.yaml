@@ -1,0 +1,8 @@
+id: test-benchmark
+
+tasks:
+  root: tasks
+
+rubrics:
+  artifact: rubrics/artifact.rubric.yaml
+  process: rubrics/process.rubric.yaml

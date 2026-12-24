@@ -1,0 +1,16 @@
+# Optional asset services for agent.yaml or blender-universe.yaml (Hermes).
+# Replace private values and installed paths before use. Lists replace the base lists.
+blendkit:
+  client_binary: ../runtime/blendkit/bk_client
+  download_root: ../runtime/blendkit/downloads
+  auth_file: ../runtime/blendkit/auth.json
+  state_dir: ../runtime/blendkit/state
+  # Optional: names an environment variable in the Pipeline process.
+  # proxy_url_env: BLENDKIT_PROXY_URL
+workflow:
+  producer:
+    skills:
+      - skills/production/tool-contract-workspace
+      - skills/production/blender-blendkit-assets
+    skill_loading: preload
+    toolsets: [terminal, file, vision, blender, blendkit-assets]

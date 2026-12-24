@@ -1,0 +1,5 @@
+recursive-include src/blender_universe/contracts/schemas *.json
+recursive-include src/blender_universe/runners/hermes/trajectory_export *.yaml
+recursive-include src/blender_universe/skills *
+recursive-include src/blender_universe/static *.html
+global-exclude __pycache__ *.py[cod]

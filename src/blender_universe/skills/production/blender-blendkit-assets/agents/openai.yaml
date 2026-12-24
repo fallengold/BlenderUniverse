@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender Blendkit Assets"
+  short_description: "Retrieve and Append verified Blendkit assets safely"
+  default_prompt: "Use blender-blendkit-assets to search, inspect, retain, and Append the required Blender assets with bounded downloads and provenance."

@@ -1,0 +1,7 @@
+name: trajectory-export
+version: 1.0.0
+description: Write model-visible rollouts as canonical per-role Data Agent JSON.
+provides_hooks:
+  - pre_api_request
+  - post_api_request
+  - post_tool_call

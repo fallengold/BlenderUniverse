@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Blender Live</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101214;
+      --panel: #171a1e;
+      --panel-2: #1d2126;
+      --line: #30363d;
+      --muted: #9da6af;
+      --text: #edf0f2;
+      --cyan: #53c7c2;
+      --green: #72c47d;
+      --amber: #e0ad54;
+      --red: #e16d76;
+      --blue: #75a7e8;
+      --violet: #b19ae8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 0; }
+    body { min-width: 320px; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .topbar { min-height: 64px; padding: 10px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 14px; background: #14171a; }
+    .brand { min-width: 190px; }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 680; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .controls { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+    select, .icon-button { height: 36px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); }
+    select { width: min(420px, 42vw); padding: 0 32px 0 10px; }
+    .icon-button { width: 36px; display: grid; place-items: center; padding: 0; }
+    .icon-button:hover { border-color: #59636e; }
+    .live { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(114,196,125,.12); }
+    .dot.paused { background: var(--amber); box-shadow: none; }
+    .dot.error { background: var(--red); box-shadow: none; }
+    .stagebar { min-height: 50px; padding: 8px 18px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .stage { min-width: 108px; height: 32px; padding: 0 10px; border: 1px solid var(--line); color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 11px; border-radius: 5px; white-space: nowrap; }
+    .stage.done { border-color: #3b7250; color: var(--green); }
+    .stage.active { border-color: var(--cyan); color: var(--text); background: rgba(83,199,194,.08); }
+    .stage-arrow { color: #59616a; font-size: 12px; }
+    .workspace { height: calc(100vh - 114px); min-height: 480px; display: grid; grid-template-columns: 230px minmax(420px, 1fr) minmax(300px, 390px); }
+    .sidebar, .main, .inspector { min-width: 0; min-height: 0; }
+    .sidebar { border-right: 1px solid var(--line); background: #14171a; overflow-y: auto; overflow-anchor: none; }
+    .main { display: flex; flex-direction: column; }
+    .inspector { border-left: 1px solid var(--line); overflow-y: auto; background: #14171a; overflow-anchor: none; }
+    .section-title { padding: 14px 14px 8px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .metric-grid { padding: 0 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .metric { padding: 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+    .metric b { display: block; font-size: 18px; line-height: 1.15; }
+    .metric span { color: var(--muted); font-size: 10px; }
+    .role-button { width: calc(100% - 16px); min-height: 48px; margin: 0 8px 5px; border: 1px solid transparent; border-radius: 5px; background: transparent; text-align: left; padding: 7px 9px; }
+    .role-button:hover { background: var(--panel); }
+    .role-button.active { border-color: #4a6571; background: var(--panel-2); }
+    .role-label { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+    .role-meta { display: flex; gap: 8px; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .trajectory { padding: 7px 12px 12px; font-size: 11px; }
+    .trajectory code { color: var(--blue); font-size: 10px; overflow-wrap: anywhere; }
+    .toolbar { min-height: 50px; padding: 7px 12px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; }
+    .tabs { height: 34px; display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .tab { border: 0; border-radius: 4px; background: transparent; padding: 0 12px; color: var(--muted); font-size: 12px; }
+    .tab.active { color: var(--text); background: #313840; }
+    .toolbar-meta { margin-left: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .stream { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 60px; scrollbar-gutter: stable; overflow-anchor: none; }
+    .empty { min-height: 180px; display: grid; place-items: center; color: var(--muted); text-align: center; font-size: 13px; }
+    .message { margin-bottom: 9px; border-left: 3px solid #59616a; background: var(--panel); border-radius: 0 6px 6px 0; overflow: hidden; }
+    .message.user { border-color: var(--blue); }
+    .message.assistant { border-color: var(--cyan); }
+    .message.tool { border-color: var(--amber); }
+    .message-head { min-height: 32px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-bottom: 1px solid #292f35; font-size: 11px; }
+    .message-role { font-weight: 700; text-transform: uppercase; }
+    .message-time, .message-session { color: var(--muted); }
+    .message-body { padding: 9px 10px; font-size: 12px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    details { border-top: 1px solid #292f35; }
+    summary { padding: 8px 10px; cursor: pointer; color: var(--muted); font-size: 11px; }
+    summary:hover { color: var(--text); background: rgba(255,255,255,.025); }
+    .summary-row { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% - 8px); vertical-align: middle; }
+    .summary-meta { min-width: 0; overflow: hidden; color: #737d87; font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; text-overflow: ellipsis; white-space: nowrap; }
+    .reasoning summary { color: var(--violet); }
+    pre { margin: 0; padding: 10px; color: #d3d9df; background: #111315; font: 11px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 440px; overflow: auto; }
+    .json-code { color: #b8c1ca; tab-size: 2; }
+    .json-key { color: #82b6f4; }
+    .json-string { color: #8fd39a; }
+    .json-number { color: #e5b765; }
+    .json-literal { color: #c6a8ee; }
+    .call { margin: 8px 10px 10px; border: 1px solid #343a41; border-radius: 5px; background: #14171a; overflow: hidden; }
+    .call + .call { margin-top: -3px; }
+    .call-head { min-height: 34px; padding: 7px 9px; display: flex; align-items: center; gap: 9px; }
+    .call-kind { color: #7d8791; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+    .call-name { min-width: 0; color: var(--amber); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+    .call-id { margin-left: auto; max-width: 48%; color: #737d87; font: 9px ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .call details { border-top-color: #343a41; }
+    .tool-response summary { color: var(--amber); }
+    .audit-event { padding: 8px 10px; margin-bottom: 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+    .audit-head { display: flex; gap: 8px; font-size: 11px; }
+    .audit-name { color: var(--cyan); font-family: ui-monospace, monospace; }
+    .audit-time { color: var(--muted); margin-left: auto; }
+    .audit-data { margin-top: 5px; color: var(--muted); font: 10px/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .inspect-section { padding: 12px; border-bottom: 1px solid var(--line); }
+    .inspect-section h2 { margin: 0 0 9px; font-size: 12px; }
+    .preview { width: 140px; height: 90px; max-width: 100%; margin: 0 auto; background: #090a0b; border: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+    .preview img { display: block; width: auto; height: auto; max-width: 140px; max-height: 90px; object-fit: contain; }
+    .preview span { color: var(--muted); font-size: 11px; }
+    .artifact-strip { margin-top: 7px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .artifact-thumb { aspect-ratio: 1; padding: 0; border: 1px solid var(--line); background: #090a0b; border-radius: 3px; overflow: hidden; }
+    .artifact-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .score-row, .gate-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 5px 0; border-bottom: 1px solid #292f35; font-size: 11px; }
+    .score-row span:first-child, .gate-row span:first-child { overflow-wrap: anywhere; color: var(--muted); }
+    .evaluation-group { margin-top: 10px; color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .evaluation-detail { padding: 5px 0 8px; border-bottom: 1px solid #292f35; color: #c8ced4; font-size: 10px; line-height: 1.45; }
+    .evaluation-evidence { margin: 5px 0 0; padding-left: 16px; color: var(--muted); }
+    .evaluation-evidence li + li { margin-top: 3px; }
+    .pass { color: var(--green); }
+    .fail { color: var(--red); }
+    .finding { padding: 7px 0; border-bottom: 1px solid #292f35; font-size: 11px; line-height: 1.4; }
+    .finding small { color: var(--amber); text-transform: uppercase; }
+    .console-select { width: 100%; margin-bottom: 7px; }
+    .error-banner { display: none; padding: 8px 12px; color: #ffd6d9; background: #4b2428; font-size: 12px; }
+    @media (max-width: 1050px) {
+      .workspace { height: auto; grid-template-columns: 205px minmax(400px, 1fr); }
+      .main { height: calc(100vh - 114px); min-height: 560px; }
+      .inspector { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-left: 0; border-top: 1px solid var(--line); }
+      .inspect-section { border-right: 1px solid var(--line); }
+    }
+    @media (max-width: 700px) {
+      .topbar { align-items: flex-start; flex-wrap: wrap; }
+      .brand { min-width: 0; }
+      .controls { width: 100%; margin-left: 0; }
+      .controls select { flex: 1; width: auto; min-width: 0; }
+      .live span:last-child { display: none; }
+      .workspace { height: auto; min-height: calc(100vh - 164px); display: block; }
+      .sidebar { border-right: 0; border-bottom: 1px solid var(--line); max-height: 230px; }
+      .main { height: calc(100vh - 250px); min-height: 500px; }
+      .inspector { display: block; }
+      .preview { width: 140px; height: 90px; }
+      .stagebar { padding-left: 10px; }
+      .toolbar-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><h1>Hermes Blender Live</h1><p>Read-only trajectory inspector</p></div>
+    <div class="controls">
+      <select id="runSelect" aria-label="Run"></select>
+      <div class="live"><span id="liveDot" class="dot"></span><span id="liveText">Live · 1s</span></div>
+      <button id="pauseButton" class="icon-button" title="Pause live updates" aria-label="Pause live updates">Ⅱ</button>
+      <button id="refreshButton" class="icon-button" title="Refresh now" aria-label="Refresh now">↻</button>
+    </div>
+  </header>
+  <div id="stagebar" class="stagebar"></div>
+  <div id="errorBanner" class="error-banner"></div>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="section-title">Telemetry</div>
+      <div id="metrics" class="metric-grid"></div>
+      <div class="section-title">Roles & sessions</div>
+      <div id="roles"></div>
+      <div class="section-title">Canonical trajectory</div>
+      <div id="trajectory" class="trajectory"></div>
+    </aside>
+    <main class="main">
+      <div class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="messages">Messages</button>
+          <button class="tab" data-tab="driver">Driver</button>
+          <button class="tab" data-tab="console">Console</button>
+        </div>
+        <span id="toolbarMeta" class="toolbar-meta"></span>
+      </div>
+      <div id="stream" class="stream"></div>
+    </main>
+    <aside class="inspector">
+      <section class="inspect-section"><h2>Latest visual artifact</h2><div id="preview"></div><div id="artifacts" class="artifact-strip"></div></section>
+      <section class="inspect-section"><h2>Evaluation</h2><div id="evaluation"></div></section>
+      <section class="inspect-section"><h2>Critique</h2><div id="critique"></div></section>
+    </aside>
+  </div>
+  <script>
+    const state = { run: '', data: null, role: 'producer', tab: 'messages', paused: false, atBottom: true, console: '', openDetails: new Set(), detailScroll: new Map() };
+    const el = id => document.getElementById(id);
+    const escapeHtml = value => String(value ?? '').replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+    const fmtTime = value => { if (!value) return ''; const date = typeof value === 'number' ? new Date(value * 1000) : new Date(value); return Number.isNaN(date.valueOf()) ? String(value) : date.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'}); };
+    const parseJSON = value => {
+      if (typeof value !== 'string') return { parsed: true, value };
+      try { return { parsed: true, value: JSON.parse(value) }; }
+      catch (_) { return { parsed: false, value }; }
+    };
+    const pretty = value => { const result = parseJSON(value); return result.parsed ? JSON.stringify(result.value, null, 2) : String(result.value ?? ''); };
+    const jsonHtml = value => {
+      const text = pretty(value);
+      const token = /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"\s*:)|("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*")|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g;
+      let output = '', cursor = 0;
+      for (const match of text.matchAll(token)) {
+        output += escapeHtml(text.slice(cursor, match.index));
+        const css = match[1] ? 'json-key' : match[2] ? 'json-string' : match[3] ? 'json-literal' : 'json-number';
+        output += `<span class="${css}">${escapeHtml(match[0])}</span>`;
+        cursor = match.index + match[0].length;
+      }
+      return output + escapeHtml(text.slice(cursor));
+    };
+    const codeBlock = value => `<pre class="json-code">${jsonHtml(value)}</pre>`;
+    const detailKey = (...parts) => parts.map(part => String(part ?? '')).join('::');
+    const label = value => String(value ?? '').replaceAll('_', ' ');
+    const stages = ['workspace_allocated','driver_ready','producer_running','producer_complete','critique_running','critique_complete','artifact_evaluation_running','artifact_evaluation_complete','complete'];
+
+    async function fetchJSON(url) { const response = await fetch(url, {cache:'no-store'}); if (!response.ok) throw new Error(`${response.status} ${await response.text()}`); return response.json(); }
+    async function refreshRuns() {
+      const payload = await fetchJSON('/api/runs');
+      const select = el('runSelect');
+      const previous = state.run;
+      select.innerHTML = payload.runs.map(run => `<option value="${escapeHtml(run.key)}">${escapeHtml(run.task_id)} · ${escapeHtml(run.run_id)} · ${escapeHtml(run.status)}</option>`).join('');
+      if (payload.runs.length === 0) { select.innerHTML = '<option>No runs found</option>'; state.run = ''; return; }
+      state.run = payload.runs.some(run => run.key === previous) ? previous : payload.runs[0].key;
+      select.value = state.run;
+    }
+    async function refresh() {
+      if (state.paused || !state.run) return;
+      try {
+        state.data = await fetchJSON(`/api/snapshot?run=${encodeURIComponent(state.run)}`);
+        render();
+        el('liveDot').className = 'dot'; el('liveText').textContent = `Live · ${new Date().toLocaleTimeString()}`; el('errorBanner').style.display = 'none';
+      } catch (error) {
+        el('liveDot').className = 'dot error'; el('liveText').textContent = 'Read error'; el('errorBanner').textContent = error.message; el('errorBanner').style.display = 'block';
+      }
+    }
+    function renderStages() {
+      const current = state.data.state.stage || 'unknown'; const index = stages.indexOf(current);
+      el('stagebar').innerHTML = stages.map((stage, i) => `${i ? '<span class="stage-arrow">›</span>' : ''}<div class="stage ${i < index || current === 'complete' ? 'done' : ''} ${stage === current ? 'active' : ''}">${escapeHtml(label(stage))}</div>`).join('');
+    }
+    function renderMetrics() {
+      const c = state.data.counts;
+      el('metrics').innerHTML = [['Messages',c.messages],['Reasoning',c.reasoning],['Tool calls',c.tool_calls],['Driver',c.audit_events]].map(([name,value]) => `<div class="metric"><b>${value}</b><span>${name}</span></div>`).join('');
+    }
+    function renderRoles() {
+      const roles = state.data.roles;
+      if (!roles.some(role => role.key === state.role) && roles.length) state.role = roles[0].key;
+      el('roles').innerHTML = roles.map(role => `<button class="role-button ${role.key === state.role ? 'active' : ''}" data-role="${escapeHtml(role.key)}"><span class="role-label">${escapeHtml(role.label)}</span><span class="role-meta"><span>${role.sessions.length} segment${role.sessions.length === 1 ? '' : 's'}</span><span>${role.messages.length} messages</span>${role.error ? '<span class="fail">read error</span>' : ''}</span></button>`).join('') || '<div class="empty">Waiting for a role session</div>';
+      document.querySelectorAll('[data-role]').forEach(button => button.onclick = () => { state.role = button.dataset.role; render(); });
+      el('trajectory').innerHTML = '<code>trajectories/&lt;role&gt;.json</code>';
+    }
+    function renderMessages() {
+      const role = state.data.roles.find(item => item.key === state.role);
+      if (!role || !role.messages.length) return '<div class="empty">Waiting for persisted messages</div>';
+      return role.messages.map((message, messageIndex) => {
+        const messageKey = detailKey(state.run, state.role, message.session_id, message.id ?? messageIndex);
+        const calls = message.tool_calls.map((call, callIndex) => {
+          const key = detailKey(messageKey, 'call', call.id ?? callIndex, 'arguments');
+          const id = call.id ? `<code class="call-id" title="${escapeHtml(call.id)}">${escapeHtml(call.id)}</code>` : '';
+          return `<div class="call"><div class="call-head"><span class="call-kind">Tool call</span><span class="call-name">${escapeHtml(call.name || 'unknown')}</span>${id}</div><details data-detail-key="${escapeHtml(key)}"><summary><span class="summary-row"><span>Arguments</span><span class="summary-meta">JSON</span></span></summary>${codeBlock(call.arguments)}</details></div>`;
+        }).join('');
+        const reasoningKey = detailKey(messageKey, 'reasoning');
+        const reasoning = message.reasoning ? `<details class="reasoning" data-detail-key="${escapeHtml(reasoningKey)}"><summary><span class="summary-row"><span>Model reasoning · upstream-provided</span><span class="summary-meta">text</span></span></summary><pre>${escapeHtml(pretty(message.reasoning))}</pre></details>` : '';
+        const toolMeta = message.tool_name ? ` · ${escapeHtml(message.tool_name)}` : '';
+        const callMeta = message.tool_call_id ? `<span class="message-session" title="${escapeHtml(message.tool_call_id)}">${escapeHtml(message.tool_call_id)}</span>` : '';
+        const responseKey = detailKey(messageKey, 'response');
+        const response = message.role === 'tool' && message.text
+          ? `<details class="tool-response" data-detail-key="${escapeHtml(responseKey)}"><summary><span class="summary-row"><span>Response</span><span class="summary-meta">${parseJSON(message.text).parsed ? 'JSON' : 'text'}</span></span></summary>${codeBlock(message.text)}</details>`
+          : message.text ? `<div class="message-body">${escapeHtml(message.text)}</div>` : '';
+        return `<article class="message ${escapeHtml(message.role)}"><div class="message-head"><span class="message-role">${escapeHtml(message.role)}${toolMeta}</span><span class="message-session">session ${message.session_ordinal}</span>${callMeta}<span class="message-time">${escapeHtml(fmtTime(message.timestamp))}</span></div>${response}${reasoning}${calls}</article>`;
+      }).join('');
+    }
+    function renderAudit() {
+      const events = state.data.audit;
+      if (!events.length) return '<div class="empty">Waiting for Driver audit events</div>';
+      return events.map(event => { const rest = {...event}; delete rest.event; delete rest.timestamp; delete rest.schema; return `<div class="audit-event"><div class="audit-head"><span class="audit-name">${escapeHtml(event.event || 'event')}</span><span class="audit-time">${escapeHtml(fmtTime(event.timestamp))}</span></div><div class="audit-data">${escapeHtml(pretty(rest))}</div></div>`; }).join('');
+    }
+    function renderConsole() {
+      const consoles = state.data.consoles;
+      if (!consoles.length) return '<div class="empty">No console logs yet</div>';
+      if (!consoles.some(item => item.key === state.console)) state.console = consoles[0].key;
+      const selected = consoles.find(item => item.key === state.console);
+      return `<select id="consoleSelect" class="console-select">${consoles.map(item => `<option value="${escapeHtml(item.key)}" ${item.key === state.console ? 'selected' : ''}>${escapeHtml(label(item.key))} · ${item.size} bytes</option>`).join('')}</select><pre>${escapeHtml(selected?.text || '')}</pre>`;
+    }
+    function rememberDetailState(stream) {
+      stream.querySelectorAll('details[data-detail-key]').forEach(detail => {
+        const key = detail.dataset.detailKey;
+        if (detail.open) state.openDetails.add(key);
+        else state.openDetails.delete(key);
+        const content = detail.querySelector('pre');
+        if (content) state.detailScroll.set(key, { top: content.scrollTop, left: content.scrollLeft });
+      });
+    }
+    function restoreDetailState(stream) {
+      stream.querySelectorAll('details[data-detail-key]').forEach(detail => {
+        const key = detail.dataset.detailKey;
+        detail.open = state.openDetails.has(key);
+        const content = detail.querySelector('pre');
+        const scroll = state.detailScroll.get(key);
+        if (content && scroll) {
+          content.scrollTop = scroll.top;
+          content.scrollLeft = scroll.left;
+        }
+        detail.addEventListener('toggle', () => {
+          if (detail.open) state.openDetails.add(key);
+          else state.openDetails.delete(key);
+        });
+        if (content) content.addEventListener('scroll', () => {
+          state.detailScroll.set(key, { top: content.scrollTop, left: content.scrollLeft });
+        }, {passive: true});
+      });
+    }
+    function renderStream() {
+      const stream = el('stream');
+      rememberDetailState(stream);
+      stream.innerHTML = state.tab === 'messages' ? renderMessages() : state.tab === 'driver' ? renderAudit() : renderConsole();
+      restoreDetailState(stream);
+      const role = state.data.roles.find(item => item.key === state.role); el('toolbarMeta').textContent = state.tab === 'messages' && role ? `${role.label} · ${role.sessions.length} segment(s)` : `${state.data.state.status || 'unknown'} · ${state.data.state.disposition || 'pending'}`;
+      if (state.tab === 'console') { const select = el('consoleSelect'); if (select) select.onchange = () => { state.console = select.value; renderStream(); }; }
+    }
+    const scrollers = () => [el('stream'), document.querySelector('.sidebar'), document.querySelector('.inspector')].filter(Boolean);
+    const captureScroll = () => scrollers().map(node => [node, node.scrollTop]);
+    const restoreScroll = saved => { for (const [node, top] of saved) node.scrollTop = top; };
+    function renderArtifacts() {
+      const items = state.data.artifacts; const preview = el('preview');
+      preview.innerHTML = items.length ? `<img src="${escapeHtml(items[0].url)}" alt="Latest Blender artifact">` : '<span>No image artifact yet</span>';
+      el('artifacts').innerHTML = items.slice(0, 8).map(item => `<button class="artifact-thumb" title="${escapeHtml(item.path)}"><img src="${escapeHtml(item.url)}" alt="${escapeHtml(item.name)}"></button>`).join('');
+      document.querySelectorAll('.artifact-thumb').forEach((button, i) => button.onclick = () => { preview.innerHTML = `<img src="${escapeHtml(items[i].url)}" alt="${escapeHtml(items[i].name)}">`; });
+    }
+    function evaluationBlock(name, document) {
+      if (!document) return '';
+      document = {...document, ...(document.details?.assessment || {})};
+      const dimensions = document.dimensions || {}; const rules = document.rule_results || {}; const findings = document.findings || [];
+      const evidence = items => items?.length ? `<ul class="evaluation-evidence">${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : '';
+      const summary = `${document.outcome != null ? `<div class="gate-row"><span>outcome</span><b class="${document.outcome === 'accepted' ? 'pass' : 'fail'}">${escapeHtml(String(document.outcome).toUpperCase())}</b></div>` : ''}${document.weighted_score !== undefined ? `<div class="score-row"><span>weighted score</span><b>${escapeHtml(document.weighted_score)}</b></div>` : ''}${document.confidence !== undefined ? `<div class="score-row"><span>confidence</span><b>${escapeHtml(document.confidence)}</b></div>` : ''}`;
+      const dimensionRows = Object.entries(dimensions).map(([key,value]) => `<div class="score-row"><span>${escapeHtml(label(key))}</span><b>${escapeHtml(value.score)}</b></div><div class="evaluation-detail">${escapeHtml(value.reason ?? value.rationale ?? '')}${evidence(value.evidence)}</div>`).join('');
+      const ruleRows = Object.entries(rules).map(([key,value]) => {
+        const score = value.score;
+        const verdict = score !== undefined ? `${score}/2 · ${['NOT MET', 'PARTIALLY MET', 'FULLY MET'][score]}` : value.passed ? 'PASS' : 'FAIL';
+        const tone = score !== undefined ? score === 2 ? 'pass' : score === 0 ? 'fail' : '' : value.passed ? 'pass' : 'fail';
+        return `<div class="gate-row"><span>${escapeHtml(label(key))}</span><b class="${tone}">${escapeHtml(verdict)}</b></div><div class="evaluation-detail">${escapeHtml(value.reason ?? '')}${evidence(value.evidence)}</div>`;
+      }).join('');
+      const findingRows = findings.map(finding => `<div class="finding"><small>${escapeHtml(finding.severity)}</small><div>${escapeHtml(finding.summary)}</div>${evidence(finding.evidence)}</div>`).join('');
+      const metrics = Object.entries(document.metrics || {}).map(([key, value]) => `<div class="score-row"><span>${escapeHtml(key)}</span><b>${value === null ? 'Not measured' : escapeHtml(value)}</b></div>`).join('');
+      const status = document.status ? `<div class="gate-row"><span>Evaluation status</span><b>${escapeHtml(document.status)}</b></div>` : '';
+      const error = document.error ? `<p>${escapeHtml(document.error)}</p>` : '';
+      return `<h2>${escapeHtml(label(name))}</h2>${status}${error}${metrics}${summary}${dimensionRows ? `<div class="evaluation-group">Dimensions</div>${dimensionRows}` : ''}${ruleRows ? `<div class="evaluation-group">Rules</div>${ruleRows}` : ''}${findingRows ? `<div class="evaluation-group">Findings</div>${findingRows}` : ''}`;
+    }
+    function renderEvaluation() {
+      const values = Object.entries(state.data.evaluation); el('evaluation').innerHTML = values.map(([name,doc]) => evaluationBlock(name, doc)).join('') || '<span class="role-meta">Evaluation has not completed.</span>';
+      const critique = state.data.critique; el('critique').innerHTML = critique.map((doc, i) => `<div class="gate-row"><span>round ${i + 1}</span><b class="${doc.satisfied ? 'pass' : 'fail'}">${doc.satisfied ? 'SATISFIED' : 'REVISE'}</b></div>${doc.feedback ? `<div class="finding">${escapeHtml(doc.feedback)}</div>` : ''}`).join('') || '<span class="role-meta">No critique verdict yet.</span>';
+    }
+    function render() {
+      if (!state.data) return;
+      const stream = el('stream');
+      const wasAtBottom = stream.scrollHeight - stream.scrollTop - stream.clientHeight < 80;
+      const saved = captureScroll();
+      renderStages(); renderMetrics(); renderRoles(); renderStream(); renderArtifacts(); renderEvaluation();
+      restoreScroll(saved);
+      if (wasAtBottom) stream.scrollTop = stream.scrollHeight;
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(button => button.onclick = () => { state.tab = button.dataset.tab; document.querySelectorAll('[data-tab]').forEach(item => item.classList.toggle('active', item === button)); renderStream(); });
+    el('runSelect').onchange = async event => { state.run = event.target.value; state.role = 'producer'; await refresh(); };
+    el('pauseButton').onclick = () => { state.paused = !state.paused; el('pauseButton').textContent = state.paused ? '▶' : 'Ⅱ'; el('pauseButton').title = state.paused ? 'Resume live updates' : 'Pause live updates'; el('liveDot').className = state.paused ? 'dot paused' : 'dot'; el('liveText').textContent = state.paused ? 'Paused' : 'Live · 1s'; if (!state.paused) refresh(); };
+    el('refreshButton').onclick = () => { const paused = state.paused; state.paused = false; refresh().finally(() => state.paused = paused); };
+    (async () => { try { await refreshRuns(); await refresh(); setInterval(refresh, 1000); setInterval(refreshRuns, 5000); } catch (error) { el('errorBanner').textContent = error.message; el('errorBanner').style.display = 'block'; el('liveDot').className = 'dot error'; } })();
+  </script>
+</body>
+</html>

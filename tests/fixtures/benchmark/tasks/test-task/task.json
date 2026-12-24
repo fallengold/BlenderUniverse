@@ -1,0 +1,18 @@
+{
+  "id": "test-task",
+  "title": "Test Task",
+  "subject": "test",
+  "scale": "single_object",
+  "difficulty": 1,
+  "capabilities": {
+    "primary": ["A"],
+    "secondary": ["D", "F"]
+  },
+  "resources": [],
+  "rules": [
+    {
+      "id": "complete",
+      "statement": "The requested object is complete."
+    }
+  ]
+}

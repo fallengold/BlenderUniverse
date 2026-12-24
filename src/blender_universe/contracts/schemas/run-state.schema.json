@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blender-universe-controller-run/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "task_id", "run_id", "status", "stage", "started_at",
+    "updated_at", "cleanup_errors"
+  ],
+  "properties": {
+    "schema": {"const": "blender-universe-controller-run/v1"},
+    "task_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "environment_id": {"type": ["string", "null"]},
+    "status": {"enum": ["running", "complete", "failed", "cancelled"]},
+    "stage": {"type": "string", "minLength": 1},
+    "disposition": {"type": ["string", "null"]},
+    "critique_limit_reached": {"type": "boolean"},
+    "started_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "failure": {"type": ["object", "null"]},
+    "cleanup_errors": {"type": "array", "items": {"type": "string"}}
+  }
+}

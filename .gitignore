@@ -1,0 +1,28 @@
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+runs/
+workspaces/
+runtime/
+__pycache__/
+*.egg-info/
+*.pyc
+
+# Generated deliveries and local tool caches; retain source/config/manifests.
+/datasets/
+/.uv-cache-local/
+/.ty_cache/
+/.coverage
+/htmlcov/
+/codex_logs/
+
+# Local credentials and inspection artifacts.
+/token
+/deliverables/
+/training-curves/
+/static_v1-cot-samples*.md
+/configs/astra-sfa-dynamic.yaml
+
+# Durable rewrite source is tracked; run outputs and environments are local.

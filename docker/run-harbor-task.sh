@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Runs one Harbor 1.4 source-format task across two isolated containers using
+# the shared blender-universe image:
+#   1. Producer container: mounts ONLY environment/inputs (read-only) + writable workspace.
+#      Never mounts tests/, evaluation/, or rubrics/.
+#   2. Verifier container: mounts ONLY the produced submission.blend (read-only) +
+#      tests/dataset (read-only), then runs `blender-universe evaluate`.
+#
+# Usage:
+#   IMAGE=blender-universe:latest \
+#   BLENDER_DIR=/path/to/blender \
+#   CONFIG=/path/to/config.yaml \
+#   docker/run-harbor-task.sh /path/to/tasks/<task_id> /path/to/out_dir
+
+if [[ $# -ne 2 ]]; then
+    printf "usage: %s TASK_DIR OUT_DIR\n" "$0" >&2
+    exit 2
+fi
+
+TASK_DIR="$(realpath "$1")"
+OUT_DIR="$(realpath -m "$2")"
+IMAGE="${IMAGE:-blender-universe:latest}"
+CONFIG="${CONFIG:?set CONFIG to a runtime YAML file}"
+CONFIG="$(realpath "$CONFIG")"
+BLENDER_DIR="${BLENDER_DIR:-}"
+DOCKER_ARGS=()
+
+if [[ ! -d "$TASK_DIR/environment/inputs" ]]; then
+    printf "missing Harbor public inputs: %s/environment/inputs\n" "$TASK_DIR" >&2
+    exit 2
+fi
+if [[ -n "$BLENDER_DIR" ]]; then
+    BLENDER_DIR="$(realpath "$BLENDER_DIR")"
+    DOCKER_ARGS+=(-v "$BLENDER_DIR:/opt/blender:ro")
+fi
+
+mkdir -p "$OUT_DIR/producer" "$OUT_DIR/verifier"
+
+printf "[1/2] Producer container (public inputs only)...\n"
+docker run --rm \
+    "${DOCKER_ARGS[@]}" \
+    -v "$CONFIG:/config/runtime.yaml:ro" \
+    -v "$TASK_DIR/environment/inputs:/task/environment/inputs:ro" \
+    -v "$TASK_DIR/instruction.md:/task/instruction.md:ro" \
+    -v "$TASK_DIR/task.toml:/task/task.toml:ro" \
+    -v "$OUT_DIR/producer:/workspace/runs" \
+    -e MODEL_API_KEY="${MODEL_API_KEY:-}" \
+    "$IMAGE" run --config /config/runtime.yaml --run-root /workspace/runs /task
+
+if [[ ! -d "$TASK_DIR/tests/dataset" ]]; then
+    printf "no tests/dataset under %s; skipping verifier stage\n" "$TASK_DIR" >&2
+    exit 0
+fi
+
+SUBMISSION="$(find "$OUT_DIR/producer" -name submission.blend | head -n 1 || true)"
+if [[ -z "$SUBMISSION" ]]; then
+    printf "no submission.blend produced under %s/producer\n" "$OUT_DIR" >&2
+    exit 1
+fi
+
+printf "[2/2] Separate Verifier container (submission + tests/dataset only)...\n"
+MANIFEST="$OUT_DIR/verifier/deliveries.jsonl"
+printf "{\"task\":\"/tests/dataset/tasks/%s\",\"submission\":\"/delivery/submission.blend\"}\n" \
+    "$(basename "$TASK_DIR")" > "$MANIFEST"
+
+docker run --rm \
+    "${DOCKER_ARGS[@]}" \
+    -v "$CONFIG:/config/runtime.yaml:ro" \
+    -v "$TASK_DIR/tests/dataset:/tests/dataset:ro" \
+    -v "$SUBMISSION:/delivery/submission.blend:ro" \
+    -v "$OUT_DIR/verifier:/workspace/eval" \
+    -e MODEL_API_KEY="${MODEL_API_KEY:-}" \
+    -e EVALUATOR_MODEL_API_KEY="${EVALUATOR_MODEL_API_KEY:-}" \
+    "$IMAGE" evaluate --config /config/runtime.yaml \
+    --inputs /workspace/eval/deliveries.jsonl \
+    --output-dir /workspace/eval/results

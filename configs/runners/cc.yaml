@@ -1,0 +1,7 @@
+# Edit model endpoints and installation paths before running.
+agent_runtime: cc
+cc:
+  retry:
+    attempts: 10
+    base_delay_seconds: 15
+    max_delay_seconds: 300

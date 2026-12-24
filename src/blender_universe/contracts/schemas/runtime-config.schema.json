@@ -1,0 +1,254 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "blender-universe-runtime-config/v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "benchmark", "runtime", "model", "hermes", "blender", "workflow"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "benchmark": {"type": "string", "minLength": 1},
+    "runtime": {
+      "type": "object", "additionalProperties": false,
+      "required": ["uv", "python"],
+      "properties": {
+        "uv": {"type": "string", "minLength": 1},
+        "python": {"type": "string", "minLength": 1},
+        "run_root": {"type": "string", "minLength": 1},
+        "archive_root": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "model": {
+      "$ref": "#/$defs/model"
+    },
+    "hermes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["retry"],
+      "properties": {
+        "retry": {
+          "type": "object", "additionalProperties": false,
+          "required": ["attempts", "base_delay_seconds", "max_delay_seconds"],
+          "properties": {
+            "attempts": {"type": "integer", "minimum": 1},
+            "base_delay_seconds": {"type": "number", "exclusiveMinimum": 0},
+            "max_delay_seconds": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "environment": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+          "additionalProperties": {"type": "string"},
+          "default": {
+            "HERMES_CODEX_EVENT_STALE_TIMEOUT_SECONDS": "600",
+            "HERMES_CODEX_TTFB_TIMEOUT_SECONDS": "600",
+            "HERMES_STREAM_READ_TIMEOUT": "600"
+          }
+        },
+        "customized_terminal_tool_environment": {
+          "type": "object",
+          "propertyNames": {"pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+          "additionalProperties": {"type": "string"},
+          "default": {}
+        },
+        "request_timeout_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "stale_timeout_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "custom_prompt_cache_policy": {"enum": ["session", null]},
+        "compression": {"$ref": "#/$defs/compression"},
+        "context_engine": {"enum": ["default", "customized_3dagent", "compressor", "single-task"], "default": "default"}
+      }
+    },
+    "blender": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project_dir", "executable", "display_size", "render_policy"],
+      "properties": {
+        "project_dir": {"type": "string", "minLength": 1},
+        "executable": {"type": "string", "minLength": 1},
+        "display_size": {
+          "type": "array",
+          "prefixItems": [
+            {"type": "integer", "minimum": 640, "maximum": 7680},
+            {"type": "integer", "minimum": 480, "maximum": 4320}
+          ],
+          "minItems": 2, "maxItems": 2
+        },
+        "render_policy": {"enum": ["any", "cycles_only"]},
+        "code_error_recovery": {"enum": ["document", "none"], "default": "document"},
+        "command_timeout_seconds": {"type": "integer", "minimum": 60, "default": 900}
+      }
+    },
+    "blendkit": {
+      "type": "object", "additionalProperties": false,
+      "required": ["client_binary", "download_root", "auth_file", "state_dir"],
+      "properties": {
+        "client_binary": {"type": "string", "minLength": 1},
+        "download_root": {"type": "string", "minLength": 1},
+        "auth_file": {"type": "string", "minLength": 1},
+        "state_dir": {"type": "string", "minLength": 1},
+        "proxy_url_env": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evaluator": {"type": ["object", "null"]},
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 300
+        },
+        "device": {
+          "enum": [
+            "cpu",
+            "cuda"
+          ],
+          "default": "cpu"
+        }
+      }
+    },
+    "agent_runtime": {"type": "string", "enum": ["hermes", "codex", "openclaw", "cc"], "default": "hermes",
+      "description": "AgentRunner adapter that owns the runtime integration (ADR 0004)."},
+    "invocation_retry_attempts": {"type": "integer", "minimum": 1, "default": 1,
+      "description": "Controller-level retry budget for one harness invocation; defaults to a single attempt."},
+    "invocation_retry_base_delay_seconds": {"type": "number", "exclusiveMinimum": 0, "default": 30},
+    "invocation_retry_max_delay_seconds": {"type": "number", "exclusiveMinimum": 0, "default": 300},
+    "openclaw": {
+      "type": "object", "additionalProperties": false,
+      "required": ["retry"],
+      "properties": {
+        "image_max_dimension_px": {"type": "integer", "minimum": 1,
+          "description": "Native tool-image maximum dimension; leaves images in history."},
+        "context_tokens": {"type": "integer", "minimum": 1,
+          "description": "Effective native compaction window; provider context metadata remains unchanged."},
+        "retry": {
+          "type": "object", "additionalProperties": false,
+          "required": ["attempts", "base_delay_seconds", "max_delay_seconds"],
+          "properties": {
+            "attempts": {"type": "integer", "minimum": 1},
+            "base_delay_seconds": {"type": "number", "exclusiveMinimum": 0},
+            "max_delay_seconds": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "cc": {
+      "type": "object", "additionalProperties": false,
+      "required": ["retry"],
+      "properties": {
+        "retry": {
+          "type": "object", "additionalProperties": false,
+          "required": ["attempts", "base_delay_seconds", "max_delay_seconds"],
+          "properties": {
+            "attempts": {"type": "integer", "minimum": 1},
+            "base_delay_seconds": {"type": "number", "exclusiveMinimum": 0},
+            "max_delay_seconds": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "codex": {
+      "type": "object", "additionalProperties": false,
+      "required": ["retry"],
+      "properties": {
+        "retry": {
+          "type": "object", "additionalProperties": false,
+          "required": ["attempts", "base_delay_seconds", "max_delay_seconds"],
+          "properties": {
+            "attempts": {"type": "integer", "minimum": 1},
+            "base_delay_seconds": {"type": "number", "exclusiveMinimum": 0},
+            "max_delay_seconds": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "workflow": {
+      "type": "object", "additionalProperties": false, "required": ["producer"],
+      "properties": {
+        "producer": {"$ref": "#/$defs/producerStage"},
+        "critique": {"$ref": "#/$defs/critiqueStage"}
+      }
+    }
+  },
+  "$defs": {
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "base_url", "api_key_env", "api_mode", "context_length", "reasoning_effort", "reasoning_summary"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "base_url": {"type": "string", "minLength": 1},
+        "api_key_env": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "api_mode": {"enum": ["chat_completions", "codex_responses", "anthropic_messages"]},
+        "context_length": {"type": "integer", "minimum": 64000},
+        "max_output_tokens": {"type": "integer", "minimum": 1},
+        "reasoning_effort": {"enum": ["none", "low", "medium", "high", "xhigh", "max"]},
+        "reasoning_summary": {"enum": ["off", "auto"]},
+        "preserve_reasoning": {"type": "boolean", "default": false},
+        "temperature": {"type": "number", "minimum": 0, "maximum": 2},
+        "top_p": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "top_k": {"type": "integer", "minimum": -1},
+        "repetition_penalty": {"type": "number", "minimum": 1},
+        "extra_body": {"type": "object", "default": {}}
+      }
+    },
+    "systemPrompt": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1, "pattern": "\\.md$"}
+      },
+      "oneOf": [{"required": ["text"]}, {"required": ["path"]}]
+    },
+    "compression": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "threshold": {"type": "number", "exclusiveMinimum": 0, "maximum": 1.0},
+        "target_ratio": {"type": "number", "minimum": 0.10, "maximum": 0.80},
+        "max_output_tokens": {"type": "integer", "minimum": 1, "default": 65535},
+        "protect_first_n": {"type": "integer", "minimum": 0},
+        "protect_last_n": {"type": "integer", "minimum": 1},
+        "keep_recent_tokens": {"type": "integer", "minimum": 1, "default": 20000},
+        "abort_on_summary_failure": {"type": "boolean"},
+        "supports_vision": {"type": ["boolean", "null"]},
+        "in_place": {"type": ["boolean", "null"]}
+      }
+    },
+    "skills": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "skillLoading": {"type": "string", "enum": ["preload", "none", "catalog"], "default": "preload"},
+    "toolsets": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "budget": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_turns", "timeout_seconds"],
+      "properties": {
+        "max_turns": {"type": "integer", "minimum": 1},
+        "timeout_seconds": {"type": "integer", "minimum": 60}
+      }
+    },
+    "producerStage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system_prompt", "toolsets", "initial", "repair"],
+      "properties": {
+        "system_prompt": {"$ref": "#/$defs/systemPrompt"},
+        "skills": {"$ref": "#/$defs/skills"},
+        "skill_loading": {"$ref": "#/$defs/skillLoading"},
+        "toolsets": {"$ref": "#/$defs/toolsets"},
+        "model": {"$ref": "#/$defs/model"},
+        "initial": {"$ref": "#/$defs/budget"},
+        "repair": {"$ref": "#/$defs/budget"}
+      }
+    },
+    "critiqueStage": {
+      "type": "object", "additionalProperties": false,
+      "required": ["system_prompt", "toolsets", "max_rounds", "max_turns", "timeout_seconds"],
+      "properties": {
+        "system_prompt": {"$ref": "#/$defs/systemPrompt"},
+        "skills": {"$ref": "#/$defs/skills"},
+        "skill_loading": {"$ref": "#/$defs/skillLoading"},
+        "toolsets": {"$ref": "#/$defs/toolsets"},
+        "model": {"$ref": "#/$defs/model"},
+        "max_rounds": {"type": "integer", "minimum": 1},
+        "max_turns": {"type": "integer", "minimum": 1},
+        "timeout_seconds": {"type": "integer", "minimum": 60}
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+dimensions:
+  task_fulfillment:
+    statement: Assess whether the explicit Task goal is fulfilled.
+  A:
+    statement: Assess form and semantic fidelity.
+  B:
+    statement: Assess technical construction.
+  C:
+    statement: Assess assembly, contact, and static physics.
+  D:
+    statement: Assess materials and shading.
+  E:
+    statement: Assess lighting, atmosphere, and exposure.
+  F:
+    statement: Assess camera composition.

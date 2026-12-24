@@ -1,0 +1,6 @@
+[submodule "externals/hermes-agent"]
+	path = externals/hermes-agent
+	url = https://github.com/fallengold/hermes-agent.git
+[submodule "externals/blender-driver"]
+	path = externals/blender-driver
+	url = https://github.com/fallengold/blender-driver.git

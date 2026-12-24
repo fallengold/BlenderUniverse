@@ -1,0 +1,55 @@
+# Edit model endpoints and installation paths before running.
+schema_version: 2
+benchmark: ../../BlenderUniverse-v1-public/benchmark.yaml
+runtime:
+  uv: uv
+  python: ../.venv/bin/python
+  run_root: /tmp/agent-runs/agent
+  archive_root: ../runs/agent
+model:
+  id: replace-with-your-model
+  base_url: https://model.example/v1
+  api_key_env: MODEL_API_KEY
+  api_mode: codex_responses
+  context_length: 1050000
+  reasoning_effort: xhigh
+  reasoning_summary: auto
+  max_output_tokens: 100000
+hermes:
+  retry:
+    attempts: 3
+    base_delay_seconds: 5
+    max_delay_seconds: 60
+  custom_prompt_cache_policy: session
+  request_timeout_seconds: 3600.0
+  stale_timeout_seconds: 1800.0
+  compression:
+    threshold: 0.85
+    target_ratio: 0.5
+blender:
+  project_dir: ../externals/blender-driver
+  executable: /opt/blender/blender
+  display_size:
+  - 1280
+  - 800
+  render_policy: any
+  code_error_recovery: document
+  command_timeout_seconds: 7200
+workflow:
+  producer:
+    system_prompt:
+      path: prompts/producer.md
+    skills:
+    - skills/production/tool-contract-workspace
+    skill_loading: preload
+    toolsets:
+    - terminal
+    - file
+    - vision
+    - blender
+    initial:
+      max_turns: 8
+      timeout_seconds: 900
+    repair:
+      max_turns: 4
+      timeout_seconds: 900

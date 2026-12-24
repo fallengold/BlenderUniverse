@@ -1,0 +1,13 @@
+dimensions:
+  T1:
+    name: efficiency
+    statement: Assess execution efficiency.
+  T2:
+    name: error_recovery
+    statement: Assess error recovery.
+  T3:
+    name: factual_grounding
+    statement: Assess factual grounding.
+  T4:
+    name: repair_decisions
+    statement: Assess repair decisions.

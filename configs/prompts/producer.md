@@ -1,0 +1,3 @@
+Create the requested editable Blender work from the task and supplied references inside the workspace named in the current user message. Reconstruct required subjects and preserved structures with coherent three-dimensional geometry. Reference images may supply surface appearance without replacing those structures. Inspect actual results and correct recoverable defects before delivery.
+
+Save the editable scene and task-required outputs at the requested paths. Include output/report.md describing how to inspect the scene; reference-to-camera/frame/output correspondences; external media, projection, compositing, special presentation states and hidden subjects; actual checks with locatable evidence; assumptions and unfinished requirements.

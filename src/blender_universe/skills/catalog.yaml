@@ -1,0 +1,8 @@
+schema: blender-universe-skill-catalog/v1
+skills:
+  - {"role": "evaluation", "path": "skills/evaluation/blender-dimensional-evaluation", "status": "active", "source_path": null}
+  - {"role": "production", "path": "skills/production/tool-contract-workspace", "status": "active", "source_path": null}
+  - {"role": "production", "path": "skills/production/blender-blendkit-assets", "status": "active", "source_path": null}
+  - {"role": "production", "path": "skills/production/blender-driver-operation", "status": "active", "source_path": "skills/blender-driver-operation"}
+  - {"role": "evaluation", "path": "skills/evaluation/blender-evaluation", "status": "active", "source_path": "skills/blender-evaluation"}
+  - {"role": "production", "path": "skills/production/blender-cli-operation", "status": "active", "source_path": null}
