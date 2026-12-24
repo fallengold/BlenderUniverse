@@ -5,9 +5,37 @@ on:
   pull_request:
     paths:
       - "docker/**"
+      - "src/**"
+      - "configs/**"
       - "pyproject.toml"
       - "uv.lock"
+      - "MANIFEST.in"
+      - ".dockerignore"
+      - ".gitmodules"
+      - "externals/blender-driver"
+      - "externals/hermes-agent"
       - ".github/workflows/docker-harbor-smoke.yml"
+  push:
+    branches: [main]
+    paths:
+      - "docker/**"
+      - "src/**"
+      - "configs/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - "MANIFEST.in"
+      - ".dockerignore"
+      - ".gitmodules"
+      - "externals/blender-driver"
+      - "externals/hermes-agent"
+      - ".github/workflows/docker-harbor-smoke.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   docker-harbor-smoke:
@@ -20,30 +48,37 @@ jobs:
           submodules: recursive
           token: ${{ secrets.SUBMODULE_TOKEN || github.token }}
 
-      - name: Build blender-driver base image
-        run: |
-          docker build \
-            --build-arg BASE_IMAGE=ubuntu:24.04 \
-            --build-arg UV_IMAGE=ghcr.io/astral-sh/uv:0.9.26 \
-            -t blender-driver:ci \
-            externals/blender-driver
+      - name: Build blender-driver base image with Dockerfile defaults
+        run: docker build -t blender-driver:latest externals/blender-driver
 
-      - name: Build blender-universe runtime image
-        run: |
-          docker build \
-            -f docker/Dockerfile \
-            --build-arg DRIVER_IMAGE=blender-driver:ci \
-            -t blender-universe:ci \
-            .
+      - name: Build blender-universe runtime image with Dockerfile defaults
+        run: docker build -f docker/Dockerfile -t blender-universe:ci .
 
-      - name: Smoke check CLI, driver, blendkit, fonts, and agent-env
+      - name: Smoke check CLI, non-root permissions, fonts, package data, and agent-env
         run: |
           docker run --rm blender-universe:ci --help
           docker run --rm --entrypoint blender-driver blender-universe:ci --help
           docker run --rm --entrypoint blendkit-auth blender-universe:ci --help
           docker run --rm --entrypoint blendkit-clean blender-universe:ci --help
-          docker run --rm --entrypoint fc-match blender-universe:ci "Source Han Sans SC"
+          docker run --rm --entrypoint sh blender-universe:ci -ec 'test "$(id -u)" -ne 0 && test -w /workspace && test -w /dev/shm && test -w "$HOME"'
+          docker run --rm --entrypoint sh blender-universe:ci -ec "fc-match -f '%{family}\n' 'Source Han Sans SC' | grep -F 'Source Han Sans SC'"
+          docker run --rm --entrypoint python3 blender-universe:ci -c "from importlib import resources; assert resources.files('blender_universe').joinpath('evaluators/agent/artifact_assessment/plugin.yaml').read_bytes()"
           docker run --rm --entrypoint /opt/agent-env/bin/python blender-universe:ci -c "import numpy, scipy, sympy"
+
+      - name: Negative build test for unpaired BLENDER_URL and BLENDER_SHA256
+        run: |
+          if docker build -f docker/Dockerfile --build-arg BLENDER_URL=https://example.invalid/blender.tar.xz -t blender-universe:invalid-url . >/tmp/neg-url.log 2>&1; then
+            echo "ERROR: BLENDER_URL without BLENDER_SHA256 unexpectedly succeeded" >&2
+            exit 1
+          fi
+          grep -F "BLENDER_URL and BLENDER_SHA256 must be set together" /tmp/neg-url.log
+
+          if docker build -f docker/Dockerfile --build-arg BLENDER_SHA256=0000000000000000000000000000000000000000000000000000000000000000 -t blender-universe:invalid-sha . >/tmp/neg-sha.log 2>&1; then
+            echo "ERROR: BLENDER_SHA256 without BLENDER_URL unexpectedly succeeded" >&2
+            exit 1
+          fi
+          grep -F "BLENDER_URL and BLENDER_SHA256 must be set together" /tmp/neg-sha.log
+          echo "Negative paired Blender ARG tests passed."
 
       - name: Two-container Harbor isolation smoke
         run: |

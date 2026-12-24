@@ -6,6 +6,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -31,7 +38,22 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Lint
-        run: uv run --no-sync ruff check src
+        run: uv run --no-sync ruff check src scripts/check_wheel.py
 
       - name: Test
         run: uv run --no-sync pytest -q
+
+      - name: Wheel and non-editable packaging integrity
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/wheel-dist" .
+          UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/wheel-venv" \
+            uv sync --project . --frozen --no-dev --no-editable
+          mkdir -p "$RUNNER_TEMP/wheel-check"
+          cd "$RUNNER_TEMP/wheel-check"
+          "$RUNNER_TEMP/wheel-venv/bin/python" -I "$GITHUB_WORKSPACE/scripts/check_wheel.py" \
+            --wheel "$RUNNER_TEMP"/wheel-dist/*.whl \
+            --source-root "$GITHUB_WORKSPACE" \
+            --check-installed
+          "$RUNNER_TEMP/wheel-venv/bin/blender-universe" --help >/dev/null
+          "$RUNNER_TEMP/wheel-venv/bin/blendkit-auth" --help >/dev/null
+          "$RUNNER_TEMP/wheel-venv/bin/blendkit-clean" --help >/dev/null

@@ -2,7 +2,7 @@
 # Build context: repository root (.)
 # Example:
 #   docker build -t blender-driver:latest externals/blender-driver
-#   docker build -f docker/Dockerfile --build-arg DRIVER_IMAGE=blender-driver:latest -t blender-universe:latest .
+#   docker build -f docker/Dockerfile -t blender-universe:latest .
 
 ARG DRIVER_IMAGE=blender-driver:latest
 FROM ${DRIVER_IMAGE} AS runtime
@@ -69,15 +69,28 @@ fc-match -f '%{family}\n' 'DejaVu Sans Mono' | grep -F 'DejaVu Sans Mono'
 SH
 
 # Optional: bake a Linux Blender tarball into /opt/blender.
-# Leave empty (default) to bind-mount a host Blender at runtime: -v /host/blender:/opt/blender:ro
+# Leave both empty (default) to bind-mount a host Blender at runtime: -v /host/blender:/opt/blender:ro
+# If either is set, both BLENDER_URL (HTTPS) and BLENDER_SHA256 (64-hex) must be provided.
 ARG BLENDER_URL=""
 ARG BLENDER_SHA256=""
-RUN if [ -n "${BLENDER_URL}" ]; then \
-        curl -fL --retry 3 "${BLENDER_URL}" -o /tmp/blender.tar.xz \
-        && if [ -n "${BLENDER_SHA256}" ]; then echo "${BLENDER_SHA256}  /tmp/blender.tar.xz" | sha256sum -c -; fi \
-        && mkdir -p /opt/blender \
-        && tar -xf /tmp/blender.tar.xz -C /opt/blender --strip-components=1 \
-        && rm -f /tmp/blender.tar.xz; \
+RUN set -eu; \
+    if [ -n "${BLENDER_URL}" ] || [ -n "${BLENDER_SHA256}" ]; then \
+        if [ -z "${BLENDER_URL}" ] || [ -z "${BLENDER_SHA256}" ]; then \
+            echo "ERROR: BLENDER_URL and BLENDER_SHA256 must be set together" >&2; \
+            exit 1; \
+        fi; \
+        printf '%s\n' "${BLENDER_SHA256}" | grep -Eq '^[0-9a-fA-F]{64}$'; \
+        curl --fail --show-error --silent --location \
+            --proto '=https' --proto-redir '=https' \
+            --retry 3 \
+            --output /tmp/blender.tar.xz \
+            "${BLENDER_URL}"; \
+        printf '%s  %s\n' "${BLENDER_SHA256}" /tmp/blender.tar.xz | sha256sum --check --strict -; \
+        mkdir -p /opt/blender; \
+        tar -xJf /tmp/blender.tar.xz --strip-components=1 --no-same-owner -C /opt/blender; \
+        chmod -R a+rX /opt/blender; \
+        test -x /opt/blender/blender; \
+        rm -f /tmp/blender.tar.xz; \
     fi
 
 WORKDIR /opt/blender-universe

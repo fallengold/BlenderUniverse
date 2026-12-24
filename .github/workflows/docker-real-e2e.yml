@@ -2,6 +2,20 @@ name: Docker Real E2E
 
 on:
   workflow_dispatch:
+    inputs:
+      bake_blender:
+        description: "Bake official Blender 5.2.0 into the runtime image (no host BLENDER_DIR mount)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "5.2.0"
+  BLENDER_URL: "https://download.blender.org/release/Blender5.2/blender-5.2.0-linux-x64.tar.xz"
+  BLENDER_SHA256: "96f6c181a30f4950607839dc84d42a354b250d8a0231b098b59b7bc69c351c48"
 
 jobs:
   docker-real-e2e:
@@ -17,14 +31,13 @@ jobs:
       - name: Build production blender-driver image
         run: |
           docker build \
-            --build-arg BASE_IMAGE=ubuntu:24.04 \
-            --build-arg UV_IMAGE=ghcr.io/astral-sh/uv:0.9.26 \
             --build-arg DRIVER_UID="$(id -u)" \
             --build-arg DRIVER_GID="$(id -g)" \
             -t blender-driver:e2e \
             externals/blender-driver
 
-      - name: Build production blender-universe image
+      - name: Build production blender-universe image (mount mode)
+        if: ${{ !inputs.bake_blender }}
         run: |
           docker build \
             -f docker/Dockerfile \
@@ -32,13 +45,31 @@ jobs:
             -t blender-universe:e2e \
             .
 
-      - name: Download official Linux Blender 5.2.0 LTS
+      - name: Build production blender-universe image (baked Blender mode)
+        if: ${{ inputs.bake_blender }}
+        run: |
+          docker build \
+            -f docker/Dockerfile \
+            --build-arg DRIVER_IMAGE=blender-driver:e2e \
+            --build-arg BLENDER_URL="$BLENDER_URL" \
+            --build-arg BLENDER_SHA256="$BLENDER_SHA256" \
+            -t blender-universe:e2e \
+            .
+          docker run --rm --entrypoint /opt/blender/blender blender-universe:e2e --version
+
+      - name: Verify non-root user and writable runtime dirs
+        run: |
+          docker run --rm --entrypoint sh blender-universe:e2e -ec 'test "$(id -u)" -ne 0 && test -w /workspace && test -w /dev/shm && test -w "$HOME"'
+
+      - name: Download official Linux Blender 5.2.0 LTS (host mount mode)
+        if: ${{ !inputs.bake_blender }}
         run: |
           mkdir -p /tmp/blender-host
-          curl -fL --retry 3 \
-            https://download.blender.org/release/Blender5.2/blender-5.2.0-linux-x64.tar.xz \
+          curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --retry 3 \
+            "$BLENDER_URL" \
             -o /tmp/blender.tar.xz
-          tar -xf /tmp/blender.tar.xz -C /tmp/blender-host --strip-components=1
+          printf '%s  %s\n' "$BLENDER_SHA256" /tmp/blender.tar.xz | sha256sum --check --strict -
+          tar -xJf /tmp/blender.tar.xz -C /tmp/blender-host --strip-components=1
           rm -f /tmp/blender.tar.xz
           /tmp/blender-host/blender --version
 
@@ -386,15 +417,27 @@ jobs:
           trap 'kill $MOCK_PID 2>/dev/null || true' EXIT
           sleep 1
 
-          IMAGE=blender-universe:e2e \
-          BLENDER_DIR=/tmp/blender-host \
-          PRODUCER_CONFIG=/tmp/e2e/producer.yaml \
-          VERIFIER_CONFIG=/tmp/e2e/verifier.yaml \
-          DOCKER_NETWORK=host \
-          SHM_SIZE=2g \
-          MODEL_API_KEY=mock-key \
-          EVALUATOR_MODEL_API_KEY=mock-key \
-          docker/run-harbor-task.sh /tmp/e2e/task /tmp/e2e/out
+          if [[ "${{ inputs.bake_blender }}" == "true" ]]; then
+            test ! -e /tmp/blender-host
+            IMAGE=blender-universe:e2e \
+            PRODUCER_CONFIG=/tmp/e2e/producer.yaml \
+            VERIFIER_CONFIG=/tmp/e2e/verifier.yaml \
+            DOCKER_NETWORK=host \
+            SHM_SIZE=2g \
+            MODEL_API_KEY=mock-key \
+            EVALUATOR_MODEL_API_KEY=mock-key \
+            docker/run-harbor-task.sh /tmp/e2e/task /tmp/e2e/out
+          else
+            IMAGE=blender-universe:e2e \
+            BLENDER_DIR=/tmp/blender-host \
+            PRODUCER_CONFIG=/tmp/e2e/producer.yaml \
+            VERIFIER_CONFIG=/tmp/e2e/verifier.yaml \
+            DOCKER_NETWORK=host \
+            SHM_SIZE=2g \
+            MODEL_API_KEY=mock-key \
+            EVALUATOR_MODEL_API_KEY=mock-key \
+            docker/run-harbor-task.sh /tmp/e2e/task /tmp/e2e/out
+          fi
 
       - name: Verify E2E artifacts, Cube geometry, and Verifier result
         run: |
@@ -414,19 +457,32 @@ jobs:
           assert conn["schema"] == "blender-driver-connection/v2", conn
 
           assert (ws / "input/task/task.md").is_file()
-          for forbidden in ("tests", "rubrics", "evaluation"):
+          for forbidden in ("tests", "rubrics", "evaluation", "task.json", "evaluator.json"):
               assert not (ws / "input/task" / forbidden).exists(), forbidden
 
           blend = ws / "output/submission.blend"
           assert blend.is_file() and blend.stat().st_size > 10000, blend
-          check = subprocess.check_output([
-              "/tmp/blender-host/blender",
-              "--background",
-              str(blend),
-              "--python-exit-code", "1",
-              "--python-expr",
-              "import bpy; names = sorted(o.name for o in bpy.data.objects if o.type == 'MESH'); print('MESHES=' + ','.join(names)); assert 'Cube' in names, names",
-          ], text=True)
+          baked = "${{ inputs.bake_blender }}" == "true"
+          expr = "import bpy; names = sorted(o.name for o in bpy.data.objects if o.type == 'MESH'); print('MESHES=' + ','.join(names)); assert 'Cube' in names, names"
+          if baked:
+              check = subprocess.check_output([
+                  "docker", "run", "--rm",
+                  "-v", f"{ws / 'output'}:/inspect:ro",
+                  "--entrypoint", "/opt/blender/blender",
+                  "blender-universe:e2e",
+                  "--background",
+                  "/inspect/submission.blend",
+                  "--python-exit-code", "1",
+                  "--python-expr", expr,
+              ], text=True)
+          else:
+              check = subprocess.check_output([
+                  "/tmp/blender-host/blender",
+                  "--background",
+                  str(blend),
+                  "--python-exit-code", "1",
+                  "--python-expr", expr,
+              ], text=True)
           print([line for line in check.splitlines() if line.startswith("MESHES=")])
 
           eval_res = json.loads((out / "verifier/results/smoke-cube/result.json").read_text(encoding="utf-8"))
