@@ -599,7 +599,7 @@ def test_hermes_invocation_returns_resumable_session_and_final_response(
     probe = '''
 import json, os, pathlib, runpy, sys
 from tools.environments.local import LocalEnvironment
-LocalEnvironment._snapshot_timeout = 10
+LocalEnvironment._snapshot_timeout = 2
 shell = LocalEnvironment(cwd=os.environ["TERMINAL_CWD"], timeout=3)
 try:
     assert shell._snapshot_ready, "login initialization failed"

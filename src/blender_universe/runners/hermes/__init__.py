@@ -411,6 +411,7 @@ class HermesRunner:
         profile_home = home.resolve() / "home"
         profile_home.mkdir(exist_ok=True)
         environment["HOME"] = str(profile_home)
+        environment["TERMINAL_HOME_MODE"] = "profile"
         if _IS_WINDOWS:
             environment["USERPROFILE"] = str(profile_home)
             environment["TEMP"] = environment["TMP"] = str(workspace.root / "tmp")
