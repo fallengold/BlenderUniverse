@@ -16,13 +16,6 @@ __pycache__/
 /.ty_cache/
 /.coverage
 /htmlcov/
-/codex_logs/
 
-# Local credentials and inspection artifacts.
+# Local credentials.
 /token
-/deliverables/
-/training-curves/
-/static_v1-cot-samples*.md
-/configs/astra-sfa-dynamic.yaml
-
-# Durable rewrite source is tracked; run outputs and environments are local.
