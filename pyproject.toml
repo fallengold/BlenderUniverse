@@ -54,6 +54,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 blender_universe = [
   "contracts/schemas/*.json",
+  "evaluators/agent/artifact_assessment/*.yaml",
   "runners/codex/*.json",
   "runners/hermes/**/*.yaml",
   "skills/**/*.json",
