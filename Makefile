@@ -8,14 +8,14 @@ AGENT_SKILLS_DIR ?= /tmp/agent-skills
 AGENT_UV_CACHE ?= /var/cache/blender-universe/uv
 DRIVER_DIR := externals/blender-driver
 BENCHMARK_DIR ?= ../BlenderUniverse-v1-public
-HF_DATASET_REPO ?= fallengold/BlenderUniverse
+HF_DATASET_REPO ?= FALLENGOLD/BlenderUniverse
 
 export UV_PYTHON_DOWNLOADS := never
 
 .PHONY: help install install-agent-runtime 	prepare-dataset validate-benchmarks validate check test clean
 
 help:
-	@printf '%s\n' 		'make install               Init submodules and sync BlenderUniverse + Blender Driver environments' 		'make install-agent-runtime Install optional agent Python env and packaged skills (root)' 		'make prepare-dataset       Audit (or restore) dataset resources in BENCHMARK_DIR' \
+	@printf '%s\n' 		'make install               Init submodules and sync BlenderUniverse + Blender Driver environments' 		'make install-agent-runtime Install optional agent Python env and packaged skills (root)' 		'make prepare-dataset       Audit missing external dataset resources in BENCHMARK_DIR' \
 		'make validate-benchmarks   Validate BENCHMARK_DIR/benchmark.yaml' 		'make validate              Validate configs/agent.yaml and configs/blender-universe.yaml' 		'make check                 Run lint and type checks' 		'make test                  Run the BlenderUniverse test suite' 		'make clean                 Remove project-owned caches and build artifacts'
 
 install:

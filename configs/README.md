@@ -16,8 +16,8 @@ selection and parameters under `evaluation.evaluator`.
 ## Loading and running
 
 ```bash
-blender-universe validate-config configs/blender-universe.yaml
-blender-universe run --config configs/blender-universe.yaml --jobs 1 --tasks-file tasks.txt
+./blender-universe validate-config configs/blender-universe.yaml
+./blender-universe run --config configs/blender-universe.yaml --jobs 1 --tasks-file tasks.txt
 ```
 
 Agent workflows select `agent_runtime`: `hermes` (default), `codex`, `cc` or
@@ -25,7 +25,7 @@ Agent workflows select `agent_runtime`: `hermes` (default), `codex`, `cc` or
 enables optional asset services. They are overlays:
 
 ```bash
-blender-universe run --config configs/agent.yaml \
+./blender-universe run --config configs/agent.yaml \
   --overlay configs/runners/codex.yaml --jobs 1 --tasks-file tasks.txt
 ```
 
@@ -228,7 +228,7 @@ of these stages.
 Agent configuration. It includes the three skills, the required toolsets, BlenderKit
 
 ```bash
-blender-universe run --config configs/agent.yaml \
+./blender-universe run --config configs/agent.yaml \
   --overlay configs/assets.yaml --tasks-file tasks.txt --jobs 1
 ```
 

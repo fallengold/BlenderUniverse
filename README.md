@@ -21,6 +21,8 @@ Execution, trajectory capture, and independent evaluation framework for **Blende
 
 Browse interactive 4D videos, 3D deliverables, and rule-by-rule evaluation verdicts on the [**BlenderUniverse Project Page**](https://fallengold.github.io/BlenderUniverse/).
 
+> **Prompt language note:** Benchmark task briefs (`instruction.md` / `task.md`) and rule criteria (`evaluator.json`) in the dataset are preserved in their original **Chinese** wording as evaluated in the paper to guarantee exact reproducibility. English translations of representative tasks and rule verdicts are available on the [Project Page](https://fallengold.github.io/BlenderUniverse/).
+
 ```text
 Harbor Task -> Producer -> Optional Critique / Repair -> Saved .blend -> Independent Evaluator -> Archive
 ```
@@ -40,7 +42,14 @@ Native execution on the host is the default workflow (no Docker required). Optio
 | `docker/` | Layered `Dockerfile` extending `blender-driver` and two-container Harbor runner script |
 | `docs/` | Architecture, Harbor/evaluation protocol, and trajectory format reference |
 
-## Quickstart (Native)
+## Quickstart (Native Linux)
+
+### Requirements
+
+- **OS & Display:** **Linux** (x86_64 recommended) for the default `blender-driver` MCP/Desktop mode and Docker execution, including `Xvfb`, X11 `XTEST`, and the Blender graphics libraries listed in the [Blender Driver system requirements](https://github.com/fallengold/blender-driver#system-requirements-linux). On macOS and Windows, use a remote Linux host or a Linux container with required graphics support.
+- **Tooling:** `git`, `make`, Python 3.11–3.13, and [`uv`](https://docs.astral.sh/uv/). If your system `python3` is outside 3.11–3.13, install one with `uv python install 3.12` and pass `PYTHON="$(uv python find 3.12)"` to `make install`.
+- **Blender:** Compatible Linux Blender binary installed locally (e.g., `/opt/blender/blender`; Blender 5.2 recommended).
+- **Optional fonts:** CJK/Latin fonts (`Source Han Sans SC`, `Source Han Serif SC`, `DejaVu Sans`, `DejaVu Sans Mono`) for deterministic text rendering.
 
 ### 1. Clone and install
 
@@ -50,21 +59,17 @@ cd BlenderUniverse
 make install
 ```
 
-Optional Linux container agent Python environment and packaged skills:
+Optional Linux agent Python environment (`/opt/agent-env`) and packaged skills:
 
 ```bash
-sudo make install-agent-runtime
+sudo make install-agent-runtime \
+  UV="$(command -v uv)" \
+  PYTHON="$(command -v python3)"
 ```
 
-Requirements:
-- Python 3.11–3.13 and [`uv`](https://docs.astral.sh/uv/)
-- Blender installed locally (e.g. `/opt/blender/blender`; Blender 5.2 recommended for BlenderUniverse)
-- **Linux-only** for `blender-driver` (`blender` MCP / Desktop mode and Docker execution). On macOS and Windows, use a remote Linux host or a Linux container with required graphics support; native CLI-only workflows are only supported where explicitly documented and do not invoke `blender-driver`.
-- Optional CJK/Latin fonts (`Source Han Sans SC`, `Source Han Serif SC`, `DejaVu Sans`, `DejaVu Sans Mono`) for deterministic text rendering
+### 2. Download the dataset
 
-### 2. Prepare the dataset
-
-Download the dataset from Hugging Face ([`FALLENGOLD/BlenderUniverse`](https://huggingface.co/datasets/FALLENGOLD/BlenderUniverse)) into the sibling directory expected by `configs/*.yaml` (or update `benchmark:` in your config YAML):
+Download the public benchmark snapshot from Hugging Face ([`FALLENGOLD/BlenderUniverse`](https://huggingface.co/datasets/FALLENGOLD/BlenderUniverse)) into the sibling directory expected by `configs/*.yaml` (110 `ready` tasks are runnable immediately after download):
 
 ```text
 workspace/
@@ -73,49 +78,69 @@ workspace/
 ```
 
 ```bash
-# 1. Download dataset snapshot into ../BlenderUniverse-v1-public
+# Download dataset snapshot into ../BlenderUniverse-v1-public
 uv run --with huggingface_hub python scripts/prepare_dataset.py --download --download-only
-
-# 2. Audit shipped vs. externally restorable resources across all 254 tasks
-python3 scripts/prepare_dataset.py --check
-
-# 3. Restore anonymous / direct external assets (Bilibili, HTTP, PDF, Minecraft)
-python3 scripts/prepare_dataset.py \
-  --providers bilibili,http_file,http_pdf_page,hf_dataset_row,minecraft_assets
-
-# 4. Optional: restore BlenderKit Royalty-Free scenes with your own API key
-export BLENDERKIT_API_KEY=...
-python3 scripts/prepare_dataset.py --providers blenderkit --blender-bin /opt/blender/blender
 ```
-
-See the dataset `README.md` and `tasks_manifest.tsv` for full restoration options (`--providers`, `BLENDERKIT_API_KEY`, `HF_TOKEN`, `--local-source`).
 
 ### 3. Configure model endpoints and credentials
 
-Edit `model.id` and `base_url` (and `evaluation.evaluator.model`) in `configs/blender-universe.yaml`. Standard configs reference environment variable names only; export keys in your shell before running:
+Edit both `model.{id,base_url,api_mode}` and `evaluation.evaluator.model.{id,base_url,api_mode}` in `configs/blender-universe.yaml` to match your model endpoints. Standard configs reference environment variable names only; export keys before running:
 
 ```bash
-export MODEL_API_KEY=...
-export EVALUATOR_MODEL_API_KEY=...
+export MODEL_API_KEY="YOUR_PRODUCER_API_KEY"
+export EVALUATOR_MODEL_API_KEY="YOUR_EVALUATOR_API_KEY"
 ```
 
-### 4. Validate and run
+### 4. Validate and run a ready task
 
 ```bash
 make validate
 make validate-benchmarks
 
 # Single ready task (Hermes default; production + independent evaluation)
-./blender-universe run --config configs/blender-universe.yaml --jobs 1 ../BlenderUniverse-v1-public/tasks/ig-IG05
+./blender-universe run \
+  --config configs/blender-universe.yaml \
+  --jobs 1 \
+  ../BlenderUniverse-v1-public/tasks/ig-IG05
 
-# Batch manifest with concurrency
-./blender-universe run --config configs/blender-universe.yaml --tasks-file tasks.txt --jobs 4
+# Batch manifest with concurrency (one task path per line in tasks.txt)
+./blender-universe run \
+  --config configs/blender-universe.yaml \
+  --tasks-file tasks.txt \
+  --jobs 4
 
 # Switch runner via overlay
-./blender-universe run --config configs/agent.yaml --overlay configs/runners/codex.yaml --jobs 1 <task-path>
+./blender-universe run \
+  --config configs/agent.yaml \
+  --overlay configs/runners/codex.yaml \
+  --jobs 1 \
+  ../BlenderUniverse-v1-public/tasks/ig-IG05
 ```
 
-Available commands:
+### 5. Optional: restore additional external assets
+
+Non-redistributed third-party assets (Bilibili, HTTP/PDF, BlenderKit, gated DL3DV) are listed in `../BlenderUniverse-v1-public/prepare_manifest.json` and restored on demand:
+
+```bash
+# Audit external resource manifest entries (exits 1 while restorable files remain missing)
+python3 scripts/prepare_dataset.py --check
+
+# Restore anonymous / direct external assets (skips gated HF_TOKEN entries)
+uv run --with pillow --with pymupdf --with imageio-ffmpeg \
+  python scripts/prepare_dataset.py \
+  --skip-gated \
+  --providers bilibili,http_file,http_pdf_page,hf_dataset_row,minecraft_assets
+
+# Optional: restore BlenderKit Royalty-Free scenes with your own API key
+export BLENDERKIT_API_KEY="YOUR_BLENDERKIT_API_KEY"
+python3 scripts/prepare_dataset.py \
+  --providers blenderkit \
+  --blender-bin /opt/blender/blender
+```
+
+See the [dataset card on Hugging Face](https://huggingface.co/datasets/FALLENGOLD/BlenderUniverse) and `tasks_manifest.tsv` for gated DL3DV (`HF_TOKEN`) and manual download (`--local-source`) instructions.
+
+Available CLI commands:
 - `run` — execute one or more Harbor 1.4 or legacy tasks (supports `--overlay`, `--run-root`, `--tasks-file`, `--resume-batch`)
 - `evaluate` — independently evaluate saved `.blend` deliveries without rerunning the Producer
 - `validate-task` / `validate-benchmark` / `validate-config` — strict schema and task validation
@@ -134,7 +159,7 @@ Blendkit asset retrieval lives in `src/blender_universe/blendkit/` with CLI help
 
 ## Independent Evaluation
 
-Evaluate existing deliveries from a JSONL manifest (`{"task": "...", "submission": "..."}`):
+Evaluate existing deliveries from a JSONL manifest (`{"task": "/abs/path/to/tasks/ig-IG05", "submission": "/abs/path/to/submission.blend"}`):
 
 ```bash
 ./blender-universe evaluate \
@@ -146,24 +171,31 @@ Evaluate existing deliveries from a JSONL manifest (`{"task": "...", "submission
 
 ## Optional Container & Harbor 1.4 Execution
 
-The shared runtime image extends `blender-driver` and adds bundled fonts, `blender-universe`, `hermes-agent`, `/opt/agent-env`, and packaged skills. Build context is the repository root:
+The shared runtime image extends `blender-driver` and adds bundled fonts, `blender-universe`, `hermes-agent`, `/opt/agent-env`, and packaged skills. Build context is the repository root (pass your host UID/GID so container output mounts stay writable):
 
 ```bash
-docker build -t blender-driver:latest externals/blender-driver
+docker build \
+  --build-arg DRIVER_UID="$(id -u)" \
+  --build-arg DRIVER_GID="$(id -g)" \
+  -t blender-driver:latest \
+  externals/blender-driver
+
 docker build -f docker/Dockerfile -t blender-universe:latest .
 ```
 
-The container build is verified on Linux `x86_64`. Optional build args include `DRIVER_UID`/`DRIVER_GID` on `blender-driver` (to match a host UID/GID) and paired `BLENDER_URL`+`BLENDER_SHA256` on `BlenderUniverse` (to bake Blender into `/opt/blender` instead of bind-mounting `BLENDER_DIR` at runtime).
+The container build is verified on Linux `x86_64`. Optional paired build args `BLENDER_URL`+`BLENDER_SHA256` on `BlenderUniverse` bake Blender into `/opt/blender` instead of bind-mounting `BLENDER_DIR` at runtime.
 
-Run a single Harbor 1.4 source-format task across two isolated containers (Producer only mounts `environment/inputs/` and a minimal public `benchmark.yaml`; Verifier only mounts `submission.blend` and `tests/dataset/`). See [docs/HARBOR_AND_EVALUATION.md](docs/HARBOR_AND_EVALUATION.md) for the container-absolute paths required inside `producer.yaml` and `verifier.yaml`:
+Run a single Harbor 1.4 source-format task across two isolated containers (the Producer receives public task metadata and inputs; the Verifier receives the submitted `.blend` and private evaluation dataset, each with its own writable output directory). See [docs/HARBOR_AND_EVALUATION.md](docs/HARBOR_AND_EVALUATION.md) for the container-absolute paths required inside `producer.yaml` and `verifier.yaml`:
 
 ```bash
+OUT_DIR="$(mktemp -d /tmp/blender-universe.XXXXXX)"
+
 IMAGE=blender-universe:latest \
 BLENDER_DIR=/path/to/linux-blender \
 PRODUCER_CONFIG=/path/to/producer.yaml \
 VERIFIER_CONFIG=/path/to/verifier.yaml \
 SHM_SIZE=2g \
-docker/run-harbor-task.sh ../BlenderUniverse-v1-public/tasks/<task-id> /tmp/harbor-run
+docker/run-harbor-task.sh ../BlenderUniverse-v1-public/tasks/ig-IG05 "$OUT_DIR"
 ```
 
 ## Development

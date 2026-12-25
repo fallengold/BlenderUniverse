@@ -4,6 +4,8 @@ import importlib.metadata
 import importlib.util
 import io
 import os
+import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -24,7 +26,13 @@ EXPECTED_VERSIONS = {
 
 def main(agent_env: Path, base_python: Path) -> None:
     agent_env = agent_env.resolve(strict=True)
-    expected_base = base_python.resolve(strict=True).parent.parent
+    resolved_py = shutil.which(str(base_python)) or str(base_python.resolve(strict=True))
+    expected_base = Path(
+        subprocess.check_output(
+            [resolved_py, "-c", "import sys; print(sys.base_prefix)"],
+            text=True,
+        ).strip()
+    ).resolve()
     if Path(sys.prefix).resolve() != agent_env:
         raise RuntimeError(f"unexpected Agent Python prefix: {sys.prefix}")
     if Path(sys.base_prefix).resolve() != expected_base:

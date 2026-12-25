@@ -212,3 +212,34 @@ def test_prepare_http_file_converts_gif_to_png(tmp_path: Path, monkeypatch) -> N
     mod._prepare_http_file(entry, tmp_path, tmp_path / "cache", None, None)
     out = tmp_path / "tasks/m16/environment/inputs/resources/ref-03.png"
     assert out.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def test_skip_gated_skips_hf_token_entries(tmp_path: Path, monkeypatch, capsys) -> None:
+    ds = tmp_path / "ds"
+    ds.mkdir()
+    manifest = {
+        "entries": [
+            {
+                "task_id": "nvs-N01",
+                "rel_path": "inputs/view.jpg",
+                "status": "prepare",
+                "provider": "http_file",
+                "source_url": "https://huggingface.co/datasets/DL3DV/example.jpg",
+                "target_paths": ["tasks/nvs-N01/environment/inputs/view.jpg"],
+                "params": {"requires_hf_token": True},
+            }
+        ]
+    }
+    (ds / "prepare_manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["prepare_dataset.py", "--dataset-root", str(ds), "--providers", "http_file", "--skip-gated"],
+    )
+    mod = _load_module()
+    rc = mod.main()
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "skipped_gated=1" in out
+    assert "failed=0" in out

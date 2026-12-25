@@ -14,7 +14,7 @@ set -euo pipefail
 #   BLENDER_DIR=/path/to/blender \
 #   PRODUCER_CONFIG=/path/to/producer.yaml \
 #   VERIFIER_CONFIG=/path/to/verifier.yaml \
-#   docker/run-harbor-task.sh /path/to/tasks/<task_id> /path/to/out_dir
+#   docker/run-harbor-task.sh /path/to/tasks/ig-IG05 /path/to/out_dir
 #
 # Optional env:
 #   CONFIG           Legacy fallback for PRODUCER_CONFIG / VERIFIER_CONFIG

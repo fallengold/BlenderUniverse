@@ -29,8 +29,8 @@ Supports:
 Special manifest statuses:
   - prepare                  : Automated restoration via this script.
   - manual_download_required : Upstream blocks automated fetch (e.g. Cloudflare/bot check).
-                               Place the file in --local-source/<task_id>/<rel_path> or
-                               --cache-dir and re-run with --local-source.
+                               Place the file in <local-source>/<task_id>/<filename> (or
+                               <local-source>/<rel_path>) and re-run with --local-source.
   - unavailable_upstream     : Asset permanently removed upstream (e.g. HTTP 404).
 
 Safety: API keys and cookies are never printed to stdout/stderr/logs.
@@ -597,6 +597,10 @@ def _prepare_http_pdf_page(
         im.save(buf, format=fmt, quality=92)
         _write_bytes_atomic(buf.getvalue(), entry["target_paths"], dataset_root)
     except ImportError:
+        if xref is not None:
+            raise RuntimeError(
+                "Extracting embedded PDF images (xref) requires PyMuPDF (`uv run --with pymupdf --with pillow ...`)"
+            )
         pdftoppm = shutil.which("pdftoppm")
         if not pdftoppm:
             raise RuntimeError("Install PyMuPDF (`pip install pymupdf pillow`) or poppler (`pdftoppm`)")
@@ -771,7 +775,7 @@ def _download_dataset(repo_id: str, dataset_root: pathlib.Path, revision: str | 
     print(f"Dataset download complete: {dataset_root}", flush=True)
 
 
-DEFAULT_HF_REPO = "fallengold/BlenderUniverse"
+DEFAULT_HF_REPO = "FALLENGOLD/BlenderUniverse"
 DEFAULT_DATASET_ROOT = pathlib.Path(__file__).resolve().parents[1].parent / "BlenderUniverse-v1-public"
 
 
@@ -808,13 +812,18 @@ def main() -> int:
     ap.add_argument("--manifest", type=pathlib.Path, default=None)
     ap.add_argument("--tasks", default=None, help="Comma-separated task IDs or glob patterns (e.g. edit-*,multi-v4-spatial-01)")
     ap.add_argument("--providers", default="all", help="Comma-separated providers or 'all'")
+    ap.add_argument(
+        "--skip-gated",
+        action="store_true",
+        help="Skip entries that require gated Hugging Face access (HF_TOKEN)",
+    )
     ap.add_argument("--check", action="store_true", help="Audit present vs missing files and exit")
     ap.add_argument("--dry-run", action="store_true", help="Show planned downloads without fetching")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--blender-bin", default=shutil.which("blender"), help="Blender binary for optional library localization")
     ap.add_argument("--bilibili-cookie", default=os.environ.get("BILIBILI_COOKIE"))
     ap.add_argument("--cache-dir", type=pathlib.Path, default=pathlib.Path(tempfile.gettempdir()) / "blender_universe_cache")
-    ap.add_argument("--local-source", type=pathlib.Path, default=None, help="Optional directory containing manually downloaded files (<task_id>/<rel_path>)")
+    ap.add_argument("--local-source", type=pathlib.Path, default=None, help="Optional directory containing manually downloaded files (<task_id>/<filename> or <rel_path>)")
     args = ap.parse_args()
 
     dataset_root: pathlib.Path = args.dataset_root.resolve()
@@ -886,6 +895,7 @@ def main() -> int:
 
     todo: list[dict[str, Any]] = []
     skipped_present = 0
+    skipped_gated = 0
     manual_copied = 0
     manual_missing = 0
     unavail = 0
@@ -896,6 +906,9 @@ def main() -> int:
             continue
         if e["status"] == "unavailable_upstream":
             unavail += 1
+            continue
+        if args.skip_gated and (e.get("params") or {}).get("requires_hf_token"):
+            skipped_gated += 1
             continue
         if e["status"] == "manual_download_required":
             if args.local_source:
@@ -970,8 +983,8 @@ def main() -> int:
 
     print(
         f"\nSUMMARY: prepared={ok_cnt}, skipped_present={skipped_present}, "
-        f"manual_copied={manual_copied}, manual_missing={manual_missing}, "
-        f"unavailable_upstream={unavail}, failed={len(errors)}"
+        f"skipped_gated={skipped_gated}, manual_copied={manual_copied}, "
+        f"manual_missing={manual_missing}, unavailable_upstream={unavail}, failed={len(errors)}"
     )
     return 0 if not errors else 2
 

@@ -12,6 +12,8 @@ fi
 : "${UV:=uv}"
 : "${PYTHON:=python3}"
 : "${BLENDER:=/opt/blender/blender}"
+UV=$(command -v "$UV") || { echo "uv executable not found: $UV" >&2; exit 1; }
+PYTHON=$(command -v "$PYTHON") || { echo "Python interpreter not found: $PYTHON" >&2; exit 1; }
 : "${AGENT_ENV:=/opt/agent-env}"
 : "${AGENT_SKILLS_DIR:=/tmp/agent-skills}"
 : "${AGENT_UV_CACHE:=/var/cache/blender-universe/uv}"
