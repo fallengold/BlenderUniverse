@@ -400,8 +400,16 @@
         <p class="section-intro">
           Clone the repository (including the
           <code>blender-driver</code> and <code>hermes-agent</code> submodules),
-          download the dataset snapshot from Hugging Face, and run end-to-end
-          production and evaluation locally on Linux.
+          download the benchmark from Hugging Face, and run end-to-end
+          production and evaluation locally on Linux (requires Blender 5.2,
+          <code>uv</code>, and the
+          <a
+            href="https://github.com/fallengold/blender-driver#system-requirements-linux"
+            target="_blank"
+            rel="noopener"
+            >Blender Driver Linux libraries</a
+          >). Task prompts in the dataset are kept in their original Chinese
+          wording for exact reproducibility.
         </p>
 
         <div
@@ -425,7 +433,7 @@
             data-tab-group="quick"
             data-tab-target="dataset"
           >
-            2. Download &amp; Restore Dataset
+            2. Restore External Assets (Optional)
           </button>
         </div>
 
@@ -434,7 +442,7 @@
             <div class="code-card-head">
               <div class="code-card-title">
                 <span class="code-lang-pill">bash</span>
-                <span>Native Linux quickstart</span>
+                <span>Native Linux quickstart (runs a ready task end-to-end)</span>
               </div>
               <button
                 class="code-copy-btn"
@@ -444,15 +452,19 @@
                 Copy
               </button>
             </div>
-            <pre id="code-native" class="code-body"><code><span class="tok-cmd">git</span> clone <span class="tok-flag">--recursive</span> <span class="tok-str">https://github.com/fallengold/BlenderUniverse.git</span>
+            <pre id="code-native" class="code-body"><code><span class="tok-comment"># 1. Clone repo with submodules and sync environments</span>
+<span class="tok-cmd">git</span> clone <span class="tok-flag">--recursive</span> <span class="tok-str">https://github.com/fallengold/BlenderUniverse.git</span>
 <span class="tok-cmd">cd</span> BlenderUniverse
 <span class="tok-cmd">make</span> install
 
-<span class="tok-comment"># 1. Set model.id and base_url in configs/blender-universe.yaml, then export keys</span>
-<span class="tok-cmd">export</span> <span class="tok-var">MODEL_API_KEY</span>=...
-<span class="tok-cmd">export</span> <span class="tok-var">EVALUATOR_MODEL_API_KEY</span>=...
+<span class="tok-comment"># 2. Download public benchmark snapshot into ../BlenderUniverse-v1-public (110 ready tasks)</span>
+<span class="tok-cmd">uv</span> run <span class="tok-flag">--with</span> huggingface_hub <span class="tok-cmd">python</span> scripts/prepare_dataset.py <span class="tok-flag">--download</span> <span class="tok-flag">--download-only</span>
 
-<span class="tok-comment"># 2. Validate config and run a ready task (production + independent evaluation)</span>
+<span class="tok-comment"># 3. Edit model and evaluation.evaluator.model in configs/blender-universe.yaml, then export keys</span>
+<span class="tok-cmd">export</span> <span class="tok-var">MODEL_API_KEY</span>=<span class="tok-str">"YOUR_PRODUCER_API_KEY"</span>
+<span class="tok-cmd">export</span> <span class="tok-var">EVALUATOR_MODEL_API_KEY</span>=<span class="tok-str">"YOUR_EVALUATOR_API_KEY"</span>
+
+<span class="tok-comment"># 4. Validate config and run a ready task (production + independent evaluation)</span>
 <span class="tok-cmd">make</span> validate
 <span class="tok-cmd">./blender-universe</span> run <span class="tok-flag">--config</span> <span class="tok-str">configs/blender-universe.yaml</span> <span class="tok-flag">--jobs</span> 1 \
   <span class="tok-str">../BlenderUniverse-v1-public/tasks/ig-IG05</span></code></pre>
@@ -468,7 +480,7 @@
             <div class="code-card-head">
               <div class="code-card-title">
                 <span class="code-lang-pill">bash</span>
-                <span>Dataset download &amp; external asset restoration</span>
+                <span>Optional external asset restoration (remaining tasks)</span>
               </div>
               <button
                 class="code-copy-btn"
@@ -478,18 +490,16 @@
                 Copy
               </button>
             </div>
-            <pre id="code-dataset" class="code-body"><code><span class="tok-comment"># 1. Download dataset snapshot from Hugging Face into ../BlenderUniverse-v1-public</span>
-<span class="tok-cmd">uv</span> run <span class="tok-flag">--with</span> huggingface_hub <span class="tok-cmd">python</span> scripts/prepare_dataset.py <span class="tok-flag">--download</span> <span class="tok-flag">--download-only</span>
-
-<span class="tok-comment"># 2. Audit shipped vs. restorable assets across all 254 tasks</span>
+            <pre id="code-dataset" class="code-body"><code><span class="tok-comment"># 1. Audit external resource manifest entries (exits 1 while restorable files remain missing)</span>
 <span class="tok-cmd">python3</span> scripts/prepare_dataset.py <span class="tok-flag">--check</span>
 
-<span class="tok-comment"># 3. Restore anonymous direct assets (Bilibili, HTTP, PDF, Minecraft)</span>
-<span class="tok-cmd">python3</span> scripts/prepare_dataset.py \
+<span class="tok-comment"># 2. Restore anonymous direct assets (skips gated HF_TOKEN entries)</span>
+<span class="tok-cmd">uv</span> run <span class="tok-flag">--with</span> pillow <span class="tok-flag">--with</span> pymupdf <span class="tok-flag">--with</span> imageio-ffmpeg \
+  <span class="tok-cmd">python</span> scripts/prepare_dataset.py <span class="tok-flag">--skip-gated</span> \
   <span class="tok-flag">--providers</span> <span class="tok-str">bilibili,http_file,http_pdf_page,hf_dataset_row,minecraft_assets</span>
 
-<span class="tok-comment"># 4. Optional: restore BlenderKit Royalty-Free scenes with your own API key</span>
-<span class="tok-cmd">export</span> <span class="tok-var">BLENDERKIT_API_KEY</span>=...
+<span class="tok-comment"># 3. Optional: restore BlenderKit Royalty-Free scenes with your own API key</span>
+<span class="tok-cmd">export</span> <span class="tok-var">BLENDERKIT_API_KEY</span>=<span class="tok-str">"YOUR_BLENDERKIT_API_KEY"</span>
 <span class="tok-cmd">python3</span> scripts/prepare_dataset.py \
   <span class="tok-flag">--providers</span> <span class="tok-str">blenderkit</span> <span class="tok-flag">--blender-bin</span> <span class="tok-str">/opt/blender/blender</span></code></pre>
           </div>
