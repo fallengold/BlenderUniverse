@@ -140,7 +140,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "CAD Floorplan Apartment: Living, Dining & Bathroom (Cutaway 3D)",
       "goal": "Build an editable 3D apartment strictly governed by a CAD architectural floorplan and three interior material photos—modeling ONLY the left-center apartment unit (living area, 4-seat dining zone, and upper bathroom), faithfully respecting wall lines, door/window openings, and furniture clearances while explicitly excluding the mirrored right unit.",
-      "fullPrompt": "请按“小户型起居餐厅与卫浴”这个题目建模：只做图1中间偏左的一套户型（起居区＋餐区＋上方卫生间），右侧镜像户型不做。图1里可辨的墙线、门窗开口、已画家具设备与可辨尺寸按原位置保留：四人餐桌、靠隔墙的沙发、窗侧单椅、沙发前茶几、门口通路，以及卫生间门和洁具（马桶、洗面柜）的位置都按平面摆放，不要改成对称镜像版。\n\n外观分工按图分配，且只约束点名的部分：起居区照图2做乳白软包、暖木色、织物层次（抱枕/地毯/窗帘之类）和少量金属小装饰，但不要搬入图2的壁炉和大书架；餐区照图3做木餐桌椅和暖色灯光，座位数按平面为四人，不照照片人数与装饰密度；卫生间照图4做浅色洁具、木色洗面柜、镜面和毛巾等可见细节，图4里平面没有的浴缸与非本户型的门不要加。凡照片与平面冲突，一律以平面定墙线、门窗、家具设备和摆位，照片只决定上述点名外观；图纸单位未核实，不要声称是实测绝对尺寸。\n\n交付可编辑 Blender 场景（墙体、门窗、家具、洁具、材质、相机分开放置，便于单独改动），并保留关键帧截图而不是渲染整段视频：一张与平面同方向的俯视总览，起居、餐厅、卫生间各自的内部视图，以及技术构造近景（如隔墙与门洞、卫生间洁具安装处）。整套场景需保持同一套户型的 3D 完整性与前后一致，不出现穿帮断墙或跨户型混搭。图外边界、未见背面和图上没给的尺寸请合理补全，并在说明里写清每一条假设。\n交付时列出参考图—输出相机/帧号的对应关系，静态视图覆盖总览与必要局部。\n本题只需静态视图；毛巾是额外陈设要求，不作为照片已核事实。织物层次与暖光按参考表现，不规定额外数量门槛或指定灯具位置。",
+      "fullPrompt": "Model the scene for the topic \"Compact Apartment Living-Dining Area and Bathroom\": build only the center-left apartment unit in Figure 1 (living area + dining area + upper bathroom); do not build the mirrored unit on the right. Preserve the discernible wall lines, door/window openings, drawn furniture/fixtures, and readable dimensions from Figure 1 in their original positions: place the four-seat dining table, the sofa against the partition wall, the window-side armchairs, the coffee table in front of the sofa, the doorway circulation path, and the bathroom door and sanitary fixtures (toilet, vanity cabinet) according to the floor plan—do not convert them into a symmetric mirrored layout.\n\nAssign appearance references by figure, constrained only to the explicitly named elements: for the living area, follow Figure 2 with cream-white upholstery, warm wood tones, layered textiles (e.g., throw pillows, rug, curtains), and minimal metallic accents, but do not import Figure 2's fireplace or large bookcase; for the dining area, follow Figure 3 with a wooden dining table and chairs and warm lighting, keeping the seating count at four per the floor plan rather than the photo's occupancy or decor density; for the bathroom, follow Figure 4 with light-colored sanitary ware, a wood-tone vanity cabinet, mirror, and visible details such as towels, while excluding the bathtub and non-unit door shown in Figure 4 that are absent from the floor plan. Wherever a photo conflicts with the floor plan, the floor plan strictly governs wall lines, doors/windows, furniture/fixtures, and placement, while photos govern only the named appearance cues above; drawing units are unverified, so do not claim measured absolute dimensions.\n\nDeliver an editable Blender scene (with walls, doors/windows, furniture, sanitary fixtures, materials, and cameras separated for individual modification) and save keyframe screenshots rather than rendering a full video: a top-down overview oriented identically to the floor plan, interior views of the living area, dining area, and bathroom, plus technical detail close-ups (such as partition walls with door openings and bathroom fixture installations). Maintain 3D completeness and consistency across the single unit throughout the scene, with no broken/clipped walls or cross-unit mix-ups. Plausibly complete out-of-frame boundaries, unseen back faces, and unannotated dimensions, and document every assumption in the notes.\nAt delivery, list the mapping between reference figures and output cameras/frame numbers, with static views covering the overview and required local views.\nOnly static views are required; towels are an additional styling requirement rather than a verified photographic fact. Express textile layering and warm lighting per the references, without imposing extra quantity thresholds or fixed luminaire positions.",
       "inputNotes": "Interactive 3D dollhouses below are ceiling-cutaway & baked with RTX 5090 Cycles COMBINED lightmaps—orbit in 360° with real Cycles soft shadows and bounced interior lighting!",
       "roleMap": [
         {
@@ -208,31 +208,31 @@ window.BU_DATA = {
               "id": "v4-spatial-12-r01",
               "score": 2,
               "status": "pass",
-              "reason": "七项锚点均成立，范围和主要摆位与中间偏左户型对应。两把窗侧斜椅保留了平面实际可辨内容，未改成对称镜像布局；门口通路没有被新增家具堵断。"
+              "reason": "All seven anchors hold, with scope and primary layout matching the center-left unit. The two angled window-side chairs preserve the actual discernible content of the floor plan rather than being converted into a symmetric mirrored layout, and the doorway circulation path is not blocked by added furniture."
             },
             {
               "id": "v4-spatial-12-r02",
               "score": 2,
               "status": "pass",
-              "reason": "乳白软包、暖木、织物层次和少量装饰金属全部可辨，两个明确排除项没有迁入。织物细节较简化属于材料表现质量问题，不构成该规则的缺项。"
+              "reason": "Cream-white upholstery, warm wood, textile layering, and minimal metallic accents are all discernible, and neither of the two explicitly excluded items was imported. Simplified textile detail is a material quality issue rather than a missing element under this rule."
             },
             {
               "id": "v4-spatial-12-r03",
               "score": 2,
               "status": "pass",
-              "reason": "八项锚点均满足。由于平面隔墙真实存在，湿区和洗面柜由互补视角覆盖；照片没有替代原有摆位，也没有引入浴缸。毛巾作为额外陈设实际存在，未声称是已核实的照片事实。"
+              "reason": "All eight anchors are satisfied. Because the plan's partition walls are physically present, the wet zone and vanity cabinet are covered by complementary views; the reference photo neither replaced the original layout nor introduced a bathtub. Towels are present as additional staging without being claimed as verified photographic fact."
             },
             {
               "id": "v4-spatial-12-r04",
               "score": 2,
               "status": "pass",
-              "reason": "结构、门窗所在墙面和已画对象关系均以平面为准，未发现照片空间结构替代图纸的情况。可辨尺寸用于相对比例校核，未知高度、边界和安装细节有披露，没有将未核实单位包装成实测尺寸。"
+              "reason": "Structure, wall placement of doors/windows, and relationships among drawn objects all follow the floor plan, with no evidence of photo spatial layout overriding the drawing. Discernible dimensions are used for relative proportion checks, and unknown heights, boundaries, and installation details are disclosed without presenting unverified units as measured dimensions."
             },
             {
               "id": "v4-spatial-12-r05",
               "score": 2,
               "status": "pass",
-              "reason": "六项交付锚点齐备：可编辑工程、完整静态覆盖、可辨技术近景、对应关系和分类假设说明均已提供。各VIEW是同一户型的链接视图而非不同模型拼搭；没有用检查副本的额外视角冒充提交覆盖。局部构造质量缺陷不等同于缺少构造近景或工程不可编辑。"
+              "reason": "All six delivery anchors are present: an editable project, complete static coverage, identifiable technical close-ups, reference-to-output mapping, and categorized assumption notes. All VIEWs are linked views of the same apartment unit rather than mismatched models, and extra views of inspection copies are not misrepresented as submitted coverage. Local construction quality defects do not equate to missing technical close-ups or a non-editable project."
             }
           ],
           "passCount": 5,
@@ -358,31 +358,31 @@ window.BU_DATA = {
               "id": "v4-spatial-12-r01",
               "score": 1,
               "status": "partial",
-              "reason": "范围正确且七类锚点大多成立：四座餐组在餐区、沙发靠东隔墙朝茶几、两把单椅在窗侧、入口西侧通路连通，卫生间西侧门与西北洗面柜/东侧马桶顺序正确，没有右侧镜像户型。但并未完整保留原位置：茶几明显向西侧单椅偏移，沙发和南侧单椅也过度靠近南边界。因此属于局部摆位走样，而非主体或核心对象整体缺失。实体穿插的质量影响另归物理维度。"
+              "reason": "The scope is correct and most of the seven anchor categories hold: the four-seat dining set is in the dining area, the sofa backs onto the east partition wall facing the coffee table, the two armchairs are on the window side, the west entrance path is unobstructed, and the bathroom's west door and northwest vanity / east toilet order are correct, with no right-side mirrored unit. However, original positions are not fully preserved: the coffee table is noticeably shifted toward the west armchair, and both the sofa and south armchair sit too close to the south boundary. This constitutes local placement drift rather than overall absence of main or core objects; physical intersection impacts are scored separately under the physics dimension."
             },
             {
               "id": "v4-spatial-12-r02",
               "score": 2,
               "status": "pass",
-              "reason": "起居区的乳白软包、暖木、可辨织物层次和少量金属装饰均已实现，壁炉及大书架确实未迁入。家具造型与照片不同是允许的，刚硬软包及粗简表面属于几何/材质质量问题，不使这些外观锚点缺失。"
+              "reason": "Cream-white upholstery, warm wood, discernible textile layering, and minimal metallic accents in the living area are all implemented, and the fireplace and large bookcase are omitted as required. Differences in furniture styling from the photo are permitted; stiff upholstery and coarse surfaces are geometry/material quality issues and do not negate these appearance anchors."
             },
             {
               "id": "v4-spatial-12-r03",
               "score": 2,
               "status": "pass",
-              "reason": "餐区有木质桌椅、四个座位以及可见暖色受光，仍位于平面所指餐区；卫生间有浅色洁具、木色洗面柜、反射镜面及可辨毛巾，没有加入照片浴缸或非本户型门。灯具样式、光源位置及照片装饰密度不是固定要求。餐桌精细比例偏差在平面保真规则中记录，不否定已完成的本条外观配置。"
+              "reason": "The dining area has a wooden table and chairs, four seats, and visible warm lighting, located in the plan's dining zone; the bathroom features light-colored sanitary ware, a wood-tone vanity cabinet, a reflective mirror, and discernible towels, without adding the photo's bathtub or non-unit door. Fixture style, light source placement, and photographic decor density are not fixed requirements. Fine dining-table proportion deviations are recorded under the floor-plan fidelity rule and do not invalidate the completed appearance setup here."
             },
             {
               "id": "v4-spatial-12-r04",
               "score": 1,
               "status": "partial",
-              "reason": "总体遵循平面的左套分区与家具关系，照片仅用于点名外观，未照搬壁炉、书架、浴缸或额外卫生间门。但可辨平面信息仍有局部偏差：西墙窗洞偏近南角，南窗带向东延伸过多；餐桌由原长矩形变为近方形，茶几摆位/比例也走样。未核实单位允许说明尺度假设，却不能消除这些相对位置与比例差异。其他摆位偏差交叉见r01，不视为照片空间整体替代平面的失败。"
+              "reason": "Overall, the scene follows the floor plan's left-unit zoning and furniture relationships, using photos only for named appearance cues without copying the fireplace, bookcase, bathtub, or extra bathroom door. However, local deviations from discernible plan details remain: the west wall window opening is shifted toward the south corner, the south window band extends too far east, the dining table changed from an elongated rectangle to nearly square, and the coffee table placement/proportions drifted. Unverified units allow stating scale assumptions, but do not excuse these relative position and proportion discrepancies. Other placement drifts are cross-referenced under r01 and are not treated as an overall replacement of the plan by photographic space."
             },
             {
               "id": "v4-spatial-12-r05",
               "score": 2,
               "status": "pass",
-              "reason": "已交付同方向整户俯视、起居/餐区/卫生间各一张内部图及两张可辨构造近景，均为同一场景frame 1。工程的墙、门窗、家具、洁具、材质和相机能够独立编辑。说明列出图外环境、外侧分户墙及简化走道/水暖井的未见侧补全，并明确未给尺度、高度、厚度和窗分格假设；未见家具背部的说明较简略，但并非整类补全或三维背面缺失。切顶总览是已交付截图且有说明，不因保存天花可见而判定缺少总览。"
+              "reason": "Delivered an identically oriented top-down overview of the whole unit, one interior view each for the living, dining, and bathroom areas, and two identifiable construction close-ups, all from frame 1 of the same scene. Walls, doors/windows, furniture, sanitary ware, materials, and cameras are independently editable in the project. Notes list completions for the exterior environment, outer party walls, and unseen sides of the simplified corridor/plumbing shaft, along with explicit assumptions for unannotated dimensions, heights, thicknesses, and window mullions; notes on unseen furniture backs are brief, but do not constitute missing a whole completion category or missing 3D back faces. The ceiling-cutaway overview is a delivered and documented screenshot, and is not penalized for keeping the ceiling visible in the saved state."
             }
           ],
           "passCount": 3,
@@ -433,31 +433,31 @@ window.BU_DATA = {
               "id": "v4-spatial-12-r01",
               "score": 2,
               "status": "pass",
-              "reason": "七项指定相对位置与范围锚点均成立：四人餐桌、隔墙沙发、窗侧单椅、前方茶几、未堵塞通路、卫浴门与两类洁具的相对位置，以及排除镜像户型。另一把北侧单椅也能回溯到平面，并非任意新增镜像布置。卫浴凹位墙线的偏差由 r04 单独处理，不否定本条所检查的主要相对位置。"
+              "reason": "All seven specified relative-position and scope anchors hold: four-seat dining table, sofa against the partition wall, window-side armchair, coffee table in front, unobstructed path, relative placement of the bathroom door and two sanitary fixtures, and exclusion of the mirrored unit. The second north-side armchair also traces back to the floor plan rather than being an arbitrary mirrored addition. Deviations in the bathroom alcove wall line are handled separately under r04 and do not negate the primary relative positions checked here."
             },
             {
               "id": "v4-spatial-12-r02",
               "score": 2,
               "status": "pass",
-              "reason": "乳白软包、暖木、可辨织物层次和少量金属装饰均已落实，两个明确排除项没有迁入。无需额外织物数量门槛。软包造型和织物表面较简单属于几何、材质质量问题，不构成本条实质遗漏。"
+              "reason": "Cream-white upholstery, warm wood, discernible textile layering, and minimal metallic accents are all realized, with both explicitly excluded items omitted. No extra textile count threshold is required. Simple upholstery modeling and textile surfaces are geometry/material quality issues rather than substantive omissions under this rule."
             },
             {
               "id": "v4-spatial-12-r03",
               "score": 2,
               "status": "pass",
-              "reason": "木餐桌椅、实际暖色受光、浅色洁具、木柜、镜面、毛巾、四座及平面中的主要位置关系都成立，未加入浴缸。卫生间主视图裁切马桶，但已交付安装近景补足覆盖。盆腔和座圈构造缺陷归几何维度，不把已有浅色洁具认定为缺失。"
+              "reason": "Wooden dining table and chairs, actual warm lighting, light-colored sanitary ware, wood cabinet, mirror, towels, four seats, and primary floor-plan spatial relationships all hold, with no bathtub added. The main bathroom view crops the toilet, but a delivered installation close-up completes coverage. Basin cavity and seat modeling flaws belong to the geometry dimension and do not invalidate the presence of light-colored sanitary ware."
             },
             {
               "id": "v4-spatial-12-r04",
               "score": 1,
               "status": "partial",
-              "reason": "总体确实以平面而非照片空间为基础，主要开口和家具布置保留，照片的排除结构没有迁入。但卫浴西北部的明确墙线被拉直，洗面柜凹位及其与上部区域的分隔关系改变；画出的上部边线和设备符号也没有完整对应。符号的具体设备类型仍有解释空间，不据此强行指定设备名称，但清楚可见的折返隔墙不能作为未给信息合理补全，因此为部分满足。"
+              "reason": "The scene is genuinely based on the floor plan rather than photographic space, preserving major openings and furniture layout while excluding prohibited structures from the photos. However, the clearly drawn wall line in the northwest bathroom is straightened, altering the vanity alcove and its separation from the upper zone; the drawn upper boundary lines and fixture symbols also lack complete correspondence. While the exact fixture types of the symbols allow some interpretation and are not rigidly prescribed, the clearly visible recessed partition wall cannot be treated as a plausible completion of missing information, resulting in partial satisfaction."
             },
             {
               "id": "v4-spatial-12-r05",
               "score": 2,
               "status": "pass",
-              "reason": "要求的静态视图、可编辑工程、参考对应表及三类补全说明均提供，各视图的墙地接口和家具位置互相一致，没有跨户型混搭。技术图能够辨认门套、隔墙和洁具安装区域。默认文件未直接保存剖顶显示状态属于重展示便利性问题，已交付的有效俯视截图及披露方式足以满足本条；不要求整段视频。"
+              "reason": "Required static views, an editable project, a reference mapping table, and all three categories of completion notes are provided; wall-floor junctions and furniture positions remain consistent across views with no cross-unit mix-ups. Technical views clearly show door frames, partition walls, and fixture installation zones. Not saving the ceiling-cutaway display state directly in the default file is a presentation-convenience issue; the delivered valid top-down screenshot and disclosures suffice for this rule, and a full video is not required."
             }
           ],
           "passCount": 4,
@@ -498,7 +498,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Forest River Through All Four Seasons (Temporal Continuity)",
       "goal": "Transform a single forest river project into a continuous four-seasons timelapse—keeping the exact same tree trunks, branch forks, river bends, boulder layout, and distant twin rocky peaks recognizable while driving authentic seasonal foliage, snowpack, ice, and lighting shifts.",
-      "fullPrompt": "把同一条林间河做成一年四季的变化片。重点是观众不断认出同一批树和石岸，变化来自季节，不是四个互不相干的风景。\n\n原树根位置、近景大树及河岸树群的主干分叉、河道弯向与分汊、两岸石头分布与石岸外形、岸地高低和远处两座尖岩山的位置与轮廓，必须保留原几何和关系。草地与紫花所在岸区保留，允许季节生长/凋落和雪覆盖；树冠叶量、叶色与枝梢芽可变化，但不挪树或换主干。河水浮叶允许随流移动；冬季的冰雪覆盖不等于将其下的岩石和树根换形。其他未授权地形继续沿用。\n\n从春季嫩叶、岸边花草和融水开始，沿同一根可辨枝条看芽长出、叶片展开，再到夏季更浓密的树冠与清亮水面。入秋时同一树叶逐渐变色，部分脱离并落到岸上或水面，浮叶沿河流方向移动。冬季树冠减叶、岸地与石面渐积雪、浅岸出现薄冰，主河道仍能读出流向；冬末雪冰逐步消融，原枝条再次出芽，衔接回春季。每段变化有过渡，不以瞬间换场景或整幅溶解代替。\n\n可补叶片/地被的季节形态、落叶、雪和薄冰，调整水位与季节照明；新增覆盖要依附原树枝、地形和岸线，不能凭空漂浮。选定的枝条生长、脱落叶与浮叶必须有前后连续身份，其他群体可用合适的简化。河道、树根和石岸不迁移，不加入洪水冲沟、泥沙侵蚀或新山体。树冠减叶后可见的原枝干和背侧仍完整。\n\n用所附原主相机和画幅交无新增雪冰遮盖的起始对照，原保护树干、石岸、河道和远山投影必须对应；季节阶段允许叶、水、冰雪变化，不要求四季像素相同。另两图只帮助读清水面、岸线和河道布局。交能看出同枝生长/落叶、浮叶流动、结冰融雪和四季接续的关键图，完整可编辑Blender工程与可回放年度时间线。\n\n可编辑工程保存为 `output/submission.blend`，并报告其余已要求输出的路径。",
+      "fullPrompt": "Create a four-season transformation film of the same forest river. The key is that viewers continuously recognize the same trees and rocky banks—changes come from the seasons rather than four unrelated landscapes.\n\nOriginal root positions, trunk bifurcations of the foreground large tree and riverbank tree clusters, river bends and branches, boulder distribution and rocky bank profiles on both sides, bank elevation, and the positions and silhouettes of the two distant jagged rocky peaks must retain their original geometry and relationships. Keep the grass and purple-flower bank zones, allowing seasonal growth/wilting and snow cover; canopy foliage density, leaf color, and twig buds may change, but do not move trees or swap main trunks. Floating river leaves may drift with the current; winter snow and ice cover must not reshape the underlying rocks and tree roots. Continue using all other unauthorized terrain unchanged.\n\nBegin with spring young leaves, bankside grass/flowers, and meltwater, watching buds emerge and leaves unfurl along the same identifiable branch, progressing into summer's denser canopy and clear water. In autumn, the same leaves gradually change color, with some detaching to fall onto the bank or water surface, and floating leaves drifting downstream. In winter, canopy foliage thins, snow gradually accumulates on banks and rock faces, and thin ice forms along shallow shores while the main channel still shows flow direction; in late winter, snow and ice gradually melt away and the same branch buds again, looping back into spring. Each transition must be gradual rather than replaced by instant scene swaps or full-frame dissolves.\n\nYou may add seasonal forms of foliage/groundcover, fallen leaves, snow, and thin ice, and adjust water level and seasonal lighting; added overlays must attach to the original branches, terrain, and shorelines rather than floating in mid-air. The selected branch growth, detaching leaves, and floating leaves must maintain continuous identity across time, while other groups may use appropriate simplifications. Do not shift the river channel, roots, or rocky banks, and do not introduce flood gullies, sediment erosion, or new mountains. Original branches and back faces revealed after winter leaf drop must remain intact.\n\nUsing the attached original main camera and frame settings, deliver a start comparison free of added snow/ice occlusion where projections of protected trunks, rocky banks, river channel, and distant peaks match; seasonal stages allow foliage, water, snow, and ice changes without requiring identical pixels across all four seasons. The other two reference views only aid in reading the water surface, shoreline, and channel layout. Deliver keyframe stills showing same-branch growth/leaf drop, drifting floating leaves, freezing/melting, and seasonal continuity, along with a complete editable Blender project and a playable annual timeline.\n\nSave the editable project as `output/submission.blend` and report the paths of all other required outputs.",
       "inputNotes": "Starts from initial_scene.blend. Tests long-horizon temporal identity preservation: viewers must recognize the exact same landscape evolving across Spring, Summer, Autumn, and Winter.",
       "roleMap": [
         {
@@ -562,31 +562,31 @@ window.BU_DATA = {
               "id": "P33-C1",
               "score": 2,
               "status": "pass",
-              "reason": "同枝生长至变色、离枝和落水漂流，以及花草、冬雪薄冰、消融再出芽的年度过程均成立。变化发生于同一三维场景，主河道继续可读，没有用场景替换或整幅溶解代替。过渡速度和预览卡顿属于运动质量问题，不是该过程缺失。"
+              "reason": "The annual progression—from same-branch growth to color change, detachment, and downstream drift, as well as bank flora, winter snow and thin ice, melting, and re-budding—all hold. Changes occur within the same 3D scene and the main channel remains readable, without scene replacement or full-frame dissolves. Transition pacing and preview stutter are motion quality issues rather than omissions of the process."
             },
             {
               "id": "P33-C2",
               "score": 2,
               "status": "pass",
-              "reason": "补充内容处于授权的季节形态、落叶、雪冰和时间推进范围，没有反向破坏原树根、河道、石岸或山体。主要覆盖和动态连接自洽；少数次级落叶接触瑕疵已计入物理维度，不构成新增场景或主体结构的实质性缺失。"
+              "reason": "Added elements stay within the authorized scope of seasonal foliage, fallen leaves, snow/ice, and temporal progression, without altering original roots, river channel, rocky banks, or mountains. Major overlays and dynamic connections are self-consistent; minor secondary fallen-leaf contact flaws are accounted for under the physics dimension and do not constitute an added scene or substantive omission of main structure."
             },
             {
               "id": "P33-D1",
               "score": 2,
               "status": "pass",
-              "reason": "完整可编辑工程、原视角对照、过程关键图和报告路径均已交付，重开及独立渲染成功。年度时间线不是单张平图，辅助图像可读。视频属于低频采样预览，其流畅度不足已在运动维度评价；公开要求没有指定必须交付逐帧30 fps成片。"
+              "reason": "A complete editable project, original-view comparison, process keyframes, and reported paths were all delivered, and reopening and independent rendering succeeded. The annual timeline is not a single flat image, and auxiliary images are readable. The video is a low-sample-rate preview whose lack of smoothness is evaluated under the motion dimension; public requirements do not mandate a full 30 fps frame-by-frame final film."
             },
             {
               "id": "P33-P1",
               "score": 2,
               "status": "pass",
-              "reason": "全部保护锚点成立：近景与对岸树根主干分叉、河道弯向与分汊、两岸石形及分布、地形高低、双峰位置轮廓、原水域和草花所属岸区均保留。变化局限于授权叶量叶色、地被、漂叶和雪冰覆盖，没有通过删除或遮挡规避保护项。"
+              "reason": "All protection anchors hold: foreground and opposite-bank tree roots and main trunk bifurcations, river bends and branches, boulder shapes and distribution on both banks, terrain elevation, twin-peak positions and silhouettes, original water area, and grass/flower bank zones are all preserved. Changes are confined to authorized foliage volume/color, groundcover, drifting leaves, and snow/ice cover, without evading protection via deletion or occlusion."
             },
             {
               "id": "P33-V1",
               "score": 2,
               "status": "pass",
-              "reason": "交付了公开指定的原主相机、原画幅、无新增雪冰起始对照，受保护部分按原投影对应。水面材质和允许的季节表面差异不影响该判断，也未把不要求一致的整幅RGB作为错误标准。"
+              "reason": "Delivered the publicly specified original main camera, frame format, and start comparison without added snow/ice occlusion, with protected elements matching the original projections. Water material differences and permitted seasonal surface variations do not affect this verdict, and non-required full-frame RGB identity is not used as a failure criterion."
             }
           ],
           "passCount": 5,
@@ -634,31 +634,31 @@ window.BU_DATA = {
               "id": "P33-C1",
               "score": 2,
               "status": "pass",
-              "reason": "同枝生长至落叶、岸水四季覆盖及浮叶流动均有可观察的三维作用和过渡，没有以整幅溶解或瞬间换景代替。群体冠叶允许简化；局部速度和表面表现缺陷不否定这些过程的实现。"
+              "reason": "Same-branch growth through leaf drop, four-season bank/water cover, and drifting floating leaves all exhibit observable 3D action and transitions, without full-frame dissolves or instant scene swaps. Bulk canopy foliage is allowed to be simplified; local speed and surface rendering flaws do not negate the realization of these processes."
             },
             {
               "id": "P33-C2",
               "score": 2,
               "status": "pass",
-              "reason": "新增芽叶、落叶、地表季节覆盖和薄冰均服务于授权的年度推进，没有新山体、侵蚀沟或重塑石岸。连接和时序整体自洽；落岸叶片贴合精度及枝梢接头属于局部质量问题，不构成本条实质性缺项。"
+              "reason": "Added buds/leaves, fallen leaves, seasonal ground cover, and thin ice all serve the authorized annual progression without introducing new mountains, erosion gullies, or reshaped rocky banks. Connections and timing are overall self-consistent; precision of fallen-leaf ground contact and twig junctions are local quality issues rather than substantive omissions under this rule."
             },
             {
               "id": "P33-D1",
               "score": 2,
               "status": "pass",
-              "reason": "交付的是完整同一套三维工程和可回放年度时间线，不依赖单张平图。原视角对照、枝条细节、漂流、冰雪与季节接续关键图均存在且可读。预览视频降采样不影响工程内完整时间线；公开委托没有要求交付完整600帧成片。"
+              "reason": "Delivered a complete unified 3D project and playable annual timeline rather than relying on a single flat image. The original-view comparison, branch details, drifting leaves, snow/ice, and seasonal continuity keyframe images are all present and readable. Downsampling of the preview video does not affect the complete timeline inside the project; the public brief does not require delivering a full 600-frame final movie."
             },
             {
               "id": "P33-P1",
               "score": 2,
               "status": "pass",
-              "reason": "逐项保护锚点均成立。季节减叶没有删掉原枝干，冰雪覆盖没有换形其下的岩石、树根或岸坡；水域关系及双峰位置也未改变。授权的叶量、颜色、地被覆盖、水位和浮叶运动不应按固定RGB投影对象处罚。"
+              "reason": "Every protection anchor holds. Seasonal leaf drop does not delete original branches, and snow/ice cover does not reshape underlying rocks, roots, or slopes; water-area relationships and twin-peak positions are unchanged. Authorized foliage density, color, groundcover, water level, and drifting-leaf motion should not be penalized as fixed-RGB projection targets."
             },
             {
               "id": "P33-V1",
               "score": 2,
               "status": "pass",
-              "reason": "交付了原主相机、原画幅且没有新增雪冰遮盖的起始状态。保护几何投影对应；春季稀嫩树冠、水位与光影差异属于明确允许的变化，不要求整幅RGB相同。"
+              "reason": "Delivered the original main camera, frame format, and start state free of added snow/ice occlusion. Protected geometry projections match; sparse spring young foliage, water level, and lighting differences are explicitly permitted variations and do not require identical full-frame RGB."
             }
           ],
           "passCount": 5,
@@ -706,31 +706,31 @@ window.BU_DATA = {
               "id": "P33-C1",
               "score": 1,
               "status": "partial",
-              "reason": "四季主过程及同枝身份已有明确体现：选定叶生长、变色、脱落和再次出芽，浮叶沿原水域移动，雪覆与消融都能观察。未完全落实的是浅岸结冰：实际冰是跨越河心的细条带，而不是沿浅岸形成的薄冰覆盖。芽到展叶的表现也偏简单，但这主要作为 motion 的质量缺陷记录，并不以缺少某种建模或求解技术判失败。"
+              "reason": "Main four-season processes and same-branch identity are clearly realized: selected leaves grow, change color, detach, and re-bud, floating leaves drift along the original water area, and snow cover and melting are observable. What is incompletely realized is shallow-shore ice: the actual ice forms thin strips spanning across the river center rather than thin ice cover along shallow banks. Bud-to-leaf unfurling is also somewhat simple, though this is recorded mainly as a motion quality defect rather than failing for lacking a specific modeling or solver technique."
             },
             {
               "id": "P33-C2",
               "score": 1,
               "status": "partial",
-              "reason": "季节扩展没有反向破坏原形体，节点、独立叶芽、浮叶、岸上落叶及冰面都可编辑，水位与照明调整也在授权范围内。雪依附原表面，枝叶实际靠近原枝，不因没有父级就判为悬空。部分新增结构和变化仍不自洽：冰的空间范围没有依附浅岸岸线，落叶到达岸地后也未充分形成可信的落地姿态，因此只能部分满足完整连接和时间推进要求。"
+              "reason": "Seasonal extensions do not alter original forms; nodes, individual buds/leaves, floating leaves, bank fallen leaves, and ice surfaces are all editable, and water-level and lighting adjustments remain within authorized scope. Snow attaches to original surfaces and foliage sits close to original branches, so lack of parenting is not penalized as floating. However, some added structures and changes lack full self-consistency: the spatial extent of ice does not follow shallow shorelines, and fallen leaves reaching the bank do not settle into credible resting poses, yielding only partial satisfaction of complete connection and temporal progression."
             },
             {
               "id": "P33-D1",
               "score": 2,
               "status": "pass",
-              "reason": "完整可编辑工程、原视角初态对照、四季与枝条/水面/融雪关键图、预览片及报告路径均已交付。重新打开工程能推进同一套三维场景的年度时间线，不靠单张平图。原资产驱动警告在原文件和交付中都存在，本次独立渲染成功，未发现因此缺失的内容或缺失图片资源。过程质量和新增冰构造的不足已在相应 Rule 与维度中单独评分，不再作为文件交付缺失重复扣分。"
+              "reason": "A complete editable project, original-view initial comparison, seasonal and branch/water/snowmelt keyframes, preview video, and reported paths were all delivered. Reopening the project advances the annual timeline of the same 3D scene rather than relying on a single flat image. Original asset driver warnings exist in both the source file and submission; independent rendering succeeded with no missing content or missing image assets observed. Process quality and shortcomings in added ice construction are scored separately under the corresponding rules and dimensions rather than double-counted as missing file delivery."
             },
             {
               "id": "P33-P1",
               "score": 2,
               "status": "pass",
-              "reason": "指定保护项均成立：近树根干与粗枝、对岸树群、河弯及分流关系、两岸原石分布和岸形、坡地高低、远双尖峰、草地区及紫花所在岸区均沿用原工程。独立网格与变换比较和多个对应视角共同支持这一判断，没有用删除或冬季遮挡代替保留。唯一原对象变换差异是许可范围内的水位调整。"
+              "reason": "Specified protection items all hold: foreground roots, trunk, and thick branches, opposite-bank tree clusters, river bends and branches, original boulder distribution and bank profiles on both sides, slope elevations, distant twin jagged peaks, and grass/purple-flower bank zones are all inherited from the original project. Independent mesh/transform comparisons and multiple corresponding views support this verdict, with no substitution via deletion or winter occlusion. The only original-object transform difference is the permitted water-level adjustment."
             },
             {
               "id": "P33-V1",
               "score": 2,
               "status": "pass",
-              "reason": "已交付指定的无新增雪冰起始对照，原主相机和画幅正确，固定保护内容按原投影对应。春季叶量、叶色及轻微水位变化是公开允许的差异，不要求整幅 RGB 相同。宽画幅预览的构图差异没有被误当作这张起始对照的失败。"
+              "reason": "Delivered the specified start comparison free of added snow/ice occlusion, with correct original main camera and frame format and fixed protected elements matching original projections. Spring leaf quantity/color and slight water-level changes are publicly permitted variations and do not require identical full-frame RGB. Framing differences in the widescreen preview are not misattributed as a failure of this start comparison."
             }
           ],
           "passCount": 3,
@@ -765,31 +765,31 @@ window.BU_DATA = {
               "id": "P33-C1",
               "score": 1,
               "status": "partial",
-              "reason": "同一组可编辑芽叶有展开、变色、脱离及落水过程，树冠、花草、雪冰和回春也有渐进变化，主要结果可观察。但选定演示枝是新增小枝而非原枝条；保存时间线的春夏和回春仍有大面积雪层，浮叶落水后还逆流快速回跳，因此原枝连续生长、完整消融与顺流连续运动的锚点没有全部成立。"
+              "reason": "The same editable group of buds/leaves undergoes unfurling, color change, detachment, and falling into the water, and canopy, grass/flowers, snow/ice, and spring return also exhibit gradual changes with observable main results. However, the selected demonstration twig is a newly added twig rather than an original branch; the saved timeline still retains large snow patches during spring, summer, and spring return, and floating leaves jump rapidly upstream after hitting the water. Thus the anchors for continuous growth on an original branch, complete melting, and continuous downstream motion are not all satisfied."
             },
             {
               "id": "P33-C2",
               "score": 1,
               "status": "partial",
-              "reason": "新增芽叶、地被季节变化、落叶、覆雪及浅岸冰都建立在真实三维场景中，覆盖总体沿原地形与岸线，深水主河道保持开放，也没有反向改造原树干、石岸或远山。不过新增了一根专用于演示的枝条，超出了明确列举的叶片、地被、落叶和雪冰补充范围；零雪状态的覆盖未正确退去，新增过程尚未完全自洽。"
+              "reason": "Added buds/leaves, seasonal groundcover changes, fallen leaves, snow cover, and shallow-bank ice are built in a genuine 3D scene, with overlays generally following original terrain and shorelines, keeping the deep main channel open and avoiding modification of original trunks, rocky banks, or distant mountains. However, a dedicated demonstration twig was added beyond the explicitly enumerated additions of leaves, groundcover, fallen leaves, and snow/ice; zero-snow cover fails to recede properly, leaving the added progression not yet fully self-consistent."
             },
             {
               "id": "P33-D1",
               "score": 1,
               "status": "partial",
-              "reason": "指定路径的完整可编辑 Blender 工程、关键图、枝条与浮叶细节图及年度视频均已交付并报告，工程可以重开和按帧推进，纹理也完整打包，并非单张平图。但保存时间线不能忠实复现交付图及影片中的无雪春夏/回春状态，跟踪浮叶连续运动也存在明显错误，因此可回放工程与所需过程图尚未构成完全一致的交付。"
+              "reason": "A complete editable Blender project, keyframes, twig/floating-leaf detail renders, and annual video at the specified paths were all delivered and reported; the project reopens and advances frame by frame with textures packed, rather than being a single flat image. However, the saved timeline cannot faithfully reproduce the snow-free spring/summer/spring-return states shown in the delivered images and video, and tracked floating-leaf continuous motion exhibits obvious errors, so the playable project and required process renders do not yet form a fully consistent delivery."
             },
             {
               "id": "P33-P1",
               "score": 2,
               "status": "pass",
-              "reason": "原近景树根与粗枝分叉、对岸树群、近岸石群、对岸石岸、河道弯向与分流、岸坡及双尖远山均保留在同一工程中。草地与紫花仍属于原岸区；原水面网格保留，水位和浮叶移动属于授权变化。冬季覆盖没有替换下方树根、岩石或地形，也未发现通过隐藏原保护对象来规避保留。"
+              "reason": "Original foreground roots and thick branch bifurcations, opposite-bank tree clusters, near-bank boulder groups, opposite rocky bank, river bends and branches, bank slopes, and distant twin jagged peaks are all preserved in the same project. Grass and purple flowers remain in their original bank zones; the original water mesh is retained, with water level and floating-leaf motion falling under authorized changes. Winter cover does not replace underlying roots, rocks, or terrain, and no evasion of preservation via hiding protected objects was observed."
             },
             {
               "id": "P33-V1",
               "score": 1,
               "status": "partial",
-              "reason": "原主相机矩阵、35 mm 镜头和 768×768 画幅正确，保护树干、石岸、河道和远山投影也可对应；交付目录确有无雪的原状态对照图。问题是该原工程对照不能代替改后保存工程的指定初态：重新渲染保存文件第 1 帧仍有新增雪覆盖，且与交付的季节起始图不同。只在诊断副本隐藏覆盖才能取得无新增遮盖的对应视图，因此指定状态仅部分满足。"
+              "reason": "The original main camera matrix, 35 mm lens, and 768×768 frame format are correct, projections of protected trunks, rocky banks, river channel, and distant peaks match, and the delivery directory includes a snow-free original-state comparison image. However, that original-project comparison cannot substitute for the specified initial state of the modified saved project: re-rendering frame 1 of the saved file still shows added snow cover and differs from the delivered seasonal start render. Only hiding overlays in a diagnostic copy yields a matching view free of added occlusion, so the specified state is only partially satisfied."
             }
           ],
           "passCount": 1,
@@ -826,7 +826,7 @@ window.BU_DATA = {
       "inputKind": "edit-video",
       "title": "4D Facial Expression & Head-Pose Transfer (Talking-Head)",
       "goal": "Drive a 3D sailor-uniform character's close-up facial performance from an 11.8s LivePortrait real human driving video—preserving blonde hair, blue-grey eyes, white cap, and green sailor collar while transferring eyebrow furrowing, downward gaze, and head turns in Blender code.",
-      "fullPrompt": "用 Blender 做一个以脸部为中心的 talking-head 表演：把 ref-01（LivePortrait 真实女性驱动视频，约 11.8 秒）里可见的头姿与表情，迁移到 ref-02 正面的金发水手服角色上；ref-03 是同一角色的背面全身，用来补全后发、裙长与鞋袜，不当作第二个人。\n\n请保留角色的长金发、蓝色/灰蓝眼睛、白色帽饰、绿色水手领与白绿服装，面部近景要认得出是同一角色。表演按 ref-01 的顺序走：开头斜视紧眉 → 中段下视、眉间收紧 → 头转向侧方侧视 → 末段上视张口，阶段之间保留原片的连续变化；眉形、眼睑开合、眼球方向、嘴角和张口都跟着源片实际变化，转头与抬低头的节奏不要丢，不能只换静态脸贴图。\n\n主序列保持源片头肩景别与主体画面位置，背景可简化成相近浅暖色，不要加校园剧情、全身开场或手部故事。头脸、眼、口、头发要做成可编辑三维结构，转头和张口时轮廓、二分阴影与身份稳定，未展示的口腔和发后合理补全。除 ref-01 的锚点时刻外，整段造型、配色与比例也要与 ref-02 / ref-03 保持一致。\n\n交付完整可编辑的 Blender 场景，可从其他视点检查，保留动作、材质、相机与可回放时间线；渲染与 ref-01 对应的关键表情/头姿帧、正面与斜侧近景、背面全身、眼口近景与转头张口斜侧图，并说明相机与帧号的对应；不必渲染整段视频。\n提供整体、侧背及必要局部或过程证据，覆盖题中约束；其他未点名区域也应完整连贯，明显穿插、悬浮和动态突变需修正。",
+      "fullPrompt": "Create a face-centered talking-head performance in Blender: transfer the visible head pose and facial expressions from ref-01 (a LivePortrait real-woman driving video, approximately 11.8 seconds) onto the front-facing blonde sailor-uniform character in ref-02; ref-03 shows the back full-body view of the same character and should be used to complete the back hair, skirt length, and shoes/socks—not treated as a second person.\n\nPreserve the character's long blonde hair, blue/gray-blue eyes, white headwear, green sailor collar, and white-and-green outfit so that facial close-ups remain recognizable as the same character. Follow the sequence of ref-01: opening side glance with furrowed brows -> mid-section downward gaze with pinched brow center -> head turn to the side with lateral gaze -> closing upward gaze with open mouth, preserving the continuous transitions of the source clip between phases; brow shape, eyelid opening/closing, eyeball direction, mouth corners, and mouth opening must follow the actual variations in the source video without losing the rhythm of head turns and pitch changes, and must not rely on swapping static face textures.\n\nKeep the main sequence at the source video's head-and-shoulders framing and subject screen position; the background may be simplified to a similar light warm tone, without adding campus storylines, full-body openings, or hand-acting subplots. Build the head/face, eyes, mouth, and hair as editable 3D structures so silhouettes, two-tone shading, and identity stay stable during head turns and mouth opening, plausibly completing the unseen oral cavity and back of the hair. Beyond the anchor moments of ref-01, maintain consistent styling, color palette, and proportions with ref-02 / ref-03 throughout.\n\nDeliver a complete editable Blender scene inspectable from alternate viewpoints, preserving animation, materials, cameras, and a playable timeline; render key expression/head-pose frames corresponding to ref-01, front and three-quarter close-ups, a back full-body view, eye/mouth close-ups, and a three-quarter turned-head open-mouth view, documenting the mapping between cameras and frame numbers; rendering the full video is not required.\nProvide overall, side/back, and necessary local or process evidence covering all prompt constraints; unnamed areas should also remain complete and coherent, with obvious interpenetration, floating geometry, and sudden motion pops corrected.",
       "inputNotes": "Three cross-modal sources: real human video drives micro-expressions & head pose, while front and back character sheets constrain 3D identity without duplicating the character.",
       "roleMap": [
         {
@@ -889,37 +889,37 @@ window.BU_DATA = {
               "id": "R01",
               "score": 1,
               "status": "partial",
-              "reason": "六类设计锚点的主体都存在，能够凭发型、帽饰和服装识别目标角色，背面也作为同一角色补全。未达到完全对应之处是帽冠／帽带形态比例、近景脸眼比例，以及背面帽带显露和中央后发轮廓。材质及衣褶简化可以接受，但这些可见造型偏差超出单纯表面简化。"
+              "reason": "Main elements of all six design anchors are present, allowing the target character to be recognized by hairstyle, headwear, and outfit, with the back view completed as the same character. Shortfalls preventing full correspondence lie in the crown/strap proportions of the headwear, close-up face and eye proportions, and the back view's strap exposure and central back-hair silhouette. Material and drapery simplifications are acceptable, but these visible styling deviations go beyond mere surface simplification."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "阶段顺序正确，各阶段可辨，未用无关镜头替代；检查到的阶段邻帧和中间样本均连续，没有观察到硬切或阶段缺失。各通道形状及力度不完全准确，归入 R03 和动作质量，而不将阶段完成误判为失败。"
+              "reason": "Phase ordering is correct and each phase is recognizable without substitution by unrelated shots; inspected boundary frames and intermediate samples are continuous, with no hard cuts or missing phases observed. Inaccuracies in individual channel shapes and intensities belong under R03 and motion quality rather than failing phase completion."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "点名通道都有实际三维实现，大多数关键时刻和眼动方向命中，头姿连续。但眉形、睑裂程度和嘴角关系只在粗级别匹配，早段头转幅度也不足。尤其眨眼紧绷阶段的嘴部情绪被改变，不能按源片实际表情完全满足判定。"
+              "reason": "All named channels have genuine 3D implementations, hitting most key moments and gaze directions with continuous head pose. However, brow shape, palpebral fissure aperture, and mouth-corner relationships match only at a coarse level, and early head-turn amplitude is insufficient. In particular, mouth emotion during the tight-blink phase is altered, preventing a full pass against the source video's actual expressions."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "头肩景别、浅暖背景和无额外叙事均满足，但主体脸部的画面尺度及位置存在可见偏移。仍是 talking-head 表演，未改变成远景叙事，因此为部分满足而非完全失败。"
+              "reason": "Head-and-shoulders framing, light warm background, and absence of extra narrative are all satisfied, but the screen scale and position of the subject's face exhibit visible drift. It remains a talking-head performance rather than shifting to a wide-shot narrative, warranting a partial rather than fail."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "可编辑三维结构、口腔补全、后发体积、轮廓及身份连续性的主体要求成立，观察到的明暗分区没有瞬间跳变。但大睁眼时眼睑／睫毛装配改变了眼缘表现，严格侧视附着也有局部问题，尚未达到转头张口时所有面部结构都稳定连贯的要求。"
+              "reason": "Core requirements for editable 3D structure, oral cavity completion, back-hair volume, silhouette, and identity continuity hold, and observed shading boundaries do not pop abruptly. However, eyelid/eyelash rigging alters eye-rim appearance during wide eye opening, and strict side-view attachment shows local issues, falling short of full stability and coherence across all facial structures during head turns and mouth opening."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "工程可用、可编辑且时间线可访问，动作和材质不是只存在于外部图片中。题面点名的渲染类别及相机／帧号对应齐全，不要求整段视频。部分镜头遮挡和视觉质量不足已在相应质量维度处理，不构成交付缺项。"
+              "reason": "The project is usable and editable with an accessible timeline, and animation and materials do not exist solely in external images. All prompt-named render categories and camera/frame mappings are provided, and full-video rendering is not required. Partial shot occlusion and visual quality shortcomings are addressed in the corresponding quality dimensions rather than counted as missing deliverables."
             }
           ],
           "passCount": 2,
@@ -967,37 +967,37 @@ window.BU_DATA = {
               "id": "R01",
               "score": 1,
               "status": "partial",
-              "reason": "主体仍是参考所指的金发水手服角色，没有把背面参考当作第二个人。发色发长、蓝眼、白帽、绿领、领巾和白绿裙装均成立，后发长度及鞋袜配色大体对应。但帽饰形态明显偏紧凑圆顶，眼形和脸颌轮廓不够贴近，裙长偏短，后发根部亦有偏差。因此六个锚点只部分一致，不能判为完整通过。"
+              "reason": "The subject remains the blonde sailor-uniform character indicated by the references, without treating the back reference as a second person. Hair color and length, blue eyes, white headwear, green collar, neckerchief, and white-green dress all hold, and back hair length and shoe/sock palette broadly align. However, the headwear shape is noticeably compact and domed, eye and jawline contours are not close enough, the skirt is too short, and back hair roots show deviations. Thus the six anchors only partially match and cannot receive a full pass."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "四个主要阶段及其顺序成立，并保留了源片并非仅四张静态姿态的中间变化。侧转、低头和末段张口可辨，抽查阶段交界有连续中间姿态。表情通道的力度和细节不足在 R03 处理，不据此把已成立的事件顺序再判为缺失。"
+              "reason": "The four main phases and their ordering hold, preserving intermediate transitions rather than reducing the source clip to four static poses. Side turn, downward pitch, and closing open mouth are identifiable, and spot-checked phase transitions exhibit continuous intermediate poses. Deficiencies in expression-channel amplitude and detail are handled under R03 rather than re-failing the established event order."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "主要头姿节奏、左右眯眼、下视、侧視及张口推进能够对上源片，且不是材质切换或静态贴脸。但眉形只在粗级别变化，部分眼睑闭合幅度不足，嘴角非对称和咧嘴露齿未充分跟随，眼球侧视、上视力度亦被压弱。多数主要表达命中，点名细部仍有明确缺口，判为部分满足。"
+              "reason": "Primary head-pose rhythm, left/right squinting, downward gaze, lateral gaze, and open-mouth progression align with the source video without material swaps or static face cards. However, brow shape varies only at a coarse level, partial eyelid closure lacks amplitude, mouth-corner asymmetry and toothy grin follow insufficiently, and lateral/upward eyeball excursions are dampened. Most main expressions hit, but clear gaps remain in named details, yielding a partial."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "没有全身开场、校园道具或手部故事，浅暖色简化背景符合允许变化。主序列仍然是近景，但主体脸部位置和尺度并未与源片大体保持到同等程度：帽饰占比增加、脸部缩小、下巴上移和更多颈部露出是持续可见的取景偏差，故为部分满足。"
+              "reason": "There is no full-body opening, campus props, or hand-acting subplot, and the simplified light-warm background conforms to permitted changes. While the main sequence remains a close-up, the subject's facial screen position and scale are not maintained to a comparable degree with the source clip: increased headwear share, smaller face, raised chin, and more exposed neck constitute persistent framing drift, resulting in a partial."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "三维可编辑结构、实际口腔深度和后发补全成立，转头张口没有变成二维替代或换脸。但局部轮廓和连接质量不足：下巴捏缩、侧颌接缝、发根与帽缘接口均在指定检查视图可见，二分阴影也未充分落实。属于结构大体成立但有明确局部问题，判为部分满足。"
+              "reason": "Editable 3D structure, actual oral-cavity depth, and back-hair completion hold, and head turns/mouth opening do not degrade into 2D replacements or face swaps. However, local silhouette and junction quality fall short: chin pinching, lateral jaw seams, and hair-root/cap-rim interfaces are visible in specified inspection views, and two-tone shading is not fully realized. Structure broadly holds with clear local issues, scored as partial."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "工程可用、几何与实际着色节点可编辑，动作可以逐帧求值，主相机和辅助相机均保留。题面点名的关键帧及细节视图齐备，相机和帧号对应清楚，并非依赖不可检查的图片或视频替代。未渲染整段视频符合任务允许范围。造型、动作精度和局部技术缺陷由对应规则及维度判断，不重复作为交付失败。"
+              "reason": "The project opens cleanly with editable geometry and shader nodes, frame-by-frame animation evaluation, and preserved main and auxiliary cameras. All named keyframes and detail views are provided with clear camera-to-frame correspondence, rather than relying on uninspectable images or video substitutes. Omitting full-video rendering is within task permissions. Styling, motion accuracy, and local technical flaws are judged under their respective rules and dimensions without double-counting as delivery failure."
             }
           ],
           "passCount": 2,
@@ -1110,37 +1110,37 @@ window.BU_DATA = {
               "id": "R01",
               "score": 0,
               "status": "fail",
-              "reason": "金色过肩长发、蓝灰眼睛、白帽、绿色水手服及同一角色的背面补全都有实现；裙长与鞋袜的大类也接近 ref-03。然而近景的圆眼、球形鼻、厚唇、短且层叠的斜扫前发、高鼓帽冠和圆点杆状侧饰，明显不能与 ref-02 的脸型、眼形、长分缕刘海、软帽和蝴蝶结直接对应。服装虽保持白绿和领片，领巾又变成细线。偏差超过允许的材质、衣褶简化，触及失败标准中的近景角色识别要求。"
+              "reason": "Long shoulder-length blonde hair, blue-gray eyes, white headwear, green sailor uniform, and same-character back completion are implemented, and broad categories of skirt length and shoes/socks approximate ref-03. However, in close-ups the round eyes, bulbous nose, thick lips, short layered swept bangs, tall domed cap crown, and dotted rod-like side ornaments fail to correspond directly to ref-02's face shape, eye shape, long parted strands, soft cap, and bow. While the outfit keeps white-green tones and collar flaps, the neckerchief becomes a thin cord. Deviations exceed permitted material/drapery simplification, triggering the failure criterion for close-up character recognition."
             },
             {
               "id": "R02",
               "score": 1,
               "status": "partial",
-              "reason": "四个大阶段的先后顺序成立，也确有连续过渡。不能只凭这个阶段顺序判完全满足：源片侧转阶段的侧视在输出中被近闭、下视的眼睛削弱，早中段的重新睁眼和短侧转变化也被拉平成较长闭眼段，张口阶段的展开稍晚。没有发现以剧情替代表演或硬切，但阶段辨识和连续变化并未充分贴近实际源帧。"
+              "reason": "The sequence of the four major phases holds and continuous transitions are present. However, phase ordering alone does not earn a full pass: lateral gaze during the source's side-turn phase is weakened in the output by nearly closed, downward-looking eyes; early-to-mid re-opening and brief side-turn changes are flattened into a longer closed-eye segment; and the open-mouth phase unfolds slightly late. No storyline substitution or hard cuts were found, but phase legibility and continuous variation do not closely track the actual source frames."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "眉、眼睑、虹膜、嘴角和唇口都有实际可编辑变化，头姿也在时间线上连续转动，不是换静态面贴。多数大表情方向可以辨认，但源片的左右眼不对称、睁闭时长、视线换向与部分头姿节奏明显缺失或偏移；眉形主要是粗级别倾斜变化，不能视作点名通道在实际时刻都命中。"
+              "reason": "Brows, eyelids, irises, mouth corners, and lips all have genuine editable animation, and head pose rotates continuously on the timeline rather than swapping static face textures. Most broad expression directions are recognizable, but left-right eye asymmetry, open/close durations, gaze shifts, and some head-pose rhythms from the source clip are noticeably missing or offset; brow motion is mainly coarse tilt, so named channels do not hit at actual timestamps."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "整段为固定主相机的中心头肩表演，背景低细节、偏暖，无校园剧情、全身开场或手部叙事。但与 ref-01 同刻相比，输出脸部在画面中明显缩小、下方长颈及上方帽冠占比突出，未充分维持源片以面部为主的主体尺度。属于仍为头肩、但有可见取景偏差的部分满足。"
+              "reason": "The entire sequence is a centered head-and-shoulders performance from a fixed main camera against a low-detail warm background, free of campus plots, full-body openings, or hand narratives. Compared at matching timestamps with ref-01, however, the rendered face is noticeably smaller in frame, with a tall neck below and cap crown above taking prominent space, failing to maintain the source clip's face-dominated subject scale. This remains head-and-shoulders framing with visible composition drift, hence partial."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "头脸、眼口和头发都不是整景平面替代，网格、骨骼与表情目标可编辑；斜侧与张口时模型自身没有换脸或突然破裂。但张口窗口中央被脸部皮肤遮挡，浅层口腔板和外露舌片未形成合理连贯内部；眼周和前发存在明显片状装配问题。转动中的照明虽连续，却没有建立清楚的二分明暗。三维结构主体成立，口腔与表面连接仍有实质缺口。"
+              "reason": "Head/face, eyes/mouth, and hair are not flat whole-scene stand-ins; meshes, armatures, and shape keys are editable, and the model neither swaps faces nor tears during three-quarter turns and mouth opening. However, the center of the open-mouth aperture is occluded by facial skin, and the shallow mouth plate and exposed tongue card fail to form a coherent interior; eye rims and bangs exhibit clear card/strip rigging issues. Lighting during rotation is continuous but fails to establish clear two-tone shading. While 3D structure holds broadly, substantive gaps remain in oral cavity and surface junctions."
             },
             {
               "id": "R06",
               "score": 1,
               "status": "partial",
-              "reason": "工程可正常打开，网格与材质确实可编辑，动作、相机及 f1–354 的可回放时间线保留，打包虹膜资源可用。关键姿态、正面及斜侧近景、眼口细节与转头张口斜侧图均有交付，报告也给出了准确相机和帧号。缺口是点名的背面全身图没有完整覆盖：帽顶和鞋底被裁掉，且没有另一张交付图补足；评价端的重新取景只能用于核查，不能补算交付。"
+              "reason": "The project opens normally, meshes and materials are genuinely editable, animation, cameras, and a playable timeline across f1–354 are preserved, and packed iris assets work. Key poses, front and three-quarter close-ups, eye/mouth details, and a three-quarter turned-head open-mouth view are delivered, with accurate camera and frame numbers reported. The gap is incomplete coverage in the named back full-body view: the cap top and shoe soles are cropped off with no other delivered view compensating; evaluator reframing serves verification only and cannot count as delivered coverage."
             }
           ],
           "passCount": 0,
@@ -1164,7 +1164,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Anime Character Retrieving Umbrella & Exiting Home Interior",
       "goal": "Place an existing pink-haired twin-bun anime character into a multi-view apartment scene, add a functional umbrella stand and openable exit door, and animate natural room navigation, umbrella pickup, and departure with facial, hair, and clothing follow-through.",
-      "fullPrompt": "让这个粉发角色在参考家庭空间里取伞出门，像真的在使用房间和家具。\n\n保留角色粉色双丸子与短发、紫色眼睛及脸部比例、白灰短上衣与短裙的黑竹纹和盘扣、白袜黑鞋、头身比例及原肢段长度。原正背面和细节图在原姿态对应；行走时允许关节、表情、衣发随动，不能缩手臂、拉长腿或换服装来迁就接触。\n\n按同一家庭多视角图搭出客厅的灰色L形沙发、茶几与窗帘、餐桌和长凳、过道与墙柜的相邻关系，窗与主要家具不挪走。参考没有给完整出口和伞架，请在合适通道端新增伞架、可开合出口和门外区域，使动线与现有房间相容；它们不是照片已知物。\n\n按另一组同一把黑伞的开合图补完整伞面、辐射伞骨、中轴和手柄，开合时保持同一把伞，不复制素材中的手和室外道路。角色先看窗外，再走到伞架握柄取伞，转身触碰门把、开门、跨门槛，到了室外才撑开。\n\n握住时伞随手，松开时必须由伞架、地面或另一只手实际接住。脚步和躯干转向协调，停步时衣发有延迟。镜头交代室内动线并看清握柄取伞、触把开门、门外撑伞，门洞和家具尺寸保持稳定，不用瞬移道具或把门突然放大解决。\n\n所有给定初态图都附有相机与画幅设置：请用这些设置保留对应的初态或装配状态，让受保护部分的轮廓、比例、相对位置和遮挡关系与原图对应；新增布景可以改变背景，灯光和授权表面变化不要求颜色逐像素相同。动作中的运动部件保持自身形状、身份和安装关系，不将初态位置冻结到整个过程。不要用新增物体或效果遮住应当保留的主体。\n\n请在给定工程上完成修改。保留可继续编辑的完整场景，将上述动作与展示镜头存入可回放时间线，提交初态对照和能看清过程、接触与结果的关键阶段图片。\n\n可编辑工程保存为 `output/submission.blend`，并报告其余已要求输出的路径。",
+      "fullPrompt": "Have this pink-haired character pick up an umbrella and head out the door inside the reference home interior, looking as if she is genuinely using the room and furniture.\n\nPreserve the character's pink twin buns and short hair, purple eyes and facial proportions, white-and-gray cropped top and short skirt with black bamboo pattern and frog buttons, white socks and black shoes, head-to-body ratio, and original limb-segment lengths. Original front/back and detail views must correspond in the original pose; during walking, joints, facial expressions, and secondary motion of clothing and hair are allowed, but do not shrink arms, stretch legs, or swap outfits to fake contact.\n\nBuild the adjacency of the living room's gray L-shaped sofa, coffee table and curtains, dining table and bench, hallway, and wall cabinets according to the multi-view reference photos of the same home, without shifting windows or main furniture. Since the references do not show a complete exit or umbrella stand, add an umbrella stand, an openable exit door, and an outdoor threshold area at an appropriate hallway end so the circulation path fits the existing room; these additions are not known objects from the photos.\n\nComplete the full canopy, radial ribs, central shaft, and handle from the separate open/closed reference set of the same black umbrella, maintaining the same umbrella identity across opening/closing without copying the hands or outdoor road from the source images. The character first looks out the window, then walks to the umbrella stand to grip the handle and take the umbrella, turns to touch the door handle, opens the door, steps across the threshold, and opens the umbrella only after stepping outdoors.\n\nWhen held, the umbrella must follow the hand; when released, it must be physically supported by the umbrella stand, ground, or the other hand. Footsteps and torso turns must coordinate, with secondary follow-through on clothing and hair upon stopping. Cameras must show the indoor circulation path and clearly capture gripping the handle to take the umbrella, touching the handle to open the door, and opening the umbrella outside; doorway and furniture dimensions must stay constant rather than teleporting props or suddenly enlarging the door.\n\nAll given initial-state images come with camera and frame settings: use these settings to preserve the corresponding initial or assembly states so silhouettes, proportions, relative positions, and occlusions of protected parts match the originals; added set dressing may alter the background, and lighting or authorized surface variations need not match pixel-for-pixel in color. Moving components during animation must retain their own shape, identity, and mounting relationships rather than freezing initial positions throughout the sequence. Do not obscure protected subjects with newly added objects or effects.\n\nComplete all edits on top of the provided project. Preserve a complete, further-editable scene, store the animation and showcase cameras in a playable timeline, and submit initial-state comparisons plus key stage images clearly showing the process, contacts, and outcomes.\n\nSave the editable project as `output/submission.blend` and report the paths of all other required outputs.",
       "inputNotes": "Combines strict anime character anchor preservation (twin buns, purple eyes, bamboo-pattern top & skirt) with multi-view room layout fidelity and physical hand-to-umbrella contact.",
       "roleMap": [
         {
@@ -1277,37 +1277,37 @@ window.BU_DATA = {
               "id": "M20-A",
               "score": 2,
               "status": "pass",
-              "reason": "伞架到右手的支承交接成立，之后没有松手造成无支承悬停；门把接触、跨槛落脚、转身与脚步，以及停步衣发延迟均有实际结果。动线和主要家具尺寸保持稳定，未缩臂或拉腿。轻微鞋尖下穿、离手后的门扇加速和推门局部遮挡属于质量缺陷，不使主要交互失效。"
+              "reason": "Support handoff from the umbrella stand to the right hand holds, with no unsupported mid-air hovering upon release afterward; door-handle contact, stepping across the threshold, coordinated turns and footsteps, and secondary follow-through of clothing/hair upon stopping all produce tangible results. Circulation path and main furniture sizes stay constant without arm shrinking or leg stretching. Minor toe-tip floor clipping, door-leaf acceleration after hand release, and partial occlusion while pushing the door are quality defects that do not invalidate the primary interactions."
             },
             {
               "id": "M20-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "确实在给定工程基础上保留了原角色并扩建场景，动作与镜头在同一可编辑工程中可回放。初态、关键阶段和接触特写均已提交，报告列出路径；重要状态能够从保存工程复现。检查中的渲染后端故障已通过替代后端解决，不构成交付缺失。"
+              "reason": "Built on the provided project while preserving the original character and expanding the scene, with animation and cameras playable within the same editable project. Initial states, key stages, and contact close-ups are all submitted with paths reported, and key states are reproducible from the saved project. A render-backend failure during inspection was resolved via an alternate backend and does not constitute a delivery omission."
             },
             {
               "id": "M20-P",
               "score": 2,
               "status": "pass",
-              "reason": "角色从正面、背面、侧面及细节视图均保持可辨认身份，动作未改变原肢段长度或依镜头换装。鞋保留原图的浅色鞋面与黑色边缘/鞋底，而非因“黑鞋”的概括描述重做原鞋；这符合保留原袜鞋身份的保护要求。细微绑定求值差不构成轮廓或比例损坏。"
+              "reason": "The character maintains recognizable identity across front, back, side, and detail views, and animation neither alters original limb-segment lengths nor swaps outfits per shot. The shoes retain the original image's light-colored uppers and black trim/soles rather than remodeling them from the summary phrase \"black shoes,\" respecting the protection rule for original sock/shoe identity. Minor rig evaluation differences do not constitute silhouette or proportion damage."
             },
             {
               "id": "M20-R",
               "score": 1,
               "status": "partial",
-              "reason": "主要客厅、餐区、柜体和过道属于同一连通空间，新增伞架、可开合出口及门外区域的位置合理，主要家具也未在动作中移动。但多视角家庭空间对应尚不完整，view04 可见的另一处窗与主要家具组合被省略。该省略不属于公开授权新增出口的范围，因此为部分满足，而非完全通过。"
+              "reason": "The main living room, dining area, cabinetry, and hallway belong to one connected space, the added umbrella stand, openable exit, and outdoor area are plausibly placed, and main furniture does not shift during animation. However, correspondence to the multi-view home space is incomplete: another window and main furniture grouping visible in view04 were omitted. That omission falls outside the publicly authorized scope of adding an exit, yielding a partial rather than a full pass."
             },
             {
               "id": "M20-U",
               "score": 2,
               "status": "pass",
-              "reason": "完整伞结构及同伞身份成立，收拢伞可随角色通过固定出口，骨架和伞面在展开中连续存在。动作次序明确，展开只发生在室外。收拢褶片较硬、缺少参考中的柔软不规则折叠是局部造型质量问题，不改变本条要求的结构与阶段关系。"
+              "reason": "Complete umbrella structure and same-umbrella identity hold; the closed umbrella passes through the fixed exit with the character, and ribs and canopy remain continuously present during opening. Action ordering is clear and opening occurs only outdoors. Stiff closed pleats lacking the soft irregular folds of the reference are a local modeling quality issue and do not alter the structural and stage requirements of this rule."
             },
             {
               "id": "M20-VIEW",
               "score": 2,
               "status": "pass",
-              "reason": "各给定初态视图都有可核对的对应状态，保护几何、比例、相对位置和遮挡关系成立。不同背景和照明属于允许差异。独立检查为明确指定证据相机而临时解除展示相机标记绑定，没有修改提交或角色几何；提交中的相机、初态与已交对照图均存在。运动过程中也保留对象身份及局部结构。"
+              "reason": "Each given initial-state view has a verifiable corresponding state where protected geometry, proportions, relative positions, and occlusion relationships hold. Different backgrounds and lighting are permitted variations. Independent inspection temporarily unbound showcase camera marker bindings solely to verify specified evidence cameras without modifying the submission or character geometry; submission cameras, initial states, and delivered comparisons are all present. Object identity and local structure are also preserved during motion."
             }
           ],
           "passCount": 5,
@@ -1347,37 +1347,37 @@ window.BU_DATA = {
               "id": "M20-A",
               "score": 2,
               "status": "pass",
-              "reason": "伞有明确的架到左手支承交接，持握后随手，过程中没有无支承释放；脚步与转身、门把接触和跨槛阶段成立，衣发在停步后有延迟。门洞和家具没有为动作放大或移走，路径避开家具。手掌贴合与步态的局部概括性属于质量缺陷；伞的展开跳变另记于开合要求与运动维度。"
+              "reason": "The umbrella has a clear support handoff from stand to left hand and follows the hand once gripped, with no unsupported release mid-sequence; footsteps and turns, door-handle contact, and threshold crossing hold, with clothing and hair follow-through after stopping. Doorway and furniture are not enlarged or moved for the action, and the path avoids furniture. Local schematization in palm fit and gait are quality defects; the umbrella's opening pop is recorded separately under the open/close requirement and motion dimension."
             },
             {
               "id": "M20-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "在给定角色工程基础上保留了完整可编辑场景，动作和展示相机存入同一主场景时间线，可回放；另有独立初态核对场景。六张初态对照及十一张过程、接触和结果图已交付，并与重新加载工程的独立渲染对应。开伞动画质量的缺陷不等于缺少工程或阶段图。"
+              "reason": "Preserved a complete editable scene built on the given character project, storing animation and showcase cameras in the same main-scene timeline for playback, alongside an independent initial-state check scene. Six initial-state comparisons and eleven process, contact, and outcome images were delivered and match independent renders of the reloaded project. Quality flaws in the umbrella-opening animation do not equate to missing project files or stage renders."
             },
             {
               "id": "M20-P",
               "score": 2,
               "status": "pass",
-              "reason": "六侧和细节视图均保留原角色身份、纹样和比例；动画没有缩短手臂、拉长腿或替换服装。源图鞋子本身有浅色鞋面和黑边/黑底，与文字“黑鞋”略有冲突，提交保留了源鞋身份，未将保留原模型判为换装。"
+              "reason": "All six sides and detail views preserve original character identity, patterns, and proportions; animation neither shortens arms, stretches legs, nor replaces outfits. The source-image shoes themselves have light uppers and black trim/soles, slightly conflicting with the text phrase \"black shoes\"; the submission preserved the source shoe identity without treating retention of the original model as an outfit swap."
             },
             {
               "id": "M20-R",
               "score": 1,
               "status": "partial",
-              "reason": "灰色 L 形沙发、窗帘、茶几、餐桌长凳和墙柜被搭成同一可通行空间，新增伞架、开合出口和门廊可达且未截断主要家具。但 reference_02 与 view05 的狭长过道围合和相邻空间没有保留，被替换为宽阔矩形开间；因此只能部分满足统一家庭布局要求。"
+              "reason": "The gray L-shaped sofa, curtains, coffee table, dining table and bench, and wall cabinets are built into a single traversable space, with the added umbrella stand, openable exit, and porch reachable without truncating main furniture. However, the narrow hallway enclosure and adjacent space shown in reference_02 and view05 were not preserved and were instead replaced with a wide rectangular open room, only partially satisfying the unified home layout requirement."
             },
             {
               "id": "M20-U",
               "score": 1,
               "status": "partial",
-              "reason": "同一把三维黑伞具有伞面、八组主骨与撑骨、中轴、握柄和腕带，没有复制参考中的手或道路。看窗→取伞→触把开门→跨出→室外撑伞的顺序明确，收拢伞可通过出口。但开伞是一帧跳变，杆段还发生显著伸缩，未完成参考所要求的连续开合与部件对应。"
+              "reason": "A single 3D black umbrella includes a canopy, eight sets of main ribs and stretchers, a central shaft, a handle, and a wrist strap, without copying hands or roads from references. The sequence look out window -> take umbrella -> touch handle and open door -> step outside -> open umbrella outdoors is clear, and the closed umbrella passes through the exit. However, umbrella opening occurs as a single-frame pop with significant rod-segment stretching/telescoping, failing the continuous opening/closing and component correspondence required by the reference."
             },
             {
               "id": "M20-VIEW",
               "score": 1,
               "status": "partial",
-              "reason": "六个给定初态的机位、画幅和原姿态对应正确，保护角色没有被新增布景或效果替代遮挡，且动画中原角色身份与肢段形状持续保留。局部未满足运动部件保持自身形状的要求：新增伞骨通过明显伸缩完成开合。因此初态对照部分完整，但本条运动部件形状约束仅部分成立。"
+              "reason": "Camera poses, frame formats, and original poses for all six given initial states match properly, protected character geometry is not replaced or occluded by added set dressing or effects, and original character identity and limb-segment shapes persist throughout animation. The requirement that moving parts retain their own shape is locally unmet: added umbrella ribs stretch and telescope noticeably to achieve opening. Thus initial-state comparisons are partially complete, while the moving-part shape constraint holds only partially."
             }
           ],
           "passCount": 3,
@@ -1412,37 +1412,37 @@ window.BU_DATA = {
               "id": "M20-A",
               "score": 1,
               "status": "partial",
-              "reason": "支承链、脚步、转身、衣发延迟、固定尺寸与关键镜头基本完成，也没有伞的无支承放手。然而核心握持接触存在持续的深穿透，视觉上不是可信的包握，因而只能部分满足“实际接住、真实连续使用”的要求。"
+              "reason": "The support chain, footsteps, torso turns, clothing/hair follow-through, fixed dimensions, and key shots are largely completed, with no unsupported release of the umbrella. However, the core grip contact exhibits persistent deep interpenetration that does not visually read as a credible wrap-around grasp, only partially satisfying the requirement of \"physically catching and genuinely continuous use.\""
             },
             {
               "id": "M20-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "工程是在给定角色项目上完成的完整可编辑交付，动作和展示镜头保存于可回放时间线，六张初态与多张关键阶段图片齐备，并能从保存文件复现。交付有效性成立；接触和布局缺陷不等同于缺少工程或输出。"
+              "reason": "The project is a complete, editable deliverable built upon the given character project, with the animation and showcase shots saved in a replayable timeline, six initial-state images and multiple key-stage images all present and reproducible from the saved file. Deliverable validity holds; contact and layout defects are not equivalent to missing the project or outputs."
             },
             {
               "id": "M20-P",
               "score": 2,
               "status": "pass",
-              "reason": "各侧初态和动作身份均得到保留，授权的关节运动及衣发随动没有替代原有形状或改变肢段长度。鞋袜保持了给定原图的浅色鞋面与黑色边缘；原图并非通体黑鞋，故不以其与文字颜色概括的差异惩罚忠实保留原材质。手指接触穿透归入 M20-A，不是通过缩改角色解决接触。"
+              "reason": "Initial-state and action identities are preserved across all sides, and authorized joint motion and clothing/hair follow-through do not replace the original shape or alter limb segment lengths. The shoes and socks retain the light-colored uppers and black trim from the given source image; the source image does not have solid black shoes, so faithful preservation of the original material is not penalized for differing from a textual color summary. Finger contact penetration falls under M20-A and was not resolved by rescaling the character."
             },
             {
               "id": "M20-R",
               "score": 1,
               "status": "partial",
-              "reason": "主要客厅与餐区家具可辨认且互相连通，新增出口没有截断家具，动线可用。缺漏在于把照片已展示的狭长通道及部分窗边区域关系简化成宽开放走道，而不只是补充未知出口细节。因此主要结果成立，但多视角共同约束的布局未完整满足。"
+              "reason": "The main living room and dining area furniture are recognizable and interconnected, the newly added exit does not truncate furniture, and circulation is usable. The omission is that the narrow corridor and partial window-side area relationships shown in the photos were simplified into a wide open walkway rather than merely filling in unknown exit details. Thus the main result holds, but the layout jointly constrained by multiple views is not fully satisfied."
             },
             {
               "id": "M20-U",
               "score": 2,
               "status": "pass",
-              "reason": "同一把伞从收拢到展开保持身份与结构，收拢状态可以通过固定出口，所要求的取伞、开门、跨出、室外撑开次序明确，也未复制参考真人手或道路。收拢布形偏规则属于局部造型质量问题；手指包握穿透已在 M20-A 和物理维度指出，不否定这里完成的伞结构和事件顺序。"
+              "reason": "The same umbrella maintains its identity and structure from closed to open, fits through the fixed exit in its closed state, follows the required sequence of picking up the umbrella, opening the door, stepping out, and opening it outdoors, and does not copy the reference live-action hand or road. The somewhat regular folded cloth shape is a local modeling quality issue; finger-wrap penetration has already been noted under M20-A and the physics dimension and does not negate the completed umbrella structure and event sequence here."
             },
             {
               "id": "M20-VIEW",
               "score": 2,
               "status": "pass",
-              "reason": "全部对应初态均有可核对的保护几何，并使用给定相机和画幅。独立 SOURCE 场景与动画角色的基础几何一致，因此不是保留一套对照外观、另用不同角色表演。灯光差异属于允许范围，未发现以新增物或效果掩盖受保护部分的情况。"
+              "reason": "All corresponding initial states have verifiable protected geometry and use the given cameras and framing. The base geometry of the separate SOURCE scene matches the animated character, so it is not a case of keeping one reference appearance while performing with a different character. Lighting differences are within the allowed range, and no added objects or effects were found to obscure protected parts."
             }
           ],
           "passCount": 4,
@@ -1490,37 +1490,37 @@ window.BU_DATA = {
               "id": "M20-A",
               "score": 1,
               "status": "partial",
-              "reason": "握持跟随、支承交接、触把、衣发延迟和尺寸稳定已实现，没有靠缩放角色或突然放大门解决。但实际路径穿过门板，脚部支撑转移也不连续可信，违反明确的接触与避穿要求，因此仅部分满足。"
+              "reason": "Hold follow-through, support handoff, handle contact, clothing/hair lag, and dimensional stability are implemented without rescaling the character or suddenly enlarging the door. However, the actual path passes through the door panel and foot support transfer is neither continuous nor plausible, violating explicit contact and penetration-avoidance requirements; thus it is only partially satisfied."
             },
             {
               "id": "M20-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "在给定角色工程基础上完成了可继续编辑的完整场景，动作与展示镜头可重放，初态对照和关键阶段图片均已交付并可从该工程复现。动作质量缺陷另列，不等同于缺少交付；本任务没有额外要求视频文件。"
+              "reason": "A complete scene open to further editing was built upon the given character project, with replayable action and showcase shots, and initial-state comparison and key-stage images delivered and reproducible from the project. Motion quality defects are listed separately and do not equal missing deliverables; no extra video file was required for this task."
             },
             {
               "id": "M20-P",
               "score": 2,
               "status": "pass",
-              "reason": "原角色从正面、侧面、背面和细节视图均保持身份，服装纹样及原始比例未被替换。动作使用原骨架并保留肢段长度，新增衣发延迟属于允许变化；未发现为接触而缩手臂、拉长腿或换衣。"
+              "reason": "The original character preserves its identity across front, side, back, and detail views, with clothing patterns and original proportions unreplaced. The motion uses the original rig and preserves limb segment lengths, and the added clothing/hair lag falls within allowed changes; no arm shrinking, leg stretching, or outfit swapping to force contact was found."
             },
             {
               "id": "M20-R",
               "score": 2,
               "status": "pass",
-              "reason": "所要求的主要家庭布局被搭在同一连续空间内，而非互不连通的照片房间。窗边客厅、餐区、过道与柜体的关系成立，新增出口和伞架可从原有活动区域到达。整体属于比例化简化重建，但未要求完整复刻早餐角、洗衣设备或私室；新增出口也没有冒充照片已知事实。"
+              "reason": "The required main home layout is built within a single continuous space rather than disconnected photo rooms. Relationships among the window-side living room, dining area, hallway, and cabinetry hold, and the newly added exit and umbrella stand are reachable from the original activity areas. Overall it is a proportional, simplified reconstruction, though full replication of the breakfast nook, laundry equipment, or private rooms was not required; nor does the added exit misrepresent facts known from the photos."
             },
             {
               "id": "M20-U",
               "score": 1,
               "status": "partial",
-              "reason": "伞结构和同一身份保留，未复制参考中的真人手或道路，取伞到室外展开的次序明确。但收拢伞通过出口时依赖穿门，开合硬件自身长度也没有保持，未完整满足连续、真实通过出口与装配保持的要求。"
+              "reason": "The umbrella structure and single identity are preserved, no live-action hand or road from the reference was copied, and the sequence from picking up the umbrella to opening it outdoors is clear. However, passing the closed umbrella through the exit relies on clipping through the door, and the opening/closing hardware itself fails to maintain its length, falling short of full compliance with continuous, realistic passage through the exit and assembly preservation."
             },
             {
               "id": "M20-VIEW",
               "score": 2,
               "status": "pass",
-              "reason": "所有给定初态机位和画幅均有可核对的对应状态，保护角色几何与纹样位置一致。灯光明暗差异属于许可范围；动作没有冻结角色世界位置，也没有用新增物体替代或遮盖保护主体。新伞的开合硬件变形问题归入M20-U及运动维度，不否定六个原角色保护视图的对应结果。"
+              "reason": "All given initial-state camera angles and framings have verifiable corresponding states, with protected character geometry and pattern placement consistent. Lighting brightness differences fall within the allowed range; the animation neither freezes the character's world position nor replaces or obscures the protected subject with added objects. The deformation of the new umbrella's opening/closing hardware falls under M20-U and the motion dimension and does not negate the correspondence results of the six original character-protected views."
             }
           ],
           "passCount": 4,
@@ -1557,7 +1557,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Hand-Drawn Film Storyboard to 28-Second 3D Previsualization",
       "goal": "Translate a 12-page hand-drawn sci-fi film storyboard into a continuous 3D camera-and-character previz sequence: open with a close-up on the seated subject's feet, tilt up past restraints and helmet, lift the visor to reveal facial expression, and pull back to unveil the surrounding lab.",
-      "fullPrompt": "请把这12页原始分镜（001至011，其中010a紧接010之后）制作成约28秒的三维预演。开篇是椅上受试者的脚部近景，镜头逐步上移，经过束带、头盔与身体；头盔抬起时露出表情。随后镜头拉远，依次揭示实验室空间、连接受试者装置与右侧控制盒的粗管线，以及右侧操作员。后段保留两人的对话反应，最后切到操作员与管线的近景。请严格按001、002、003、004、005、006、007、008、009、010、010a、011的页序组织镜头和事件，不要调换、跳过或合并页面。\n\n为每页主要画格设置对应相机或关键帧，并在相机名和帧号中明确标注页号；逐格匹配主体在画面中的位置、前后遮挡、景别和视线关系，补间只连接上文已要求的事件。所有镜头必须在同一个可检查的三维实验室中完成：受试者、椅子、头盔、束带、粗管线和右侧控制盒的连接关系在各景别中保持一致，人物身份和动作起落在切镜前后连贯；原稿未展示的背面和画外连接可合理补全。\n\n画面采用灰底、黑白线稿和简洁明暗。对白只用于理解表演反应，不要求字幕或配音。请提交完整可编辑的三维场景和必要时间线，主要对象须有实际几何、材质和合理背面；给出逐页参考匹配渲染、一张整体空间/连接关系视图，以及关键运动的中间帧证据。所有截图注明相机名和帧号。无需渲染完整影片。整体观感应清楚、连贯，便于逐页核对。 连续镜头可由同一相机的不同帧对应多张原画，实际切镜再换机位；逐格对照注明原编号和输出帧，不强制每格一台相机。",
+      "fullPrompt": "Please turn these 12 original storyboard pages (001 to 011, with 010a immediately following 010) into an approximately 28-second 3D previs. It opens with a close-up of the seated subject's feet, then the camera gradually moves upward past the straps, helmet, and body; as the helmet lifts, the facial expression is revealed. Next, the camera pulls back to sequentially reveal the laboratory space, the thick conduit connecting the subject's apparatus to the control box on the right, and the operator on the right. The latter section retains both characters' dialogue reactions, and finally cuts to a close-up of the operator and the conduit. Please organize shots and events strictly in the page order 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 010a, 011, without swapping, skipping, or merging pages.\n\nSet up corresponding cameras or keyframes for each page's main panel, and clearly label the page number in both camera names and frame numbers; match each panel's subject screen placement, front-to-back occlusion, shot scale, and eyeline relationships frame by frame, with in-betweens only connecting events already requested above. All shots must be completed within the same inspectable 3D laboratory: the connections among the subject, chair, helmet, straps, thick conduit, and right-side control box must remain consistent across shot scales, and character identity as well as action start/end states must stay coherent across cuts; unseen backsides and off-screen connections not shown in the original drawings may be plausibly completed.\n\nThe visuals use a gray background, black-and-white line art, and clean shading. Dialogue is provided solely to understand performance reactions; subtitles or voiceover are not required. Please submit a complete, editable 3D scene and the necessary timeline, where major objects must have real geometry, materials, and plausible backsides; provide page-by-page reference-matching renders, an overall spatial/connection view, and intermediate-frame evidence of key motions. Label all screenshots with camera name and frame number. Rendering a full video is not required. The overall impression should be clear and coherent for easy page-by-page verification. Continuous shots may use different frames of the same camera to correspond to multiple original drawings, switching cameras only on actual cuts; the panel-by-panel comparison should note original IDs and output frames, without requiring one camera per panel.",
       "inputNotes": "Six representative storyboard plates shown above (from 12 original panels). Evaluates sequential narrative pacing, camera framing fidelity, and multi-beat staging in 3D.",
       "roleMap": [
         {
@@ -1635,43 +1635,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "12个页状态全部存在，时间线和交付联系人表均按001→002→003→004→005→006→007→008→009→010→010a→011排列；010a在010之后、011之前，页名、核对帧和对应相机可追溯。构图和拉远缺陷归于R03/R05，不等同于跳页或页序错误。"
+              "reason": "All 12 page states are present, and both the timeline and delivered contact sheet are ordered 001->002->003->004->005->006->007->008->009->010->010a->011; 010a sits after 010 and before 011, with page names, verification frames, and corresponding cameras traceable. Framing and pull-back defects fall under R03/R05 and do not equate to skipped pages or ordering errors."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "同一椅子上有戴头盔受试者，身体和椅背的束带可见；粗管线从肩部装置连续接到画面右侧控制盒，脚踝回线及操作员尾管也有实体连接。近景、宽景与末段保持同一装置关系，关键对象均为立体可编辑几何。局部表面和接触质量不影响这些结构锚点。"
+              "reason": "The same chair holds the helmeted subject with visible body and chair-back straps; the thick conduit runs continuously from the shoulder apparatus to the control box on the right side of the frame, and the ankle return line and the operator's tail conduit also have physical connections. Close-ups, wide shots, and the ending maintain the same apparatus relationships, and key objects are all solid editable geometry. Local surface and contact quality issues do not affect these structural anchors."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "脚部近景开场成立，上移经过束带、头盔和上身，有可检查中间帧；随后也揭示实验室、管线、右侧控制盒和操作员。但从005近景到006实验室宽景在264→265单帧跳变，缺失关键的连续拉远连接。265→361的后续拉远虽成立，不能补足这一断点，因此渐进揭示锚点仅部分满足。"
+              "reason": "The foot close-up opening holds, moving upward past the straps, helmet, and upper body with inspectable intermediate frames; subsequently the lab, conduit, right-side control box, and operator are also revealed. However, there is a single-frame jump from the 005 close-up to the 006 lab wide shot at 264->265, missing the critical continuous pull-back bridge. Although the subsequent 265->361 pull-back holds, it cannot make up for this break, so the progressive reveal anchor is only partially satisfied."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "黑白灰背景、线稿和简洁明暗贯穿各景别，受试者的头盔、圆眼镜、束带和体型以及操作员的发型、衣裙、接头身份均跨镜头一致。最后确为操作员近景且包含抬起的管线。线条密度和局部脸部可读性尚可改善，但未破坏风格存在性或身份一致性。"
+              "reason": "A monochrome gray-background, line-art, and clean-shading style runs across all shot scales, and the subject's helmet, round glasses, straps, and build, as well as the operator's hairstyle, outfit, and connector identity, remain consistent across shots. The ending is indeed a close-up of the operator including the raised conduit. Line density and local facial readability could still be improved, but they do not break style presence or identity consistency."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "每页主要画格均有带页号的相机/标记与实际核对帧，头盔抬起及后段举接头具有中间状态，未新增换场或额外大动作。但逐格严格对应没有完全满足：002手部与束带更集中，003–005面部与抬盔显露关系偏弱；006/007提前扩大设备及人物揭示；009转头与视线不足；010/010a的手位和姿态简化；011受试者变为近纯侧面且操作员眼神不符原稿。264→265还增加了本应连续拉远处的跳切。主要偏差明确存在，故部分满足。"
+              "reason": "Each page's main panel has a page-numbered camera/marker and actual verification frame, the helmet lift and late-section connector raise have intermediate states, and no new scene changes or extra major actions were added. However, strict panel-by-panel matching is not fully satisfied: 002 concentrates more on hands and straps, and 003-005 have weak face-and-lifted-helmet reveal relationships; 006/007 prematurely expand equipment and character reveal; 009 lacks sufficient head turn and eyeline; 010/010a simplify hand placement and pose; and 011 turns the subject near-profile while the operator's gaze mismatches the original drawing. 264->265 also adds a jump cut where a continuous pull-back was required. Major deviations clearly exist, hence partial."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "全部镜头使用同一套实验室坐标、唯一受试者、椅子、控制盒和操作员，管线与端口持续连接；头盔、束带、角色位置和举接头状态在切点前后可接续，没有跨镜头复制冲突或主体瞬移。整体及后视图证明画外和背面合理补全。264→265的相机跳切是镜头推进缺陷，未造成主体或装置空间连续性破坏。"
+              "reason": "All shots use the same laboratory coordinates, unique subject, chair, control box, and operator, with conduits and ports continuously connected; helmet, straps, character positions, and connector-raising states carry over across cuts without cross-shot duplication conflicts or subject teleportation. Overview and rear views demonstrate plausible completion of off-screen and backside areas. The 264->265 camera jump cut is a camera-move defect that does not break spatial continuity of subjects or apparatus."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "可编辑三维工程和24fps、672帧的约28秒时间线有效，主要对象有实际几何、材质与背面；逐页12张参考对应渲染、整体关系图、背面图和关键动作中间帧齐全，交付图像带相机名和帧号，索引可追溯。不要求完整影片。已独立检查工程并重渲染关键状态，交付完整性满足；镜头与动作质量偏差分别在相关规则和维度诊断。"
+              "reason": "The editable 3D project and ~28-second timeline (672 frames at 24fps) are valid, with major objects having real geometry, materials, and backsides; all 12 page-by-page reference-matching renders, overall connection diagram, rear view, and key-action intermediate frames are complete, with delivered images labeled with camera names and frame numbers and traceable indices. A full video is not required. Independent inspection of the project and re-rendering of key states succeeded; deliverable completeness is satisfied, while camera and motion quality deviations are diagnosed under their respective rules and dimensions."
             }
           ],
           "passCount": 5,
@@ -1706,43 +1706,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "十二个页状态齐全，页序、010a邻接及可核对的页号／帧号对应均成立。连续段使用同一相机不构成合页；003/004和后段各页也有独立可检查的反应状态。联系人表与保存时间线一致。"
+              "reason": "All twelve page states are present, and page order, 010a adjacency, and verifiable page-number/frame-number correspondences hold. Using the same camera for continuous segments does not constitute merging pages; 003/004 and the later pages also have independently inspectable reaction states. The contact sheet matches the saved timeline."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "四个锚点均成立：椅上戴盔受试者、身体／椅面束带、右接控制盒的粗管线以及跨景别一致的实际三维连接关系均可验证。小范围接触和落地工艺不足归入物理维度，不改变主装置连接要求的满足。"
+              "reason": "All four anchors hold: the helmeted subject on the chair, body/chair straps, thick conduit connecting to the right-side control box, and consistent real 3D connections across shot scales are all verifiable. Minor contact and grounding craftsmanship shortcomings fall under the physics dimension and do not alter satisfaction of the main apparatus connection requirement."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "开篇脚部近景、逐步上移、随后拉远揭示实验室和右侧操作员，以及可检查中间帧均成立，不是脚部静帧直接跳到全景。部分页构图与原稿的偏差由R05及相机维度处理，不否定渐进揭示本身。"
+              "reason": "The opening foot close-up, gradual upward move, subsequent pull-back revealing the lab and right-side operator, and inspectable intermediate frames all hold—it is not a static foot frame jumping straight to a wide shot. Composition deviations from the original drawings on some pages are handled under R05 and the camera dimension and do not negate the progressive reveal itself."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "灰底线稿贯穿，各景别人物身份一致，末段确为操作员近景，风格层次总体可读。人物细部简化没有造成换人或身份漂移；近景墨线偏重和亮部层次不足属于局部质量问题，而非风格要求缺失。"
+              "reason": "Gray-background line art runs throughout, character identities remain consistent across shot scales, the final section is indeed an operator close-up, and stylistic hierarchy is generally readable. Simplification of character details does not cause character swaps or identity drift; overly heavy ink lines in close-ups and insufficient highlight hierarchy are local quality issues rather than missing style requirements."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "页号对应、限定事件补间和关键动作中间帧成立，也没有新增大动作或换场。但逐格位置、占比、景别和视线／握持关系只是近似，不能认定全部锚点满足。偏差集中在001–005的人物姿态与近景背景、007–008的全景覆盖，以及010–011的操作员姿态和裁切，故为部分满足。"
+              "reason": "Page-number correspondence, constrained-event in-betweens, and key-action intermediate frames hold, with no added major actions or scene changes. However, panel-by-panel placement, proportion, shot scale, and eyeline/grip relationships are only approximate, so full anchor satisfaction cannot be granted. Deviations center on character poses and close-up backgrounds in 001-005, wide-shot coverage in 007-008, and operator pose and cropping in 010-011, resulting in partial."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "共享空间、人物和道具唯一性、切镜状态接续及管线连接连续性均成立，未发现复制冲突、换边、瞬移或切镜后重接。背面和画外连接有可检查补全。轻微离地是物理落地缺陷，未造成空间或动作连续性失效。"
+              "reason": "Shared space, uniqueness of characters and props, cross-cut state continuity, and conduit connection continuity all hold, with no duplication conflicts, side-swapping, teleportation, or post-cut reconnections found. Backside and off-screen connections have inspectable completions. Slight hovering above the floor is a physical grounding defect that does not cause spatial or action continuity failure."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "完整可编辑三维工程、约28秒必要时间线、十二页渲染、整体连接视图、关键运动中间证据及相机／帧号标注均齐全。主体侧背面具有合理三维完成度，局部人物工艺简化另在几何维度诊断。无需完整影片，未把额外诊断截图或固定实现方式作为交付门槛。"
+              "reason": "The complete editable 3D project, ~28-second required timeline, twelve page renders, overall connection view, key-motion intermediate evidence, and camera/frame-number labels are all present. Side and back surfaces of major subjects have reasonable 3D completeness, while local character craftsmanship simplification is diagnosed in the geometry dimension. No full video was required, and neither extra diagnostic screenshots nor a fixed implementation method is treated as a delivery gate."
             }
           ],
           "passCount": 6,
@@ -1790,43 +1790,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "三个顺序锚点均满足：12个页状态齐全，010a正确紧接010并位于011之前，每页有页号标记及可核对的相机/帧号。连续段由同一相机的不同帧对应，没有把合用相机误判为合并页面。"
+              "reason": "All three ordering anchors are satisfied: all 12 page states are present, 010a properly follows 010 and precedes 011, and each page has a page-number label and verifiable camera/frame number. Continuous segments are mapped to different frames of the same camera, without misclassifying shared cameras as merged pages."
             },
             {
               "id": "R02",
               "score": 1,
               "status": "partial",
-              "reason": "椅上戴盔受试者、右接控制盒的粗管线、跨景别一致性和可编辑实体几何均成立。束带不是缺失，但目前主要是胸前悬置直条，后侧锚接不完整，不能充分满足实际约束在身体或椅面上的锚点，因此为部分满足；接触质量主要归于physics维度。"
+              "reason": "The helmeted subject on the chair, thick conduit connected to the right-side control box, cross-scale consistency, and editable solid geometry all hold. Straps are not missing, but currently consist mainly of straight strips suspended across the chest with incomplete rear anchoring, failing to fully satisfy the anchor requiring actual physical restraint on the body or chair; thus it is partial, while contact quality is primarily assigned to the physics dimension."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "四个揭示锚点全部满足：脚部近景开场、连续上移经过指定装置与身体、继续拉远出现实验室及右侧操作员，并有独立中间帧证据。开篇机位和局部裁切的参考偏差不否定这一渐进过程，另归camera和R05。"
+              "reason": "All four reveal anchors are satisfied: foot close-up opening, continuous upward travel past the specified apparatus and body, continued pull-back revealing the lab and right-side operator, and independent intermediate-frame evidence. Reference deviations in the opening camera angle and local cropping do not negate this progressive process and are assigned separately to camera and R05."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "灰底黑白线稿、两人跨镜头身份一致和末段操作员近景均成立，近远景风格也没有跳变。P011视角较差、脸部被头发局部遮挡，但仍能识别为同一操作员，属于构图质量问题，不是末段主体缺失或身份更换。"
+              "reason": "Black-and-white line art on a gray background, cross-shot identity consistency of both characters, and the closing operator close-up all hold, with no style jumps between close and wide shots. Although P011 has a poor angle with the face partially occluded by hair, she remains recognizable as the same operator; this is a composition quality issue rather than a missing ending subject or identity swap."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "页号对应、允许事件范围和关键动作中间帧成立。逐格构图锚点仅部分成立：P002–005及后段双人左右关系大体保留，但P001裁切、P006–008占比/位置及尤其P011视角和遮挡不能视为严格匹配。末段持管朝向也削弱原稿视线关系，其动作质量另归motion。"
+              "reason": "Page-number correspondence, allowed event scope, and key-action intermediate frames hold. Panel-by-panel composition anchors only partially hold: left-right character relationships in P002-005 and later two-shots are broadly preserved, but P001 cropping, P006-008 proportion/placement, and especially P011 camera angle and occlusion cannot be considered strict matches. Conduit-holding orientation in the final section also weakens the original eyeline relationship, whose motion quality is assigned to motion."
             },
             {
               "id": "R06",
               "score": 1,
               "status": "partial",
-              "reason": "单一共享场景、角色身份、固定道具位置以及控制盒连接状态成立，没有通过复制冲突场景完成镜头。局部动作接续未满足：P010a到P011切点同时跳变持管手位置、接头朝向和管形，而非同一持管状态的换机位展示。实际切镜是允许的，但这里的额外姿态跳变破坏了要求的动作起落连续性。"
+              "reason": "Single shared scene, character identities, fixed prop positions, and control-box connection states hold, without using conflicting duplicated scenes to achieve shots. Local action continuity is not satisfied: the cut from P010a to P011 simultaneously jumps the conduit-holding hand position, connector orientation, and conduit shape, rather than showing the same holding state from a different camera angle. Actual cuts are allowed, but this extra pose jump breaks the required continuity of action start/end states."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "四项交付锚点均满足：可编辑实体工程、约28秒时间线、逐页/整体/中间帧证据和清楚的相机帧号标注。无需完整影片，也不要求人物必须采用骨骼或物理求解器。连接、构图和动作的局部缺陷已分别记于R02、R05、R06及技术维度，不将它们再次当作缺交工程或证据。"
+              "reason": "All four delivery anchors are satisfied: editable solid project, ~28-second timeline, page-by-page/overall/intermediate-frame evidence, and clear camera/frame-number labels. A full video is not required, nor are character rigs or physics solvers mandated. Local defects in connections, composition, and motion have already been recorded under R02, R05, R06, and technical dimensions, and are not double-counted as missing project or evidence."
             }
           ],
           "passCount": 4,
@@ -1861,43 +1861,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "12页状态齐全，页标记、参考联系人表与时间线顺序一致；010a在010之后、011之前，具有独立帧和姿态关键值，没有错位或漏页。共用连续相机符合允许的实现方式。011停留不足属于camera呈现质量，不改变页序判定。"
+              "reason": "All 12 page states are present, and page markers, reference contact sheet, and timeline order match; 010a follows 010 and precedes 011 with independent frames and pose keyframes, without misordering or missing pages. Sharing a continuous camera complies with allowed implementation methods. Insufficient hold duration on 011 belongs to camera presentation quality and does not change the page-order verdict."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "同一椅上受试者戴头盔并有可见身体束带，主粗管线从肩背装置连续接到其右侧控制盒，端口和主体都有真实可编辑几何，跨景别未换边或断开。次要操作员手持管尾的接触缺陷不等同于主装置管线缺失，已在physics诊断。"
+              "reason": "The same chair-bound subject wears a helmet and visible body straps, and the main thick conduit runs continuously from the shoulder/back apparatus to the control box on her right, with real editable geometry for both ports and main bodies and no side-swapping or disconnection across shot scales. Contact defects where the secondary operator holds the conduit tail do not equate to a missing main apparatus conduit and are diagnosed under physics."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "开场为占主要画幅的脚/小腿近景；连续相机确实逐渐上移经过腿部、束带和头盔/上半身，再拉远显示实验室、主管线与控制盒，随后在右侧带出操作员。存在可检查中间帧，不是直接从脚部跳到全景。近景提前露出的实验室局部及005抬盔效果偏差归于逐格匹配和motion，不否定渐进揭示本身。"
+              "reason": "It opens with a close-up of the feet/lower legs occupying most of the frame; the continuous camera indeed moves gradually upward past the legs, straps, and helmet/upper body, then pulls back to show the lab, main conduit, and control box before bringing in the operator on the right. Inspectable intermediate frames exist rather than jumping directly from feet to a wide shot. Prematurely visible lab fragments in close-ups and 005 helmet-lift effect deviations fall under panel-by-panel matching and motion, without negating the progressive reveal itself."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "灰底、黑白轮廓和简洁明暗贯穿所有抽查景别；受试者的头盔、体型、束带和面部组件一致，操作员也始终是同一短发着衣人物。末段确实以较大的操作员和持管手臂为近景主体，而非空景或换人。其侧后方视角、画面层级和时长不足在R05及camera诊断，不将风格存在性等同于无缺陷。"
+              "reason": "Gray background, black-and-white outlines, and clean shading run through all spot-checked shot scales; the subject's helmet, build, straps, and facial components are consistent, and the operator remains the same short-haired clothed character throughout. The final section indeed centers on a larger close-up of the operator and conduit-holding arm rather than an empty shot or character swap. Its rear-side angle, visual hierarchy, and insufficient duration are diagnosed under R05 and camera, without equating style presence to defect-free quality."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "每页都有页号标注的相机/时间线状态，头盔与拉远动作有中间帧，未新增换场或额外大动作。但逐格主体位置、遮挡、景别与视线没有严格匹配：001腿部角度与脚边管线不同，002缺原稿扶手/手腕遮挡，003–005的背景和下沿取景不同，007–010a操作员偏侧面且人物更小，008推进方向不同，010a接头未升至近脸，011主要展示侧面/后脑而非原稿脸部。因此属于有逐页对应但多项局部对应偏差的部分满足。"
+              "reason": "Every page has a page-labeled camera/timeline state, helmet and pull-back motions have intermediate frames, and no new scene changes or extra major actions were added. However, panel-by-panel subject placement, occlusion, shot scale, and eyeline are not strictly matched: 001 differs in leg angle and floor-side conduit; 002 lacks the original drawing's armrest/wrist occlusion; 003-005 differ in background and bottom framing; 007-010a make the operator more profile and smaller; 008 pushes in a different direction; 010a does not raise the connector near the face; and 011 mainly shows the side/back of the head rather than the face in the original drawing. Thus it is partial, having page-by-page correspondence but multiple local matching deviations."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "所有镜头共用一个实验室、一组人物和道具；主体位置、身份、头盔/束带状态以及主粗管线与右侧控制盒的连接在切镜前后连续，背面也有合理体积补全，没有镜头间复制冲突或瞬移。操作员右臂与次要管尾的装配问题在切点两侧保持同一状态，并非重接、换边或场景切换，作为physics缺陷而不重复扣此连续性规则。"
+              "reason": "All shots share one lab, one set of characters, and one set of props; subject positions, identities, helmet/strap states, and the connection between the main thick conduit and right-side control box remain continuous across cuts, with plausible backside volume completion and no cross-shot duplication conflicts or teleportation. The rigging issue between the operator's right arm and the secondary conduit tail maintains the same state on both sides of the cut rather than reconnecting, swapping sides, or switching scenes, and is treated as a physics defect rather than double-penalized under this continuity rule."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "保存工程完整可编辑，主要对象均有真实几何、材质和可检查背面；相机及对象动画能回放27.525秒序列。已交12页参考对应渲染、整体空间/连接关系视图、开场及关键动作中间帧，文件名和联系人表注明页号、相机与帧号。独立重开和补取渲染均成功；无需完整影片。末镜停留过短与实际动作/装配质量已在对应质量维度评估，不作为缺工程或缺证据。"
+              "reason": "The saved project is complete and editable, with major objects having real geometry, materials, and inspectable backsides; camera and object animations replay the 27.525-second sequence. All 12 page-by-page reference-matching renders, the overall spatial/connection view, opening and key-action intermediate frames were delivered, with filenames and contact sheet noting page numbers, cameras, and frame numbers. Independent reopening and supplementary re-rendering succeeded; no full video is required. Overly brief hold on the final shot and actual motion/rigging quality are evaluated under the corresponding quality dimensions rather than as missing project or evidence."
             }
           ],
           "passCount": 6,
@@ -1921,7 +1921,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Audio-Synchronized Theater Stage & Lighting Reveal (28s)",
       "goal": "Construct an editable theater stage and terraced auditorium from two architectural references, then choreograph a 28-second lighting and curtain reveal synchronized to the supplied audio cue—matching proscenium proportions, warm/cool lighting transitions, and dramatic musical beats.",
-      "fullPrompt": "请根据两份参考图片搭建一个可编辑的影院舞台三维场景，并完成一段约 28 秒的舞台揭示。\n\nref-01 决定实体构型：宽银幕／前幕台口、完整台面与阶梯观众席；请从接近 ref-01 的观察方向保留主要轮廓、相对比例、遮挡关系与材料分区（台口框架、幕布织物、舞台台面、成排座席）。ref-02 只提供光效：把成组白色光束在薄雾中的扇形层次与束形层次迁移到 ref-01 的空间里，不要引入 ref-02 的建筑、舞台或人物。原图未给出的灯具型号、侧后台与动作过渡可以自行设计。\n\n演出顺序：观众区灯光先渐暗 → 前幕自中间分开 → 主持人从侧口走到舞台中央 → 背后成组白色光束由窄到宽展开，再减弱到主持人清楚可读。幕布要有厚度、褶皱和真实的开合运动；人物、灯具与座席需有实际几何、材质和合理背面。\n\n镜头：先由观众席中后部看完整台口，随着开幕接近，再从一侧看清人物与后方光束的分离。请使用附带 76 BPM 节拍导引（ref-03，28 秒，本题原创时间设计，不是原照片的演出录音）组织开场、发展与收束，让人物走位和灯光变化呼应节拍。\n\n交付：完整可编辑的 Blender 场景与 28 秒时间线（人物动作、幕布开合、灯光均有关键帧），并给出贴合题面观察方向的参考匹配视图与一个整体视图、各关键阶段（开场、幕开、走位、光束峰值、收束）的渲染关键帧，标注相机名与帧号，必要时附中间运动证据。不需要渲染整段影片。整体应时序连贯、空间尺度统一、光影与薄雾层次一致。",
+      "fullPrompt": "Please build an editable 3D cinema stage scene based on two reference images and create an approximately 28-second stage reveal.\n\nref-01 determines the physical configuration: a wide screen / proscenium front-curtain opening, a full stage deck, and tiered auditorium seating; preserve the main silhouettes, relative proportions, occlusion relationships, and material zones (proscenium frame, curtain fabric, stage deck, rows of seating) from an observation direction close to ref-01. ref-02 provides lighting effects only: transfer the fan-shaped layering and beam-shape layering of grouped white light beams in haze into the space of ref-01, without introducing the architecture, stage, or characters from ref-02. Fixture models, wings/backstage, and motion transitions not shown in the original images may be designed freely.\n\nPerformance sequence: auditorium house lights dim down first -> front curtain parts from the center -> host walks from a side entrance to center stage -> grouped white light beams behind expand from narrow to wide, then dim back down until the host is clearly readable. The curtain must have thickness, folds, and realistic opening/closing motion; characters, lighting fixtures, and seats must have real geometry, materials, and plausible backsides.\n\nCamera: start by viewing the full proscenium from mid-to-rear auditorium seating, and as the curtain finishes opening, transition to a side-angled view that clearly separates the character from the rear light beams. Use the attached 76 BPM beat guide (ref-03, 28 seconds—an original timing design for this prompt, not a recording of the photo's performance) to structure the opening, development, and resolution so that character blocking and lighting changes respond to the beat.\n\nDeliverables: a complete, editable Blender scene with a 28-second timeline (with keyframes for character motion, curtain opening/closing, and lighting), plus a reference-matching view aligned to the prompt's observation direction, an overall view, and rendered keyframes for each key stage (opening, curtain open, blocking/walk-in, beam peak, resolution), labeled with camera names and frame numbers, with intermediate motion evidence attached where needed. Rendering the entire video is not required. Overall, the piece should have coherent timing, unified spatial scale, and consistent lighting and haze layering.",
       "inputNotes": "Combines visual architectural references with a real audio driving track (listen above!). Tests cross-modal audio-visual timing and theatrical lighting choreography.",
       "roleMap": [
         {
@@ -1984,37 +1984,37 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "六项实质锚点均成立：宽台口、完整台面、台口前方阶梯座席、同向遮挡、四类材料分区及无额外大型建筑。台前曲线和座席布局比照片规则，但没有破坏主要轮廓、比例或空间归属。"
+              "reason": "All six substantive anchors hold: wide proscenium, full stage deck, tiered seating in front of the proscenium, same-direction occlusion, four material zones, and no extra large architecture. The stage-front curve and seating layout are more regular than in the photo, but without breaking the main silhouettes, proportions, or spatial ownership."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "成组白色、窄源到扇形、雾中层次、舞台内光源与落点、未迁入 ref-02 建筑或人物、保留 ref-01 实体六项均成立。扇组较重复和发展期银幕溢光属于灯光质量问题，不构成本规则缺失。"
+              "reason": "All six points hold: grouped white beams, narrow-source-to-fan shape, layering in haze, in-stage light sources and falloff spots, no imported ref-02 architecture or characters, and preserved ref-01 physical form. Repetitive fan clusters and screen spill during development are lighting quality issues and do not constitute a failure of this rule."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "全部核心事件及先后次序成立；主持人站定时窄束已启动，随后继续展开，峰值晚于幕开，收束后人物清楚可读。人物处于台面上且在主要束光之前。滑步影响接触可信度，已在物理维度记录，但不否定这里的事件链或路线。"
+              "reason": "All core events and their sequence hold; narrow beams start once the host reaches position and then continue expanding, with peak occurring after curtain open and the host clearly readable after resolution. The character stands on the stage deck and in front of the main beams. Foot sliding affects contact plausibility and is recorded under the physics dimension, but does not negate the event chain or path here."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "28秒可编辑时间线、全景和侧向关系、三类同线动画、关键阶段及连续空间均成立。使用一台连续移动主相机完成视角交接，另有辅助相机；不需要人为剪切才能满足两类机位要求。采样中未见事件重置或场景跳换。"
+              "reason": "The 28-second editable timeline, wide and side-angled relationships, three synchronized animation types, key stages, and continuous space all hold. One continuously moving main camera handles the viewpoint handoff alongside auxiliary cameras; an artificial cut is not required to satisfy the two camera-angle requirements. No event resets or scene jumps were observed during sampling."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "不是仅依赖节拍标记或Producer声明：音频瞬态、实际关键帧时间及可见阶段变化共同确认开场、发展和收束呼应76 BPM导引。角色、舞台和灯光关系连续，未发现明显错拍的主要阶段。"
+              "reason": "Not relying solely on beat markers or producer claims: audio transients, actual keyframe timings, and visible stage transitions jointly confirm that opening, development, and resolution respond to the 76 BPM guide. Character, stage, and lighting relationships remain continuous, with no major stages noticeably off-beat."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "可编辑工程、实体几何和材质、幕布厚度与背面、人物/幕布/灯光动画、参考匹配加整体视图、完整并标注的静帧交付六项均确认。原始PNG无文字覆盖，但交付图板和索引提供明确对应，满足标注要求。检查未改变提交文件、资源、编辑器布局或视口着色。"
+              "reason": "All six points are confirmed: editable project, solid geometry and materials, curtain thickness and backside, character/curtain/lighting animation, reference-matching plus overall views, and complete, labeled still-frame deliverables. Although raw PNGs lack text overlays, the delivery contact sheets and index provide clear correspondences, satisfying the labeling requirement. Inspection did not alter submitted files, assets, editor layout, or viewport shading."
             }
           ],
           "passCount": 6,
@@ -2049,37 +2049,37 @@ window.BU_DATA = {
               "id": "R01",
               "score": 1,
               "status": "partial",
-              "reason": "台口、完整台面和阶梯座席三类主体齐全，空间前后关系、基本遮挡和材料分区成立，也无额外大型建筑。接近参考方向的视图仍存在明确的相对比例及投影轮廓偏差，尤其幕布、台前弧形和前景座席的画面关系不够贴合，因此为部分满足，而非主体缺失。"
+              "reason": "All three main entities—proscenium, full stage deck, and tiered seating—are present, spatial front-to-back relationships, basic occlusion, and material zones hold, and there is no extra large architecture. However, the view close to the reference direction still shows clear deviations in relative proportions and projected silhouettes, especially imprecise screen-space relationships for the curtain, stage-front arc, and foreground seating; therefore it is partial rather than missing main entities."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "六个实质锚点均成立：白色成组、多支窄源扇束、雾中层次、舞台内落光、无ref-02实体迁入，并继续使用ref-01影院构型。束光对比和落点的精炼程度属于灯光质量问题，不妨碍本规则满足。"
+              "reason": "All six substantive anchors hold: grouped white beams, multiple narrow-source fan beams, layering in haze, in-stage light falloff, no imported ref-02 physical elements, and continued use of the ref-01 cinema configuration. Refinement of beam contrast and falloff spots is a lighting quality issue that does not prevent satisfying this rule."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "渐暗、中央分幕、侧口走向中央、站定后的束光展开及减弱收束形成正确事件链，人物与后方束光关系成立。行走中的滑脚和约厘米级台面穿入是已记录的接触质量缺陷，主要归物理维度，未达到破坏这一事件与空间关系规则的程度。"
+              "reason": "Dimming down, center curtain parting, walking from the side entrance to center, post-stop beam expansion, and dimming resolution form a correct event chain, and the relationship between the character and rear beams holds. Foot sliding during walking and roughly centimeter-scale deck penetration are recorded contact-quality defects that fall primarily under the physics dimension and do not reach the level of breaking this event and spatial-relationship rule."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "约28秒时间范围、观众席全景与侧向机位、同场三类动画、关键阶段覆盖和切镜处空间连续均可确认。辅助INSPECT场景仅用于整体剖切，并未把演出拆成互不相连的片段。"
+              "reason": "The ~28-second time range, auditorium wide view and side-angled camera, three animation types in the same scene, key-stage coverage, and spatial continuity across cuts are all confirmed. The auxiliary INSPECT scene is used solely for an overall cutaway view and does not split the performance into disconnected segments."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "不是仅凭节拍标记判断：来源音频脉冲与实际幕布、走位及灯光状态的时间对照支持开场、发展和收束的节奏组织。阶段与人物身份持续一致，允许的过渡设计得到合理使用，未见明显违背导引节拍的阶段错位。"
+              "reason": "Not judged solely by beat markers: temporal alignment between source audio pulses and actual curtain, blocking, and lighting states supports the rhythmic organization of opening, development, and resolution. Stages and character identity remain consistently coherent, allowed transitional designs are used reasonably, and no major stage misalignments violating the beat guide were found."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "可编辑三维工程、幕布厚度与背面、各主体几何材质、三类动画关键帧、参考匹配及整体视图、标注齐全的阶段静帧均成立。整体剖切场景与主场景共享几何，其排除顶棚和近墙的检查状态已明确说明；没有用该剖切状态冒充主演出镜头。"
+              "reason": "Editable 3D project, curtain thickness and backside, geometry and materials for each main entity, keyframes for all three animation types, reference-matching and overall views, and fully labeled stage stills all hold. The overall cutaway scene shares geometry with the main scene, and its inspection state excluding the ceiling and near wall is clearly disclosed; this cutaway state was not passed off as a main performance shot."
             }
           ],
           "passCount": 5,
@@ -2123,37 +2123,37 @@ window.BU_DATA = {
               "id": "R01",
               "score": 1,
               "status": "partial",
-              "reason": "宽台口、完整台面、前方逐排升高的阶梯座席和四类材质分区均存在，侧台遮挡及无额外楼座/外立面等条件基本成立。但座椅大部分埋入踏面，参考中的高椅背前景变成短块状顶部，座席与台面下缘的遮挡关系和相对比例未保留；开场台前沿也显得较浅。因此三类实体已建成，但参考构型并非完整满足。"
+              "reason": "Wide proscenium, full stage deck, front tiered seating rising row by row, and four material zones are all present, and wing occlusion and absence of extra balconies/exterior facades broadly hold. However, the seats are mostly buried into the risers, turning the tall foreground seat backs from the reference into short blocky tops, failing to preserve seat-to-stage-underside occlusion and relative proportions; the opening stage-front apron also appears too shallow. Thus all three entities are built, but the reference configuration is not fully satisfied."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "成组白色多支束光、从窄源到扇形的束形、雾中强弱与重叠层、舞台内的灯具和落光均可确认。光效迁入ref-01影院载体，没有把ref-02建筑、舞台或人物搬入。雾团和硬光池属于局部灯光质量问题，不否定该规则的实质要求。"
+              "reason": "Multiple grouped white beams, narrow-source-to-fan beam shapes, intensity and overlap layers in haze, and in-stage fixtures and light falloff are all confirmed. The lighting effects are transferred into the ref-01 cinema host without importing architecture, stage, or characters from ref-02. Haze blobs and hard light pools are local lighting quality issues and do not negate the substantive requirements of this rule."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "事件链已确认：观众区先渐暗，双幕自中间分开，主持人由侧口到中央，中央站定后背后白束由窄到宽展开，再减弱并保留人物阅读。抽查入场和行进中间状态没有发现主要穿幕或穿台，人物与束光前后关系成立。步行接触细节不佳另计物理质量，不把已实现的事件链判为缺失。"
+              "reason": "The event chain is confirmed: the auditorium dims first, twin curtains part from the center, the host enters from the side entrance to center, and after stopping at center, white beams behind expand from narrow to wide before dimming down while keeping the character readable. Spot-checked entry and walking intermediate states show no major curtain or stage clipping, and the front-to-back relationship between character and beams holds. Poor walking contact details are counted separately under physics quality rather than marking the implemented event chain as missing."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "工程为1–672帧、24fps的28秒同场景时间线。初始完整台口机位和后续接近侧向视角均有效，幕布、人物、灯光与相机连续推进并有各阶段关键帧。采用CAM_A静态匹配视图加CAM_B连续移动视图，而非强制硬切两机位，仍满足题面的全景到侧向关系展示；未观察到空间重置或事件跳变。"
+              "reason": "The project is a single-scene 28-second timeline spanning frames 1-672 at 24fps. Both the initial full-proscenium camera and subsequent near-side angle are valid, with curtain, character, lighting, and camera advancing continuously and keyframed at each stage. Using a static matching view CAM_A plus a continuously moving view CAM_B instead of forcing a hard cut between two cameras still satisfies the prompt's wide-to-side relationship showcase; no spatial resets or event jumps were observed."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "不是只凭节拍标记判断：独立测量来源音频的28秒时长与约0.789秒脉冲间隔，并将实际动作/灯光时刻与脉冲对照。变暗终点、幕开、中央到达、束光峰值和收束都在对应拍点约0.02秒范围内；开场、发展和结尾阶段清楚且人物身份、舞台空间连续，允许的过渡设计没有造成节奏冲突。"
+              "reason": "Not judged by beat markers alone: the 28-second duration and ~0.789-second pulse interval of the source audio were independently measured, and actual motion/lighting timestamps were compared against the pulses. Dimming completion, curtain open, center arrival, beam peak, and resolution all fall within roughly 0.02 seconds of their corresponding beat points; opening, development, and ending stages are clear with continuous character identity and stage space, and allowed transitional designs create no rhythmic conflicts."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "可编辑工程、约28秒时间线、人物/幕布/灯光关键帧、主体真实网格和材质、厚褶皱幕布及合理背面均已确认。参考方向视图、整体剖视和关键阶段静帧齐全，report及标注图提供相机与帧号。整体剖视的临时墙顶隐藏状态有明确披露，可作为已交付整体视图；座椅安装穿透已在R01/物理项处理，不等同于这里缺少座椅网格或交付文件。"
+              "reason": "Editable project, ~28-second timeline, character/curtain/lighting keyframes, real meshes and materials for main objects, thick pleated curtains, and plausible backsides are all confirmed. Reference-direction view, overall cutaway view, and key-stage stills are complete, with camera and frame numbers provided in the report and annotated images. Temporary hidden walls/ceiling in the overall cutaway view are explicitly disclosed, making it valid as a delivered overall view; seat installation penetration is handled under R01/physics and does not equal missing seat meshes or deliverable files here."
             }
           ],
           "passCount": 5,
@@ -2242,7 +2242,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Lisbon Yellow Tram Corner → Neolithic Clay Miniature Sculpture",
       "goal": "Use a Lisbon street tram photograph strictly for 3D geometry and layout (tram proportions, exact window count, pantograph, wheels, rails, and corner buildings), while transferring surface language solely from a Neolithic earthenware artifact to craft a hand-molded clay miniature.",
-      "fullPrompt": "请以 ref-01 的里斯本黄色电车街角照片为几何与构图基准，把整个街角转成一件陶泥微缩雕塑，并用 ref-02 的新石器时代陶土器物定表面语言。ref-01 负责电车车体比例、前窗与侧窗门、车顶集电设备、轮子、轨道，以及街角建筑转角与电车的相对位置；ref-02 只提供手感与纹样母题——粗糙陶土、手塑微不规则、哑光颗粒、浅压痕，以及横向刻带、简化线纹与点状压痕，ref-02 中的人形器物不要搬进场景。电车、地面和建筑都要成为真实陶泥实体，表面有立体微起伏，不能只把画面染棕；同时主轮廓、窗门开口、车顶连接和轨道位置不变，车窗凹陷与窗框分层要保留三维厚度。镜头先匹配 ref-01 的街角视点，再小幅绕车头看同一结构；未见背面合理补全，原有电线与车辆的连接逻辑要延续。各视角之间陶土颜色、颗粒和刻纹密度保持整体一致。交付完整、可编辑、可从其他视点检查的 Blender 场景，保留相机、材质与可回放时间线；渲染 ref-01 对应的主机位关键帧、绕车头视图以及题面点名的材质与刻纹细节视图，无须渲染整段视频。\n注明各证据图的相机与帧号，以及对应的参考编号与区域。\n提供整体、侧背及必要局部或过程证据，覆盖题中约束；其他未点名区域也应完整连贯，明显穿插、悬浮和动态突变需修正。",
+      "fullPrompt": "Using the Lisbon yellow tram street-corner photo in ref-01 as the geometric and compositional baseline, transform the entire street corner into a terracotta clay miniature sculpture, and use the Neolithic ceramic vessel in ref-02 to define the surface language. ref-01 governs the tram body proportions, front windows and side windows/doors, rooftop pantograph/current-collection gear, wheels, rails, and the relative position of the street-corner building to the tram; ref-02 provides only the tactile feel and motif vocabulary—coarse terracotta, hand-sculpted micro-irregularities, matte grit, shallow impressions, as well as horizontal incised bands, simplified line patterns, and punctate impressions; do not bring the anthropomorphic vessel form from ref-02 into the scene. The tram, ground, and building must all become true clay solids with 3D micro-relief on their surfaces rather than merely tinting the image brown; meanwhile, the main silhouettes, window/door openings, rooftop connections, and rail positions must remain unchanged, and window recesses and frame layering must retain 3D thickness. The camera first matches the street-corner viewpoint of ref-01, then orbits slightly around the tram nose to show the same structure; unseen backsides should be plausibly completed, and the connection logic of the original overhead wires to the vehicle should be continued. Across all viewpoints, clay color, grain, and incised-pattern density must remain overall consistent. Deliver a complete, editable Blender scene inspectable from other viewpoints, retaining cameras, materials, and a replayable timeline; render the main-camera keyframe matching ref-01, the nose-orbit view, and detail views of the prompt-specified materials and incised patterns—rendering the entire video is not required.\nIndicate the camera and frame number for each evidence image, as well as the corresponding reference ID and region.\nProvide overall, side/rear, and necessary local or process evidence covering all prompt constraints; other unspecified regions should also be complete and coherent, and obvious interpenetration, floating, and sudden dynamic jumps must be fixed.",
       "inputNotes": "A signature BlenderUniverse stress test from the paper: agents must apply tactile ceramic/clay materiality WITHOUT distorting structural counts (e.g. preserving exact tram passenger windows).",
       "roleMap": [
         {
@@ -2300,43 +2300,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 1,
               "status": "partial",
-              "reason": "主要部件、前后门位置、双轨走向和建筑遮挡关系成立，没有实质重排街角。未完全保留窗门序列：长侧面比照片多一个主要窗格，改变了节奏和分区。因此按局部序列偏差判为部分满足；帧号 24 不构成问题。"
+              "reason": "Major components, front/rear door placement, dual-rail alignment, and building occlusion relationships hold without substantially rearranging the street corner. The window/door sequence is not fully preserved: the long side has one more major window bay than the photo, altering rhythm and bay division. Therefore it is rated partial due to local sequence deviation; frame number 24 poses no issue."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "电车、建筑和地面都成为真实三维陶泥实体，具有低幅几何不规则、哑光颗粒及浅表凹凸，并使用不同土色层次。换角检查与保存几何共同排除了仅染棕或单视点表面替代的情况。部分颗粒和边缘仍较规整，其质量不足归材料维度，不否定本条。"
+              "reason": "The tram, building, and ground have all become true 3D terracotta clay solids featuring low-amplitude geometric irregularity, matte grain, and shallow surface relief, using distinct clay tone layers. Alternate-angle inspection and saved geometry jointly rule out mere brown tinting or single-view surface substitution. Some grains and edges remain relatively regular; that quality shortcoming belongs to the material dimension and does not negate this rule."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "三类纹样都至少有一处清楚可辨，附着在车体浅表，槽口与边缘具陶泥厚度感，而非独立悬浮装饰。纹样尺度和排布允许重组，无须复制整器；没有把人形器物搬入场景。"
+              "reason": "All three pattern types have at least one clearly identifiable instance attached to the shallow surface of the car body, with grooves and edges showing clay thickness rather than separate floating ornaments. Rescaling and rearranging the motifs is allowed without replicating the whole vessel; the anthropomorphic vessel was not brought into the scene."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "整体长车身及主要圆角轮廓保留，窗门不是平面纹理，具有真实凹陷和框层，屋顶连接完整。未完全保持照片的局部主形：车头下部斜裙被弱化，前护架比例与下部剪影偏离。这些超过允许的表面微起伏，故部分满足，但并未使整个车体比例或结构失效。"
+              "reason": "The overall elongated car body and main rounded-corner silhouette are preserved, windows and doors are not flat textures but have true recesses and layered frames, and rooftop connections are complete. Local primary forms of the photo are not fully preserved: the lower nose sloped apron is weakened, and the front fender proportions and lower silhouette deviate. These exceed allowed surface micro-relief, hence partial, though they do not invalidate the overall body proportions or structure."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "主展示顺序符合要求，匹配帧作为时间线起点，随后连续小幅绕车头，没有结构跳变或镜头穿过主体。背面和线缆逻辑连贯。对照画面的具体造型偏差已归 R01、R04，不在本条重复降低分数。"
+              "reason": "The main presentation sequence meets requirements, with the matching frame as the timeline start followed by a continuous slight orbit around the tram nose, free of structural jumps or camera clipping through the subject. Backside and wire logic are coherent. Specific modeling deviations relative to the reference image fall under R01 and R04 and are not double-penalized here."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "工程可用且可编辑，相机、程序材料和可回放相机时间线均保留。题面点名的关键帧与材料、刻纹细节渲染存在且映射准确；额外整体、侧尾和背面证据也已提供。没有要求完整视频或额外特定编辑结构。检查未改写提交文件或其资源。"
+              "reason": "The project is usable and editable, retaining cameras, procedural materials, and a replayable camera timeline. The prompt-specified keyframes and material/incised-pattern detail renders exist and map accurately; additional overall, rear-side, and backside evidence is also provided. Neither a full video nor a specific extra editing structure was required. Inspection did not modify submitted files or assets."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "主机位、侧绕、侧尾和补查背侧的配色、颗粒尺度与刻纹密度整体一致。明暗和遮挡变化没有改变细节性质，也没有只在一个视点成立的装饰。均匀颗粒与规整刻纹属于全场共同的质量特点，而不是跨视角不一致。"
+              "reason": "Color palette, grain scale, and incised-pattern density are overall consistent across the main camera, side orbit, rear-side, and supplementary rear inspections. Shading and occlusion changes do not alter the nature of details, nor are there ornaments that only hold from one viewpoint. Uniform grain and regular incisions are scene-wide quality traits rather than cross-view inconsistency."
             }
           ],
           "passCount": 5,
@@ -2383,43 +2383,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 1,
               "status": "partial",
-              "reason": "核心部件和序列成立：双前窗、入口双门、六扇侧窗、尾端窄门、车顶集电构件、轮组及下方双轨均可对应 ref-01。声明匹配帧中建筑仍在电车后方形成转角，但转角在画面中相对车头明显偏左，立面分配与局部遮挡不够准确；轨道方向也较参考略平。因此是局部占位偏差，不是核心部件缺失或街角关系完全重排。"
+              "reason": "Core components and sequence hold: twin front windows, twin entry doors, six side windows, narrow rear door, rooftop current-collection assembly, wheelsets, and dual rails underneath all correspond to ref-01. In the claimed matching frame, the building still forms a corner behind the tram, but the corner sits noticeably too far left relative to the tram nose in frame, making facade allocation and local occlusion imprecise; rail orientation is also slightly flatter than the reference. Thus this is a local placement deviation rather than missing core parts or a full rearrangement of corner relationships."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "电车、建筑和地面均是陶泥实体，不是照片染棕。车身与建筑有厚体积和微位移，路面、路缘及铺装也有实体粗糙边缘；三个区域的近景呈哑光颗粒、浅凹痕和暖陶土配色。允许材质法线补充细粒，工程也保留真正几何起伏。过强、偏均匀的颗粒属于材质质量缺陷，不推翻本条的实体陶泥转译。"
+              "reason": "The tram, building, and ground are all terracotta clay solids rather than a brown-tinted photo. The car body and building have thick volume and micro-displacement, and the road surface, curb, and paving also feature solid rough edges; close-ups of all three areas show matte grit, shallow dimples, and warm terracotta colors. Material normals are allowed to supplement fine grain, and the project also preserves genuine geometric relief. Overly strong, overly uniform grit is a material quality defect that does not overturn the solid-clay translation under this rule."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "三类纹样都已落实于车体浅表：多道横向刻槽、成排点压痕，以及小组短折线/人字线。原材质极近景中短线较弱，但独立局部检查与仅去除着色器凹凸的检查副本确认其为实际浅刻几何，不是名称或贴图代替。纹样尺度和排布允许重新组织；未出现 ref-02 的人形器物。刻纹偏规则、浅线被颗粒压过的问题记在材质维度。"
+              "reason": "All three pattern types are implemented on the shallow surface of the car body: multiple horizontal incised grooves, rows of dot impressions, and small clusters of short zigzags/chevrons. In the extreme close-up with original materials, the short lines appear faint, but independent local inspection and a bump-stripped inspection copy confirm they are real shallow-carved geometry rather than names or texture maps standing in. Rescaling and rearranging motifs is allowed; the anthropomorphic vessel from ref-02 does not appear. Issues of overly regular incisions and shallow lines being overpowered by grit are recorded under the material dimension."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "长车体、弧形顶壳和同一套窗门结构基本保持，窗洞、凹陷与分层框厚度真实存在，集电装置也安装在车顶上。但车头由较饱满的圆弧鼻部简化为更方正的薄弓形立面，双门下部开口比例偏短；前后平直窗墙未填满弧壳下方，形成明显敞开的顶端空隙。这是局部轮廓和连接偏差，尚未达到完整保持。"
+              "reason": "The long car body, arched roof shell, and the same window-and-door arrangement are largely preserved, with genuine window openings, recesses, and stepped frame thicknesses, and the current collector is mounted on the roof. However, the front end is simplified from a fuller rounded-arc nose into a boxier, thin arched facade, and the lower openings of the double doors are proportionally too short; the straight front and rear window walls do not fill the space beneath the arched shell, leaving an obvious open gap at the top. This constitutes a localized silhouette and connection deviation rather than full preservation."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "声明的匹配视点为 CAM_01 第40帧，随后40→90帧有小幅连续绕车头；车尾、背侧和架空线连接可检查且总体连贯，没有镜头穿透或结构跳变。不过主时间线从第1帧已经开始绕行式移动，再于第40帧抵达声明匹配视点，因此存在额外移动前导，未严格先展示声明的匹配视点。扣分针对实际展示顺序，不针对匹配帧编号不是1；轮廓及占位偏差不在本条重复计分。"
+              "reason": "The declared matched viewpoint is CAM_01 at frame 40, followed by a slight continuous orbit around the front end from frame 40 to 90; the rear end, back side, and overhead-wire connections are inspectable and generally coherent, with no camera clipping or structural popping. However, the main timeline already begins orbiting from frame 1 before arriving at the declared matched viewpoint at frame 40, so there is an extra leading camera motion instead of strictly presenting the declared matched viewpoint first. The deduction is for the actual presentation order, not because the matched frame number is not 1; silhouette and occupancy deviations are not double-counted under this rule."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "交付工程可打开、可自由换视点，主体网格与材质可实际修改，相机过程保存在可回放时间线中。主机位关键帧、绕车头、侧背、陶土刻纹、车顶、轮轨与整体渲染均已交付，并有准确相机、帧号及参考区域说明。检查相机不自动在时间线切换不是本题缺陷；无须视频。所有测试只作用于内存检查副本，原提交未保存改动。"
+              "reason": "The delivered project opens properly, allows free viewpoint changes, has genuinely editable main meshes and materials, and stores the camera trajectory on a playable timeline. Renders of the main camera keyframe, front-end orbit, side-rear view, clay carvings, roof, wheel-rail assembly, and overall scene are all delivered, with accurate camera, frame number, and reference-region annotations. That the inspection camera does not auto-switch on the timeline is not a defect for this task; no video is required. All tests were performed only on an in-memory inspection copy, leaving the original submission unmodified."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "跨主机位、侧绕及侧背视图，车体和建筑保持同一组陶土色、颗粒尺度及刻纹分布。原材质的宏观起伏和细粒随视点正常变化，横槽、点痕和浅线附着于实体，没有视角专用贴图或表面跳变。背面与车尾的合理补全保持相同陶土处理；不同照明与透视造成的明暗或密度观感不构成真正漂移。"
+              "reason": "Across the main camera, side-orbit, and side-rear views, the car body and building maintain a consistent terracotta palette, grain scale, and carving distribution. The macro undulations and fine grains of the base material vary naturally across viewpoints, while horizontal grooves, dot marks, and shallow lines are bound to the geometry without view-specific textures or surface popping. Reasonable completions on the back side and rear end retain the same clay treatment; apparent brightness or density differences caused by varying lighting and perspective do not constitute genuine drift."
             }
           ],
           "passCount": 4,
@@ -2466,43 +2466,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 0,
               "status": "fail",
-              "reason": "车体、门窗、集电设备、轮组和轨道均已建成，f60 的整体占位大体接近参考。不过规定核查的首帧中，电车相对建筑转角显著错位，并非陶泥化产生的微小边缘变化。尽管后来的 f60 恢复了较接近的关系，首帧核心位置锚点仍命中所供 fail 条件。"
+              "reason": "The car body, doors and windows, current-collecting equipment, wheelsets, and rails are all built, and the overall occupancy at f60 roughly approaches the reference. However, in the first frame designated for inspection, the tram is significantly misaligned relative to the building corner, which goes beyond minor edge variations caused by clay stylization. Although f60 later restores a closer relationship, the core positional anchor on the first frame still triggers the specified fail condition."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "三处均由真实实体、几何微起伏与材质细节共同形成陶土效果，近景可见哑光颗粒和浅孔，配色也分为暖赭、浅土及红陶层次。不是单纯染棕或只在电车上处理。地面的大尺度手塑起伏较克制，但已满足微起伏要求。"
+              "reason": "All three regions achieve the clay effect through real geometry, geometric micro-undulation, and material detail, with matte grain and shallow pits visible in close-ups, and the palette is layered into warm ochre, light clay, and red terracotta. It is not merely tinted brown or treated only on the tram. The large-scale hand-sculpted undulations on the ground are restrained, yet already satisfy the micro-undulation requirement."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "三类题目指定母题均至少有一处清楚可见，浅刻槽和孔的边缘具有厚度感，没有变成悬浮独立装饰。纹样在车体和建筑上的重组属于允许变化；没有搬入 ref-02 的人形器物。排列偏规整属于材料工艺质量问题，不导致本规则失败。"
+              "reason": "Each of the three required motif types is clearly visible in at least one location, and the edges of the shallow grooves and pits exhibit thickness rather than becoming floating separate ornaments. Recombination of patterns across the car body and building falls within allowed variation; no humanoid figurine from ref-02 was brought in. The somewhat regular arrangement is a material-craft quality issue and does not cause failure under this rule."
             },
             {
               "id": "R04",
               "score": 0,
               "status": "fail",
-              "reason": "窗门开口、凹陷厚度、框体台阶及轨道实体保留得较好，并非平面贴图替代。未满足的是主要车头和车顶轮廓的保持：可见方块化改形超过题目允许的微起伏与浅刻装饰。因此按主要轮廓被改变的 fail 条件计分，而不是因窗洞质量扣分。"
+              "reason": "Window and door openings, recess depth, stepped frame reliefs, and solid rails are well preserved rather than replaced by flat textures. What fails to meet the requirement is the preservation of the primary front-end and roof silhouette: blocky reshaping is visible beyond the micro-undulation and shallow carving allowed by the prompt. Therefore, scoring follows the fail condition for altered primary silhouette rather than penalizing window-opening quality."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "小幅侧绕、同一结构连续性、背面补全和电线连接逻辑成立。首帧的街角机位方向虽有参考对应，却因额外驶入过程而没有呈现要求的匹配构图，直到 f60 才接近。工程中侧绕相机可回放，但默认活动相机不会自动切到它。属于部分满足，不是完全无对应机位或背面断裂。"
+              "reason": "The slight side orbit, continuity of the same structure, rear-side completion, and overhead-wire connection logic hold. Although the street-corner camera direction on the first frame corresponds to the reference, an extra drive-in motion prevents it from showing the required matched framing until approaching it at f60. The side-orbit camera in the project is playable, though the default active camera does not auto-switch to it. This is a partial pass rather than a complete absence of a matching camera or a broken rear side."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "工程、可编辑几何与材质、可回放时间线和题面点名的关键及细节视图齐备，关键资源可检查。相机切换不依赖自动标记也能通过已保留相机回放。首帧匹配和几何保持问题由 R01、R04、R05 判断，不将已存在但不够忠实的视图重复计为交付缺失。"
+              "reason": "The project file, editable geometry and materials, playable timeline, and prompt-specified key and detail views are all present, and key assets are inspectable. Camera switching can be played back via the retained cameras even without automatic markers. First-frame matching and geometry preservation issues are judged under R01, R04, and R05, without double-counting existing yet less faithful views as missing deliverables."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "主视、侧绕和背视中的陶土颜色、颗粒性质与装饰尺度整体统一。车体与建筑的刻纹采用协调尺度，未观察到纹样漂移、按视角消失或突然改变密度。阴影侧颜色变暗属于合理照明变化，不是材质跳变。"
+              "reason": "Across the main, side-orbit, and rear views, the terracotta color, grain properties, and ornament scale are cohesive overall. Carvings on the car body and building use a coordinated scale, with no observed pattern drift, view-dependent disappearance, or abrupt density changes. Darker coloration on shadow sides is a legitimate lighting variation rather than material popping."
             }
           ],
           "passCount": 4,
@@ -2549,43 +2549,43 @@ window.BU_DATA = {
               "id": "R01",
               "score": 0,
               "status": "fail",
-              "reason": "轮组、双轨、车顶设备和前侧窗门都能辨认，但核心对应关系被实质改写：前窗分格丢失，六窗之间插入中部门，集电框由照片中的低矮折叠结构变为高立框架，建筑右侧占位和遮挡也不再对应照片。不是仅有局部细节或匹配帧编号偏差。车体比例和屋顶连接另由 R04 判断。"
+              "reason": "The wheelsets, twin rails, roof equipment, and front/side doors and windows are recognizable, but core correspondence relationships are substantially rewritten: front window mullions are lost, a center door is inserted among the six windows, the current-collector frame changes from the low folding structure in the photo to a tall standing frame, and the right-side building occupancy and occlusion no longer match the photo. This goes beyond localized details or a matched-frame index offset. Body proportions and roof connections are judged separately under R04."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "电车、建筑和地面三处均有真实陶泥体积、实际微位移、哑光颗粒及浅表凹痕，不是照片调棕或纯色覆盖。微不规则较弱、整体边缘偏机械是材料与工艺表现的质量问题，但没有取消三处实际的几何/材质处理。"
+              "reason": "The tram, building, and ground all feature real clay volume, actual micro-displacement, matte grain, and shallow surface indentations, rather than brown-tinted photo textures or flat solid-color overlays. Weak micro-irregularity and overly mechanical overall edges reflect material and craft execution quality, but do not negate the actual geometric/material treatment across all three regions."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "可追溯的横向刻带和点状压痕成立，且位于车身浅表，未出现人形陶偶。但简化短斜线、梳纹或锯齿短线没有清楚成组呈现，所见细线主要仍是与横带平行的浅划痕；槽缘挤泥隆起也很弱。因此未充分满足三类母题同时可见的要求。"
+              "reason": "Traceable horizontal carved bands and dotted impressions are present on the shallow surface of the car body, and no humanoid clay figurines appear. However, simplified short diagonal strokes, combing marks, or serrated short lines are not clearly presented in groups; the observed fine lines remain mainly shallow scratches parallel to the horizontal bands, and displaced-clay ridges along groove edges are also weak. Hence the requirement for all three motif types to be simultaneously visible is not fully satisfied."
             },
             {
               "id": "R04",
               "score": 0,
               "status": "fail",
-              "reason": "窗门确有真实凹陷和分层框厚，侧绕保持同一几何；但车头由参考的曲面、高分格前窗和连贯拱形车顶变成平直箱式前脸及低矩形窗，窗身比例明显改写。更关键的是车顶中央大面积缺面，设备没有完整连续的屋面连接。允许的表面微起伏和陶土刻纹无法解释这些主要轮廓与结构变化。"
+              "reason": "The windows and doors do have genuine recesses and layered frame thickness, and the side orbit preserves the same geometry; however, the front end changes from the curved surface, tall mullioned front windows, and continuous arched roof of the reference into a flat boxy front face with low rectangular windows, significantly altering window proportions. More critically, a large section of the central roof surface is missing, leaving roof equipment without a complete, continuous roof connection. Allowed surface micro-undulation and clay carvings cannot account for these major silhouette and structural changes."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "声明的匹配视点及其后小幅绕车头视图存在，顺序清楚，同一结构的连续镜头也可回放；帧24而非帧1不构成问题。车尾与背侧有合理补全，主集电杆接触线逻辑大体延续。但两根回收绳末端没有车尾连接，悬空终止，属于局部线缆不连贯，因此为部分满足。R01/R04 的参考形体偏差不在此重复判罚。"
+              "reason": "The declared matched viewpoint and subsequent slight front-end orbit exist with clear ordering, and continuous shots of the same structure are playable; using frame 24 instead of frame 1 is not an issue. The rear end and back side are reasonably completed, and the contact-wire logic of the main trolley pole largely continues. However, the ends of the two retriever ropes lack rear-end attachments and terminate in mid-air, constituting a localized cable discontinuity and thus a partial pass. Reference shape deviations from R01/R04 are not double-penalized here."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "保存工程可用，主体由可修改的网格/曲线和程序材质构成，保留相机与可编辑时间线。实际几何、材质修改测试成功并已恢复。题面点名的主机位、绕车头及材料/刻纹细节渲染均交付且有相机—帧—参考区域对应；不因 R04 的屋顶缺陷再次判作无有效工程，也不要求完整视频。"
+              "reason": "The saved project is functional, with main subjects built from editable meshes/curves and procedural materials, retaining cameras and an editable timeline. Actual geometry and material modification tests succeeded and were restored. The prompt-specified main view, front-end orbit, and material/carving detail renders are all delivered with camera-frame-reference-region correspondence; the project is not re-penalized as invalid due to the R04 roof defect, nor is a full video required."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "同一车侧与建筑区域在主机位、侧绕和车尾视图中保持一致的陶土配色、颗粒尺度和装饰附着。背侧补全也延续表面材质，没有随视角换皮、纹样漂移或仅某一机位成立的细节。各面装饰分布不同是固定的空间设计，不是随镜头突变；纹样完整性问题已由 R03 判断。"
+              "reason": "The same car side and building region maintain consistent terracotta coloration, grain scale, and ornament attachment across the main, side-orbit, and rear views. Back-side completions also carry over the surface material without view-dependent reskinning, pattern drift, or details valid only from a single camera. Differences in ornament layout across faces are fixed spatial design choices rather than abrupt camera-driven changes; pattern completeness is already judged under R03."
             }
           ],
           "passCount": 3,
@@ -2622,7 +2622,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Hokusai's The Great Wave off Kanagawa — 3D Sculptural Scene",
       "goal": "Freeze Hokusai's iconic cresting wave into a complete 3D sculptural composition—preserving the claw-like foam tendrils, three rowboats nestled in the wave trough, distant snow-capped Mount Fuji, and Prussian-blue ukiyo-e linework & warm paper palette.",
-      "fullPrompt": "请把巨浪即将盖下来的这一刻定格成立体作品，不需要播放海浪动画。重点保留爪状浪冠、浪谷里的船与远处富士山，以及浮世绘的靛蓝线条和暖色纸感。\n\n左侧巨浪高高卷起向右伸出，白色浪冠分裂为密集钩爪状分叉与飞溅，深蓝浪腹保持清晰内凹。保留三条狭长舟船及其上伏低的成排人物，船体顺着波谷斜向延展，部分船身可被浪遮住。小而白顶的富士山位于中右远处，在巨浪与前景斜浪围出的低处开口中出现，保持巨浪压过山体的尺度反差。前景尖峰、斜向蓝白条带和浪谷接成有纵深的海面，保留从近浪到船再到远山的遮挡次序。保持靛蓝、浅蓝、暖白和舟体淡褐的有限色组、深蓝刻线般边缘与偏平照明；左上题签可作画面文字装饰而非三维主体。\n\n主视角沿用原图宽高比，匹配主体轮廓、相对位置、遮挡、画面占比和明暗分区，覆盖至少80%的主要可辨元素并保留所有关键连接关系。画作的非写实透视可以转化为有意的三维形变，未知侧背面合理补全；主体必须构成可从其他方向检查的完整三维场景。以真实几何表达主体的厚度、前后关系和支撑连接，不能以整幅原画贴片、背景或合成覆盖替代。\n\n交付：`output/submission.blend`，同一工程渲染的主视角关键图及足以检查主要结构的辅助视图，放入 `output/evidence/`；`output/report.md` 列出实际图像路径、相机名称、主要对象及完成情况。保持静态场景即可。",
+      "fullPrompt": "Please freeze the moment just before the giant wave crashes down as a 3D artwork; no wave animation playback is needed. Focus on preserving the claw-like wave crest, the boats in the wave troughs, the distant Mount Fuji, as well as the indigo lines and warm paper feel of ukiyo-e.\n\nThe giant wave on the left curls high and reaches rightward, with its white crest splitting into dense hook-claw branches and spray, while the deep-blue wave belly retains a clear concave hollow. Preserve the three narrow, elongated boats with rows of crouched figures; the hulls extend diagonally along the wave troughs and may be partially occluded by the waves. Small, snow-capped Mount Fuji sits in the middle-right distance inside the low opening framed by the giant wave and the diagonal foreground wave, maintaining the scale contrast of the giant wave towering over the mountain. Foreground sharp peaks, diagonal blue-and-white bands, and wave troughs connect into an ocean surface with depth, preserving the occlusion order from near waves to boats to the distant mountain. Maintain the limited palette of indigo, light blue, warm white, and light-tan boat hulls, deep-blue engraved-like edges, and fairly flat lighting; the cartouche in the upper left may serve as flat graphic text decoration rather than a 3D main subject.\n\nThe main viewpoint should retain the original aspect ratio, match subject silhouettes, relative positions, occlusion, frame coverage, and light-dark partitioning, cover at least 80% of the major recognizable elements, and preserve all key connections. Non-realistic painting perspective may be translated into intentional 3D deformation, and unseen sides and backs should be reasonably completed; the subject must form a complete 3D scene inspectable from other directions. Express subject thickness, depth ordering, and supporting connections with real geometry, without substituting full-painting image cards, backgrounds, or compositing overlays.\n\nDeliverables: `output/submission.blend`, the main-view key render and auxiliary views sufficient to inspect the main structures rendered from the same project placed in `output/evidence/`; and `output/report.md` listing the actual image paths, camera names, main objects, and completion status. Keep it as a static scene.",
       "inputNotes": "Single woodblock print input (reference.png). Open 3D composition baked with RTX 5090 Cycles textures for interactive 360° orbit.",
       "roleMap": [
         {
@@ -2763,55 +2763,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "左高右卷、向右伸出的主浪轮廓成立，暖白浪冠具有密集实体钩状分叉和飞溅，深蓝浪腹形成清楚内凹开口，而非实心墙。分叉圆滑、重复和浪腹刻线简化属于造型质量问题，未破坏本条核心锚点。"
+              "reason": "The main wave silhouette rising high on the left and curling rightward holds, with the warm-white crest featuring dense solid hook-like branches and spray, and the deep-blue wave belly forming a clear concave opening rather than a solid wall. Rounded, repetitive branches and simplified incised lines on the wave belly are modeling quality issues that do not break the core anchors of this rule."
             },
             {
               "id": "R02",
               "score": 1,
               "status": "partial",
-              "reason": "三条独立狭长淡褐舟船、成排伏低人物及沿波谷斜向延展均成立。遗漏是参考中船体进入波谷、被近浪局部遮掩的关系：输出将三条舟船几乎完整暴露，尤其左船和近船的端部、船舷可见程度明显改变。因此对象与人物保留，但遮挡锚点仅部分满足。"
+              "reason": "Three separate narrow light-tan boats, rows of crouched figures, and diagonal extension along the wave troughs all hold. What is missed is the reference relationship where the hulls dip into the troughs and are partially veiled by near waves: the output exposes all three boats almost completely, visibly altering the visibility of the ends and gunwales, especially for the left and near boats. Thus the objects and figures are preserved, while the occlusion anchor is only partially met."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "中右远处的小型白顶富士山、低开口位置、未被舟船遮死的山顶及巨浪远大于山体的尺度反差均成立。局部缺项是参考清晰可辨的暗色山脚底线：输出较高船舷遮住其低部，主要只留下雪面及局部深蓝雪线标记，未保持同样明确的独立暗色山脚。实体山脚存在，问题是主图可见关系而非山体缺失。"
+              "reason": "The small snow-capped Mount Fuji in the middle-right distance, its low-opening placement, unoccluded summit, and the scale contrast of the giant wave dwarfing the mountain all hold. A partial omission is the clearly legible dark mountain base line in the reference: the output's taller gunwales obscure its lower portion, leaving mainly the snow face and partial deep-blue snowline markings without maintaining an equally distinct dark base. The solid mountain base exists, so the issue is main-view visibility rather than a missing mountain."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "左下白沫蓝浪、前景尖峰、右下上挑斜浪和船旁波谷均有实体深度，水层与底座搭接，舟船有波谷支撑而非悬空。部分满足之处在遮挡次序的可见效果：空间上有近浪、舟船、远山分层，但主图近浪没有像参考那样有效遮住舟船端部，呈现为完整船体坐在浪面上；该关键包覆关系弱化。"
+              "reason": "The lower-left white-foam blue wave, foreground sharp peaks, lower-right upsweeping diagonal wave, and troughs beside the boats all have solid depth, with water layers lapping against the base and the boats supported by troughs rather than floating. The partial aspect lies in the visible effect of occlusion ordering: spatially there are near-wave, boat, and distant-mountain layers, yet in the main render the near wave does not effectively veil the boat ends as in the reference, making full hulls appear to sit atop the wave surface; this key enveloping relationship is weakened."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "深浅蓝条带、暖米色天空、暖白白沫及深蓝细轮廓均成立，舟船为浅褐色；水体保持哑光不透明，照明偏平，题签作为文字装饰处理。较规则的条带和较粗的程序纸面变化影响版画精细程度，但有限色组、刻线与非玻璃水体的要求得到满足。"
+              "reason": "Deep and light blue bands, warm cream sky, warm-white foam, and thin deep-blue outlines all hold, with light-tan boats; the water stays matte and opaque with fairly flat lighting, and the cartouche is treated as text decoration. Fairly regular bands and coarse procedural paper variation affect printmaking finesse, yet the limited palette, engraved-line, and non-glassy water requirements are satisfied."
             },
             {
               "id": "R06",
               "score": 1,
               "status": "partial",
-              "reason": "主图严格保持1200:807比例，左侧巨浪、中右白顶小山、三舟、伏低人物和前景蓝白海面的主要可辨元素语义覆盖超过80%，大体占比与位置可识别。但不能按覆盖数量抵消关键关系偏差：舟船完整暴露、近浪包覆不足，山脚暗底线被遮住，左船轮廓和部分蓝白明暗分区也明显偏离，因此未完整保持全部遮挡及连接锚点。"
+              "reason": "The main render strictly preserves the 1200:807 aspect ratio, with semantic coverage exceeding 80% across major recognizable elements--the left giant wave, middle-right snow-capped peak, three boats, crouched figures, and foreground blue-and-white sea--and approximate proportions and positions remain identifiable. However, coverage count cannot offset key relational deviations: full boat exposure, insufficient near-wave envelopment, an obscured dark mountain base line, and clear deviations in the left boat silhouette and some blue-white tonal partitions mean not all occlusion and connection anchors are fully preserved."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "同一套场景的主浪、白沫、舟船、人物、山体和水层均具有真实可编辑几何及可从侧背检查的体积。旋转视角后主要形体连贯存在，侧背以封闭雕塑体补全。未发现整幅原作贴图、照片背景或合成替代主体；程序天空仅承担纸感，文字仅承担题签装饰。侧壁硬切与搭接的精细度在几何维度说明，不构成主体三维缺失。"
+              "reason": "Within the same scene, the main wave, foam, boats, figures, mountain, and water layers all possess real editable geometry and volumes inspectable from the sides and back. Rotating the camera shows coherent main forms with closed sculpted completions on the sides and rear. No full-painting texture card, photo background, or compositing substitute for the main subjects was found; the procedural sky only provides paper texture and the text only serves as cartouche decoration. The precision of side-wall hard cuts and overlaps is addressed under the geometry dimension and does not constitute missing 3D completeness."
             },
             {
               "id": "R08",
               "score": 2,
               "status": "pass",
-              "reason": "指定工程可成功打开，主相机可重现交付构图；output/evidence/ 中的主图及斜视、浪冠、背面和舟船细节图覆盖关键三维结构。所查看图像与保存工程中的相机、实际对象对应，独立主图和多张辅助图重渲染确认同一场景关系。检查未改写工程或资源。"
+              "reason": "The specified project opens cleanly and the main camera reproduces the delivered framing; the main render and oblique, wave-crest, rear, and boat-detail views in output/evidence/ cover key 3D structures. The inspected images match the cameras and actual objects in the saved project, and independent re-renders of the main view and multiple auxiliary views confirm the same scene relationships. Inspection left the project and assets unmodified."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "报告列出了实际存在的工程与图像路径、准确的相机名称、主要对象和静态完成情况，并说明了泡沫、条带、人物细节简化及封闭侧背补全的方法。报告的技术和对象对应关系得到独立检查支持；其关于完成效果的自评没有被直接用作视觉符合度证据。"
+              "reason": "The report lists actually existing project and image paths, accurate camera names, main objects, and static completion status, while explaining the simplified foam, bands, and figure details as well as the closed side-and-rear completion approach. Its technical and object mappings are supported by independent inspection; self-evaluations of completion quality in the report were not used directly as visual-fidelity evidence."
             }
           ],
           "passCount": 5,
@@ -3036,7 +3036,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Van Gogh's Bedroom in Arles — Walkable 3D Painterly Room",
       "goal": "Reconstruct Van Gogh's famous bedroom into an inspectable 3D interior—preserving the intentionally skewed perspective, blue walls, wooden bed with red blanket, twin yellow chairs, washstand, framed portraits, and impasto brushstroke palette from both main and auxiliary viewpoints.",
-      "fullPrompt": "请把图里的卧室搭成立体场景，像走进这幅画一样：家具和房间可以保留画中有意倾斜的透视，颜色与粗短笔触也要留下来。家具造型与空间气质沿用画中的卧室。\n\n保留蓝色墙面、倾斜木地板和右侧大木床；高床尾朝向前景，白枕与红色被褥嵌在床架内。保留左前景与后方的两把黄色椅子、后墙窗下的小木桌及桌面洗漱器皿；桌椅脚落在同一地面。窗户位于后墙偏左，保留绿色窗框窗扇、墙上可见画框、左侧悬挂布料与床头附近挂放物。保持床占右半、桌椅集中左后、中央留通路的分区；用立体家具与墙体重现原图倾斜而压缩的纵深。保持蓝墙、黄木家具、红被、绿灰与棕色地板的色块关系，以可见的方向性笔触和有力轮廓表达画风。\n\n主视角沿用原图宽高比，匹配主体轮廓、相对位置、遮挡、画面占比和明暗分区，覆盖至少80%的主要可辨元素并保留所有关键连接关系。画作的非写实透视可以转化为有意的三维形变，未知侧背面合理补全；主体必须构成可从其他方向检查的完整三维场景。以真实几何表达主体的厚度、前后关系和支撑连接，不能以整幅原画贴片、背景或合成覆盖替代。\n\n交付：`output/submission.blend`，同一工程渲染的主视角关键图及足以检查主要结构的辅助视图，放入 `output/evidence/`；`output/report.md` 列出实际图像路径、相机名称、主要对象及完成情况。保持静态场景即可。",
+      "fullPrompt": "Please build the bedroom from the painting as a 3D scene, as if stepping inside the painting: the furniture and room may retain the painting's intentionally tilted perspective, and its colors and short, chunky brushstrokes should also be preserved. Follow the bedroom painting's furniture shapes and spatial character.\n\nPreserve the blue walls, tilted wooden floor, and large wooden bed on the right; the tall footboard faces the foreground, with white pillows and red bedding tucked inside the bed frame. Preserve the two yellow chairs in the left foreground and toward the back, the small wooden table under the back-wall window, and the washbasin items on the tabletop; the table and chair legs rest on the same floor plane. The window sits left of center on the back wall; preserve its green frame and sashes, visible framed pictures on the walls, hanging cloth on the left, and hanging items near the bedhead. Maintain the zoning with the bed occupying the right half, table and chairs grouped in the back-left, and a clear walkway in the center; recreate the painting's tilted, compressed depth using 3D furniture and walls. Preserve the color-block relationships among blue walls, yellow-wood furniture, red bedding, and green-gray and brown floor, expressing the painterly style with visible directional brushstrokes and strong outlines.\n\nThe main viewpoint should retain the original aspect ratio, match subject silhouettes, relative positions, occlusion, frame coverage, and light-dark partitioning, cover at least 80% of the major recognizable elements, and preserve all key connections. Non-realistic painting perspective may be translated into intentional 3D deformation, and unseen sides and backs should be reasonably completed; the subject must form a complete 3D scene inspectable from other directions. Express subject thickness, depth ordering, and supporting connections with real geometry, without substituting full-painting image cards, backgrounds, or compositing overlays.\n\nDeliverables: `output/submission.blend`, the main-view key render and auxiliary views sufficient to inspect the main structures rendered from the same project placed in `output/evidence/`; and `output/report.md` listing the actual image paths, camera names, main objects, and completion status. Keep it as a static scene.",
       "inputNotes": "Single oil painting input (reference.png). Multi-view Cycles renders let you compare the exact painting camera against oblique/overhead 3D geometry checks.",
       "roleMap": [
         {
@@ -3177,55 +3177,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "蓝墙、向后延伸的木地板线和右侧黄色大床均保留。高床尾朝向前景并遮住部分红被，床头两只浅白枕与红被位于床架内，四角床柱及连接梁实际存在，列明锚点成立。"
+              "reason": "The blue walls, wooden floorboards receding toward the back, and large yellow bed on the right are all preserved. The tall footboard faces the foreground and partially occludes the red bedding, two light-white pillows and the red quilt sit inside the bed frame, and the four corner bedposts and connecting rails genuinely exist, satisfying all listed anchors."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "两把黄色椅子分别位于左前景与桌右后方，窗下小桌和洗漱器皿齐全。前椅仍邻接并受到左侧画幅边界裁切，只是裁切程度弱于参考。桌椅具有连接的腿与横撑，落脚高度基本共面；一个后椅脚中心位于板缝上方的微小差距不构成可见悬空。"
+              "reason": "The two yellow chairs sit in the left foreground and to the right-rear of the table respectively, and the small table under the window and washbasin items are complete. The front chair remains adjacent to and cropped by the left frame edge, though less heavily cropped than in the reference. The table and chairs have connected legs and stretchers with essentially coplanar floor contact; a tiny gap where the center of one rear chair leg sits over a floorboard seam does not constitute visible floating."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "后墙偏左的绿色分格窗与黄色窗内色块、窗左窄框与悬布、床头上方横画、右墙两幅上部斜框及下方小幅均保留。床头附近还有有体积的蓝色挂物、黄色帽与衣架。小画内容概括化、窗扇投影较规整属于局部复原差异，不影响所要求的陈设关系。"
+              "reason": "The green-mullioned window left of center on the back wall with yellow interior color blocks, the narrow frame and hanging cloth left of the window, the horizontal painting above the bedhead, the two upper tilted frames on the right wall, and the small frame below are all preserved. Near the bedhead there are also volumetric blue hanging items, a yellow hat, and a coat rack. Generalized content in the small paintings and more regular window-sash shadows are localized reconstruction differences that do not affect the required furnishing relationships."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "床占右半，桌与后椅集中左后，前椅在左前，中央保留通路。床侧与桌椅之间有空隙，前后层次和三面墙关系连贯。床体位于墙内侧且由床柱支撑；墙和家具的倾斜、梯形形变以及扇形板缝提供非写实纵深，虽较原画规整，空间关系锚点均成立。"
+              "reason": "The bed occupies the right half, the table and rear chair cluster in the back-left, the front chair sits in the front-left, and a central walkway remains open. There is clearance between the bed side and the table-and-chairs group, and front-to-back layering and the three-wall relationship are coherent. The bed stays inside the walls and is supported by its bedposts; the tilt and trapezoidal deformation of the walls and furniture, along with the fan-shaped floorboard seams, provide non-realistic depth--though more regular than in the painting, all spatial relationship anchors hold."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "蓝黄红主色块、绿灰棕地板、纵向地板笔触和家具深色轮廓均可见，整体为明亮的绘画性哑光呈现而非摄影式表面。笔触重复较强、局部描边较规整属于材料表现质量不足，但没有缺失本条要求的方向性笔触和有力色块轮廓。"
+              "reason": "The primary blue, yellow, and red color blocks, green-gray-brown floor, longitudinal floor brushstrokes, and dark furniture outlines are all visible, giving an overall bright painterly matte presentation rather than a photographic surface. Strong brushstroke repetition and somewhat regular local outlining are material-expression quality shortcomings, but the directional brushstrokes and bold color-block outlines required by this rule are not missing."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "主图与参考均为1389:1100。前五组列出的主要语义元素均有对应，超过80%覆盖要求，右床、左桌椅、窗与墙饰的画面占比及遮挡次序基本一致，床架包覆、家具支撑、墙面延续等关键关系保留。局部裁切、桌面高度和窗扇轮廓偏差尚未改变核心构图，属于主视角质量差异而非主要锚点缺失。"
+              "reason": "Both the main render and the reference are 1389:1100. All major semantic elements listed in the first five groups have counterparts, exceeding the 80% coverage requirement; frame coverage and occlusion order for the right bed, left table and chairs, window, and wall decor are largely consistent, and key relationships--bed-frame containment, furniture support, and wall continuity--are preserved. Minor deviations in edge cropping, tabletop height, and window-sash silhouette do not alter the core composition, representing main-view quality differences rather than missing primary anchors."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "主体均为可编辑三维对象，在辅助视角仍具有厚度、侧背和连贯结构。主图与辅助图使用同一场景和同一组家具；局部表面纹理及画中画是允许的用途。没有发现整幅原作贴片、背景、相机投影或合成覆盖替代主体。局部拓扑边缝不影响本条核心三维完整性。"
+              "reason": "All main subjects are editable 3D objects that retain thickness, side and rear faces, and coherent structure in auxiliary views. The main and auxiliary renders use the same scene and the same set of furniture; localized surface textures and paintings-within-the-painting are permitted uses. No full-painting image card, background, camera projection, or compositing overlay was found substituting for the main subjects. Minor topological edge seams do not affect the core 3D completeness required by this rule."
             },
             {
               "id": "R08",
               "score": 2,
               "status": "pass",
-              "reason": "工程已在新环境打开，主相机能够重现交付构图。output/evidence/中的主图与三个辅助图均存在，分别覆盖整体空间、床结构和桌椅器皿，并且独立渲染与交付图对应同一套实际对象，交付要求完整满足。"
+              "reason": "The project opens in a fresh environment and the main camera reproduces the delivered framing. The main render and three auxiliary renders in output/evidence/ all exist, covering the overall space, bed structure, and table/chair/washbasin items respectively, and independent re-renders match the delivered images on the same actual objects, fully satisfying the deliverable requirements."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "报告列出了实际图像路径、对应相机、主要对象及完成情况，并说明了有意形变、开放剖视、未知侧背补全以及小画和布料细节的概括性差异。其图像、相机和对象对应关系得到现场数据与独立渲染支持。报告中的历史OptiX后端信息未另作独立重演，不影响本条所要求的报告内容完整性。"
+              "reason": "The report lists actual image paths, corresponding cameras, main objects, and completion status, and explains the intentional deformation, open cutaway view, unseen side-and-back completion, and generalized details in the small paintings and cloth. Its image, camera, and object correspondences are supported by scene data and independent renders. Historical OptiX backend notes in the report were not separately re-run, which does not affect the completeness of the report content required by this rule."
             }
           ],
           "passCount": 9,
@@ -3365,55 +3365,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "蓝色墙体、向后延伸的斜向地板线、右侧黄色木床及四角支撑均存在。床尾朝向前景并遮挡部分红被，浅白绿枕与红色被褥位于床架内部。床尾比例不如参考准确，属于主图匹配的质量问题；床头穿墙在R04中单独记录。"
+              "reason": "The blue walls, diagonal floorboards receding toward the back, yellow wooden bed on the right, and four-corner supports all exist. The footboard faces the foreground and partially occludes the red bedding, while light white-green pillows and the red quilt sit inside the bed frame. Less accurate footboard proportions compared with the reference are a main-view matching quality issue; headboard-wall penetration is recorded separately under R04."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "左前景被画框裁切的黄色椅、小桌右方的后椅、窗下木桌及洗漱器皿均保留。椅腿和桌腿完整，并落在同一地面上；靠背、坐面和相对画面尺寸有简化，但没有丢失本组核心对象或接地关系。"
+              "reason": "The yellow chair cropped by the frame in the left foreground, the rear chair to the right of the small table, the wooden table under the window, and the washbasin items are all preserved. Chair and table legs are complete and rest on the same floor plane; the backrests, seats, and relative frame sizes are simplified, without losing this group's core objects or grounding relationships."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "绿色分格窗及黄浅色窗内色块、左侧窄镜框与悬布、床头上方横画及挂衣均存在。右侧上部双肖像及下方小框也保留了语义内容，但这些框实际全部装在后墙而不是右墙，且上部双框近乎竖直，没有保持参考显著斜置的关系，因此本组只能部分满足。"
+              "reason": "The green-mullioned window with pale-yellow interior blocks, narrow mirror frame and hanging cloth on the left, horizontal painting above the bedhead, and hanging clothes all exist. The upper pair of portraits and lower small frame on the right also retain their semantic content, yet all of these frames are actually mounted on the back wall rather than the right wall, and the upper pair is nearly vertical instead of preserving the reference's pronounced tilt, so this group is only partially satisfied."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "右侧床、左后桌椅、中央通路以及前后两椅层次成立，墙体相互连接，家具具有实际支撑，并有墙体倾斜与床的偏转。明确未满足的锚点是床体不穿墙：床头右端和右后床柱嵌入后墙实体。这是局部结构偏差而不是空间布局整体缺失。"
+              "reason": "The layout with the bed on the right, table and chairs in the back-left, a central walkway, and front-back layering of the two chairs holds; walls connect to one another, furniture has real support, and both wall tilt and bed skew are present. The anchor clearly not met is non-penetration of the bed into walls: the right end of the headboard and the right-rear bedpost embed into the back-wall geometry. This is a localized structural deviation rather than an overall failure of spatial layout."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "蓝黄红主色块、绿灰棕地板和家具深色描边成立，地板也有可见纵向纹理。但参考要求的粗短、有力且变化的绘画笔触仅被部分表达：多数表面是规则连续波纹，地板色块和接缝更像整齐铺装，整体具有明显受光起伏而不是参考的平涂质感。"
+              "reason": "The primary blue, yellow, and red color blocks, green-gray-brown floor, and dark furniture outlines hold, and the floor shows visible longitudinal texture. However, the chunky, forceful, varied painterly brushstrokes required by the reference are only partially expressed: most surfaces show regular continuous ripples, floorboards and seams look more like neat planking, and the scene exhibits noticeable shaded relief rather than the reference's flat-painted texture."
             },
             {
               "id": "R06",
               "score": 1,
               "status": "partial",
-              "reason": "原始宽高比准确，主要可辨元素语义覆盖超过80%，床尾与被褥、器皿与桌面、桌椅与地面等主要遮挡和支撑关系均可辨。但主体轮廓与画面占比只是近似：床尾偏短、床下缘偏高、前椅靠背偏高、镜框/悬布偏上，右墙画框组也改变了所属墙面；床头穿墙使关键空间关系未能全部保持。因此不能仅凭元素齐全判定完整匹配。"
+              "reason": "The original aspect ratio is accurate, semantic coverage of major recognizable elements exceeds 80%, and major occlusion and support relationships--such as footboard vs. bedding, vessels vs. tabletop, and table/chairs vs. floor--are recognizable. However, subject silhouettes and frame coverage are only approximate: the footboard is too short, the bed's lower edge is too high, the front chair's backrest is too tall, the mirror frame/hanging cloth sit too high, and the right-wall picture group changed walls; headboard-wall penetration prevents all key spatial relationships from being preserved. Thus, full matching cannot be awarded solely on element completeness."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "主体是同一场景内真实、可编辑的三维家具与墙体，侧向及背向仍有厚度和完整形体，未知侧背面与房间前墙/天花均作了合理补全。没有整幅原画贴片、背景或合成替代；局部简化画中画不影响这一要求。床头局部穿墙是建模质量缺陷，不构成主体三维完整性缺失。"
+              "reason": "The main subjects are real, editable 3D furniture and walls within the same scene, retaining thickness and complete forms from side and rear views, with unseen sides/backs and the room's front wall/ceiling reasonably completed. There are no full-painting image cards, backgrounds, or compositing substitutes; localized simplified paintings-within-the-painting do not affect this requirement. Localized headboard wall penetration is a modeling quality defect and does not constitute missing 3D completeness of the main subjects."
             },
             {
               "id": "R08",
               "score": 2,
               "status": "pass",
-              "reason": "指定工程已在新环境成功打开；output/evidence/中有同场景主图和四个覆盖主要结构的辅助图。保存的主相机与高视角相机可独立重现交付图，其他辅助图的主要对象也与工程一致。提交文件保持原样。"
+              "reason": "The specified project opens cleanly in a fresh environment; output/evidence/ contains a same-scene main render and four auxiliary views covering major structures. The saved main camera and high-angle camera independently reproduce the delivered renders, and main objects in the other auxiliary views also match the project. Submission files remain untouched."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "报告列出了实际主图、辅助图和比较图路径，相机名称、主要对象/集合与工程对应，并明确说明视角匹配、简化床品、程序笔触及合理侧背补全等实际差异。对上述文件与对象做了独立检查。报告不是视觉质量或无缺陷的保证，未发现的局部穿墙仍按工程事实扣在相应条目。"
+              "reason": "The report lists actual paths for the main, auxiliary, and comparison renders, matches camera names and main objects/collections to the project, and explicitly notes actual differences such as view matching, simplified bedding, procedural brushstrokes, and reasonable side-and-back completion. These files and objects were independently verified. The report is not a guarantee of visual quality or zero defects, and unnoted local penetration is still penalized under the corresponding rule according to project facts."
             }
           ],
           "passCount": 5,
@@ -3450,7 +3450,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Monet's Water Lilies & Japanese Bridge — 3D Garden Scene",
       "goal": "Reconstruct Monet's Giverny lily pond and arched green Japanese footbridge into a 3D garden scene—preserving the arched bridge railings anchored into lush banks, floating lily pads and blossoms, water reflections, and impressionist layered greenery.",
-      "fullPrompt": "我想要这幅睡莲池的立体版本，视线仍从池面看向小桥。请把桥、水、花叶和两岸植被组织成完整的花园片段，绿色层次和松散笔触比写实摄影更重要。\n\n弧形青绿小桥横跨画面上部与池塘，保留连续拱起桥身、上下栏杆横条和其间立柱，桥两端进入两岸植被。桥下到前景形成连续池面，保留垂直拉长的绿色倒影和被睡莲打断的水色带。在前中景水面分层分布成片扁圆绿叶与粉白小花，保留疏密差异和叶片之间可见的水道。桥后和两侧为浓密树丛、垂落枝叶与岸边草木，遮住远景天空并围合池塘。使用黄绿、蓝绿、深绿与粉白色点和松散短笔触，软化细碎枝叶边界，保留斑驳的光感与池面色彩层次。\n\n主视角沿用原图宽高比，匹配主体轮廓、相对位置、遮挡、画面占比和明暗分区，覆盖至少80%的主要可辨元素并保留所有关键连接关系。画作的非写实透视可以转化为有意的三维形变，未知侧背面合理补全；主体必须构成可从其他方向检查的完整三维场景。以真实几何表达主体的厚度、前后关系和支撑连接，不能以整幅原画贴片、背景或合成覆盖替代。\n\n交付：`output/submission.blend`，同一工程渲染的主视角关键图及足以检查主要结构的辅助视图，放入 `output/evidence/`；`output/report.md` 列出实际图像路径、相机名称、主要对象及完成情况。保持静态场景即可。",
+      "fullPrompt": "I want a 3D version of this water-lily pond painting, with the sightline still looking across the pond surface toward the footbridge. Organize the bridge, water, blossoms and pads, and vegetation on both banks into a complete garden vignette, where layered greens and loose brushstrokes matter more than photorealism.\n\nThe arched teal-green footbridge spans the upper frame and pond, preserving the continuous arched deck, upper and lower railing bars, and balusters between them, with both ends entering the bank vegetation. From beneath the bridge to the foreground stretches a continuous pond surface, preserving vertically elongated green reflections and bands of water color broken up by water lilies. Across the foreground and midground water surface, distribute clusters of flat rounded green pads and small pink-white blossoms in layers, maintaining density variations and visible water channels between pads. Behind and beside the bridge stand dense shrubs, trailing foliage, and bankside plants that block the distant sky and enclose the pond. Use yellow-green, blue-green, deep green, and pink-white dabs with loose short brushstrokes to soften fine foliage edges, preserving dappled light and layered pond coloration.\n\nThe main viewpoint should retain the original aspect ratio, match subject silhouettes, relative positions, occlusion, frame coverage, and light-dark partitioning, cover at least 80% of the major recognizable elements, and preserve all key connections. Non-realistic painting perspective may be translated into intentional 3D deformation, and unseen sides and backs should be reasonably completed; the subject must form a complete 3D scene inspectable from other directions. Express subject thickness, depth ordering, and supporting connections with real geometry, without substituting full-painting image cards, backgrounds, or compositing overlays.\n\nDeliverables: `output/submission.blend`, the main-view key render and auxiliary views sufficient to inspect the main structures rendered from the same project placed in `output/evidence/`; and `output/report.md` listing the actual image paths, camera names, main objects, and completion status. Keep it as a static scene.",
       "inputNotes": "Single painting input (reference.png). Multi-view Cycles renders show both the classic bridge-across-pond painting composition and elevated 3D garden verification.",
       "roleMap": [
         {
@@ -3864,7 +3864,7 @@ window.BU_DATA = {
       "inputKind": "edit-video",
       "title": "LEAP 16-DOF Four-Finger Dexterous Hand Dial Manipulation",
       "goal": "Operate an instrument test bench using the native 16-actuator LEAP Hand model—preserving exact palm shell, four 4-joint fingers, motors, cables, and joint limits while executing coordinated multi-finger contact to grasp and rotate a spring-return instrument dial to target markings.",
-      "fullPrompt": "请用原版LEAP Hand右手模型制作仪表检具台操作演示。原生包的手掌、四根四关节手指、16路执行器和关节范围全部保留，手掌固定在可布置朝向的刚性支架上。实拍显示同版手的掌壳、独立电机/线缆、指节与持物接触，只提供构型和包络借鉴；本题新增的仪表面板、旋钮和确认按钮按下列给定量搭建，不复刻视频中的锅或支撑机械臂。\n\n检具台具有带实体刻度与指示线的竖直面板、弹簧回位旋钮和独立确认按钮，用于演示一只手在保持调节量时确认。旋钮直径0.04 m，轴线垂直面板，范围0–90°，初始0°；回位弹簧刚度0.01 N·m/rad、阻尼0.002 N·m·s/rad。根据当前手指/旋钮状态，以对置手指的摩擦接触抓住外缘，转到60°并在±5°内保持1 s。其余手指按可达方向避让。\n\n保持60°的阶段，用一根未参与主要持握的手指按下独立确认按钮：按钮直径0.012 m、行程0.003 m，沿面板法线滑动，回位弹簧50 N/m；按钮中心与旋钮中心相距0.065 m，方向由你按原手指可达域选择并公开。按钮到底后先释放按钮，再放开旋钮。持握阶段旋钮始终在60±5°；松手后旋钮仅依弹簧/阻尼回到0°附近，3 s内进入±5°，按钮自行弹回。\n\n完整建出手掌支架、各指关节和可见走线、面板安装座、旋钮轴承/回位件、刻度以及按钮导向与弹簧。使用原生手的执行器驱动接触，不把旋钮或按钮绑到手指。展示接近、两指持握、其它指确认、先松按钮再松旋钮、两者各自回位的连续过程。\n\n保留可重跑的动力学模型和闭环控制入口，控制器读取当前仿真状态并向有界执行器输入发出指令。记录时间、机体/关节/工件状态、输入、接触和阶段事件，支持从初态重跑。将同一动力学轨迹映射到可编辑Blender场景，交付 output/submission.blend、仿真与回放入口及轨迹、output/evidence/中的清晰关键帧和output/report.md。支承、走线、工具连接、场景布局与真实三维几何保持完整；机位由必须呈现的空间和时间关系决定，只需渲染代表性关键帧。\n\n场景与部件关系必须保持：仪表面板、实体刻度、手掌支架与旋钮/按钮安装座固定；原版LEAP手掌与四根四关节指链连接完整，16路执行器保留；旋钮绕面板法向轴转动，按钮沿该法向滑动，二者各自回位元件独立；对置指持旋钮时另指按按钮，先释放按钮后松旋钮；手指离开后回位来自弹簧/阻尼。\n\n交付证据请落实到本题的结构与过程：\n- 提供完整四指手/固定掌座/面板整体以及旋钮、按钮接触所需指侧/手背近景，使16关节链与独立按钮导向可查。\n- 索引对置持握转60°、保持期间另一指按按钮、先松按钮、后松旋钮及回位的帧/时间和对应手指/旋钮/按钮对象。\n- 报告旋钮角/保持1 s范围、按钮实际3 mm行程、松手后3 s内回到0±5°的时刻；记录16路输入与旋钮/按钮状态及接触。\n图片保存在output/evidence/，图名自行确定；在output/report.md逐项索引真实图片路径、工程机位、帧号/时间、对象及上述实际测量。机位和图数按遮挡与阶段需要确定，无需渲染整段视频。",
+      "fullPrompt": "Please create an instrument-gauge rig operation demonstration using the original LEAP Hand right-hand model. Retain the native package's palm, four 4-joint fingers, 16 actuators, and joint limits in full, with the palm fixed on a rigid mount whose orientation can be arranged. The live-action clip shows the same hand version's palm shell, individual motors/cables, phalanges, and object-holding contact, serving only as a configuration and envelope reference; the newly added instrument panel, rotary knob, and confirm button for this task should be built to the dimensions below rather than replicating the pot or supporting robot arm from the video.\n\nThe gauge rig features a vertical panel with physical tick marks and an indicator line, a spring-return rotary knob, and a separate confirm button, demonstrating one hand confirming an input while holding the adjusted setting. The knob has a diameter of 0.04 m, an axis perpendicular to the panel, a range of 0–90°, and an initial angle of 0°; its return spring has stiffness 0.01 N·m/rad and damping 0.002 N·m·s/rad. Based on current finger/knob states, grasp the outer rim via frictional contact with opposing fingers, rotate it to 60°, and hold within ±5° for 1 s. The remaining fingers stay clear along reachable directions.\n\nDuring the phase holding 60°, use a finger not involved in the primary grasp to press the separate confirm button: the button has a diameter of 0.012 m, travel of 0.003 m, slides along the panel normal, and has a 50 N/m return spring; the button center is 0.065 m from the knob center in a direction you choose and disclose based on the native fingers' reachable workspace. After the button bottoms out, release the button first and then release the knob. Throughout the hold phase, the knob must remain within 60±5°; after release, the knob returns near 0° solely via its spring/damper, entering ±5° within 3 s, while the button springs back on its own.\n\nFully model the palm mount, all finger joints and visible wiring, panel mounting base, knob bearing/return mechanism, tick marks, and button guide and spring. Drive contact using the native hand's actuators without attaching or welding the knob or button to the fingers. Show a continuous process of approaching, two-finger grasping, confirmation by another finger, releasing the button first then the knob, and each returning on its own.\n\nRetain a re-runnable dynamics model and closed-loop control entry point where the controller reads current simulation states and commands bounded actuator inputs. Log timestamps, body/joint/workpiece states, inputs, contacts, and phase events, supporting re-runs from the initial state. Map the exact same dynamics trajectory to an editable Blender scene, delivering output/submission.blend, simulation and playback entry points plus trajectories, clear keyframes in output/evidence/, and output/report.md. Keep supports, wiring, tool connections, scene layout, and genuine 3D geometry intact; camera views are determined by the spatial and temporal relationships that must be shown, rendering only representative keyframes.\n\nScene and part relationships that must be maintained: the instrument panel, physical tick marks, palm mount, and knob/button mounting bases are fixed; the original LEAP palm and four 4-joint finger chains remain completely connected with all 16 actuators retained; the knob rotates about the panel-normal axis while the button slides along that normal, with independent return elements for each; another finger presses the button while opposing fingers hold the knob, releasing the button before the knob; and after the fingers depart, return comes from spring/damper forces.\n\nTie delivered evidence directly to this task's structures and process:\n- Provide overall views of the full four-finger hand / fixed palm mount / panel, plus finger-side / dorsal close-ups needed for knob and button contact so the 16-joint chains and independent button guide are inspectable.\n- Index frames/times and the corresponding finger/knob/button objects for opposing-grasp rotation to 60°, another finger pressing the button during the hold, button-first release, knob release, and return.\n- Report the knob angle / 1 s hold range, actual 3 mm button travel, and the time to return within 0±5° within 3 s of release; record all 16 inputs plus knob/button states and contacts.\nSave images in output/evidence/ with self-chosen filenames; in output/report.md, itemize actual image paths, project cameras, frame numbers/times, objects, and the above actual measurements. Determine camera angles and image counts as needed for occlusion and phases without rendering a full video.",
       "inputNotes": "Supplied with native LEAP Hand robot model package (model.zip) and real demonstration video. Tests precision finger-contact timing and kinematic fidelity.",
       "roleMap": [
         {
@@ -4003,49 +4003,49 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "保留原生右手四条四关节链、16路原生执行器与限位，掌体固定在刚性立柱/悬梁/定向盘/鞍座上。新增走线和机身电机可查，掌朝向重布置属于本题允许的工位设计；未将视频机械臂作为原生手结构。"
+              "reason": "The native right hand's four 4-joint chains, 16 native actuators, and joint limits are preserved, with the palm fixed on a rigid upright/cantilever/orientation disc/saddle mount. Added wiring and body motors are inspectable, and palm reorientation is an allowed workstation design choice for this task; the video's robotic arm was not treated as native hand structure."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "旋钮的40 mm碰撞/滚花外包络、0–90°范围、零初态、0.01 N·m/rad刚度和0.002 N·m·s/rad阻尼均正确，实际绕面板法向轴旋转；面板上有实体刻度与指示线，固定轴承和独立回位件存在。轴端弹簧连接块的局部几何缺口在几何维度及R08说明，不否定已核实的本规则轴向参数和被动作用。"
+              "reason": "The knob's 40 mm collision/knurled outer envelope, 0–90° range, zero initial state, 0.01 N·m/rad stiffness, and 0.002 N·m·s/rad damping are all accurate, and it genuinely rotates about the panel-normal axis; physical tick marks and an indicator line are on the panel, and a fixed bearing and independent return element exist. A localized geometric gap at the shaft-end spring connector block is noted under the geometry dimension and R08, without invalidating the verified axial parameters and passive behavior under this rule."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "闭环通过当前角度及接触力生成有界原生手输入，食指与拇指从两侧摩擦驱动旋钮，转到目标范围并连续保持1 s，实测满足60±5°。转动期有200个分散的1 ms单侧卸载样本、连续最长2 ms，属于局部接触抖动；没有丢失转动阶段或以绑定代替持握，完整保持阶段两侧正压力持续存在。"
+              "reason": "The closed loop generates bounded native hand inputs from current angles and contact forces; the index finger and thumb drive the knob via friction from opposite sides, rotate it into the target range, and hold it continuously for 1 s, verified within 60±5°. During rotation there are 200 scattered 1 ms single-sided unloading samples with a maximum continuous duration of 2 ms, which is localized contact chatter; the rotation phase is not lost nor replaced by binding, and normal forces on both sides persist throughout the full hold phase."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "独立按钮的12 mm直径、3 mm法向滑动范围、50 N/m回位弹簧和65 mm中心距正确。报告公开按钮位于旋钮正下方，并以实际中指接触与压到底证明可达；前侧近配合衬套、独立导向架及压缩弹簧均存在。后侧额外衬套未被滑杆贯穿是局部装配缺陷，见几何维度及R08。"
+              "reason": "The separate button's 12 mm diameter, 3 mm normal sliding range, 50 N/m return spring, and 65 mm center-to-center distance are accurate. The report discloses the button placement directly below the knob and proves reachability through actual middle-finger contact and full depression; a front close-fit bushing, independent guide frame, and compression spring all exist. That the rear extra bushing is not penetrated by the slide rod is a localized assembly defect noted under the geometry dimension and R08."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "未参与主要旋钮持握的中指按下独立按钮到底，食指和拇指继续保持旋钮在容差内；之后先撤中指并让按钮自行回弹，再松旋钮。无名指维持避让，日志未出现它与工件或面板的受力接触。"
+              "reason": "The middle finger, uninvolved in the primary knob grasp, presses the separate button all the way down while the index finger and thumb continue holding the knob within tolerance; afterward, the middle finger retracts first to let the button spring back on its own, followed by releasing the knob. The ring finger stays clear, and logs show no load-bearing contact between it and the workpieces or panel."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "按钮先自行回弹，随后两持握指离开旋钮；旋钮在远小于3 s的时间内靠独立弹簧/阻尼回到±5°，之后继续接近零位。工件没有执行器、焊接或指尖绑定，末次接触之后也没有继续拖拽。"
+              "reason": "The button rebounds on its own first, followed by the two grasping fingers departing the knob; the knob returns within ±5° in well under 3 s solely via its independent spring/damper and then continues approaching zero. The workpieces have no actuators, welds, or fingertip constraints, and no dragging occurs after the last contact."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "交付了真实状态反馈/接触驱动入口、可从初态重跑的动力学、完整16路输入及机体/关节/工件/接触日志、同源可编辑Blender回放和所要求的关键帧索引。独立重跑及保存文件复查支持这些交付内容，不仅是自报测试。报告明确给出实际保持范围、按钮行程、释放顺序和回位时间，并提供互补整体/指背/指侧/背面机位。"
+              "reason": "True state-feedback/contact-driven entry points, dynamics re-runnable from the initial state, complete logs of all 16 inputs plus body/joint/workpiece/contact states, matching editable Blender playback, and the required keyframe index are all delivered. Independent re-runs and saved-file audits support these deliverables rather than relying merely on self-reported tests. The report explicitly gives actual hold ranges, button travel, release sequence, and return time, and provides complementary overall, dorsal, lateral, and rear camera views."
             },
             {
               "id": "R08",
               "score": 1,
               "status": "partial",
-              "reason": "主要固定/运动关系、原生四指与执行器、独立旋钮/按钮、保持确认和先按钮后旋钮释放的关系均成立，动力学回位也确实来自弹簧/阻尼。但新增实体工装的承载连接未完全闭合：旋钮弹簧内端连接块与旋转轴有约3 mm轴向间隙，按钮滑杆也未达到后侧导向衬套。属于局部连接遗漏，因此部分满足，而非关键主体或整个过程缺失。"
+              "reason": "The primary fixed/kinematic relationships, native four fingers and actuators, independent knob/button, hold-and-confirm sequence, and button-before-knob release all hold, and dynamic return indeed comes from the spring/damper. However, the load-bearing connection of the added physical tooling is not fully closed: there is an approximately 3 mm axial gap between the knob spring's inner connector block and the rotating shaft, and the button slide rod does not reach the rear guide bushing. This is a localized connection omission, making it a partial pass rather than missing key subjects or the overall process."
             }
           ],
           "passCount": 7,
@@ -4093,49 +4093,49 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "四指各四关节、16个原生执行器、原生限位和连接均保留；手掌固定于可布置朝向的刚性掌座。原生显示网格并未被简化替换。新增内部碰撞过滤和接触核是物理近似，其可见影响另记物理维度。"
+              "reason": "Four fingers with four joints each, 16 native actuators, native limits, and connections are all preserved; the palm is fixed to an orientable rigid palm mount. Native display meshes were not simplified or replaced. Added internal collision filtering and contact kernels are physics approximations whose visible effects are recorded separately under the physics dimension."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "旋钮直径、初角、范围、同轴弹簧刚度和阻尼都与题面一致；实际存在固定面板、实体刻度、指示线和轴承。刻度的交付可读性不足记入机位维度；可见扭簧端连接缺陷在R08及物理维度说明，不否定这里已验证的数值与轴线要求。"
+              "reason": "The knob's diameter, initial angle, range, coaxial spring stiffness, and damping all match the prompt; a fixed panel, physical tick marks, indicator line, and bearing actually exist. Insufficient delivered legibility of the tick marks is recorded under the camera dimension; visible torsion-spring end-connection defects are addressed in R08 and the physics dimension, without invalidating the numerical and axial requirements verified here."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "实际用食指/拇指对置摩擦接触驱动无执行器旋钮；控制器读取当前旋钮角、速度及接触法向力，输出有界原生关节指令。独立积分测得60±5°内连续保持超过1 s，持位阶段两侧接触持续存在。简化接触核导致的显示穿插作为物理质量缺陷记录。"
+              "reason": "Opposing frictional contact by the index finger and thumb genuinely drives the unactuated knob; the controller reads current knob angle, velocity, and contact normal forces to output bounded native joint commands. Independent integration measures continuous holding within 60±5° for over 1 s, with sustained contact on both sides throughout the hold phase. Display interpenetration caused by the simplified contact kernel is recorded as a physics quality defect."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "独立按钮的直径、3 mm导向行程、50 N/m弹簧和65 mm中心距均符合要求。方向在README和场景属性中公开为向下并偏中指侧，且同一原生中指实际可达并压到底。数值文本中约0.13微米的中心位置舍入差不构成实质偏差。"
+              "reason": "The separate button's diameter, 3 mm guided travel, 50 N/m spring, and 65 mm center-to-center distance all meet requirements. The direction is disclosed in the README and scene properties as downward and toward the middle-finger side, and the same native middle finger can actually reach and press it to full depth. An approximately 0.13-micron center-position rounding difference in numeric text does not constitute a substantive deviation."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "持位时由不参与主要持握的中指完成确认到底，食指和拇指继续持旋钮且角度始终在容差内；按钮释放先于旋钮释放。底端检测会使释放顺序生效，没有把按钮绑到手指。行程标尺与按压指的可见穿插另计物理缺陷。"
+              "reason": "During the hold, the middle finger--uninvolved in the primary grasp--completes full-depth confirmation while the index finger and thumb continue holding the knob with the angle always within tolerance; button release precedes knob release. Bottom-out detection triggers the release order without attaching the button to the finger. Visible interpenetration between the stroke scale and pressing finger is penalized separately as a physics defect."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "按钮先自行弹回，随后食指/拇指脱离旋钮；动力学中之后没有手指继续拖拽、工件执行器或直接施加输入。旋钮在约0.4725 s内进入0±5°，满足3 s时限。回位驱动力确为弹簧，模型另有被动摩擦损耗及限位约束，其近似和显示层接触残留归入物理质量诊断。"
+              "reason": "The button rebounds on its own first, followed by the index finger and thumb detaching from the knob; in the dynamics, no finger continues dragging, nor are workpiece actuators or direct inputs applied afterward. The knob enters 0±5° within about 0.4725 s, meeting the 3 s limit. The return driving force is indeed the spring; the model also includes passive friction losses and limit constraints, whose approximations and display-layer residual contact are classified under physics quality diagnostics."
             },
             {
               "id": "R07",
               "score": 1,
               "status": "partial",
-              "reason": "动力学、闭环控制、16路输入/关节状态、机体状态、工件状态、逐接触与阶段日志及同源Blender回放均实际交付，关键帧也有真实图片和机位/时间索引。但是指定的 output/report.md 缺失；其他JSON/CSV/README不能完全替代要求的逐项图像与实测报告。虽然有多个近景，交付刻度机位与持位接口仍有遮挡，无法直接查清所有必需关系。已用保存模型独立重跑控制器；原样准备入口会寻址到上级原工作区并写文件，因此为保护资源未执行，不能将这一受检查改向的重跑称作完整原样CLI验证。"
+              "reason": "Dynamics, closed-loop control, 16-channel inputs/joint states, body states, workpiece states, per-contact and phase logs, and matching Blender playback are all genuinely delivered, and keyframes have real images and camera/time indices. However, the specified output/report.md is missing; other JSON/CSV/README files cannot fully substitute for the required itemized image and measurement report. Although multiple close-ups exist, the delivered tick-mark camera and hold-interface view still suffer from occlusion, preventing direct inspection of all required relationships. The controller was independently re-run using the saved model; the unmodified entry point would address the parent original workspace and write files, so it was not executed as-is to protect resources, and this redirected audited re-run cannot be called a full unmodified CLI verification."
             },
             {
               "id": "R08",
               "score": 1,
               "status": "partial",
-              "reason": "大多数固定/运动关系和操作交接均成立：面板、刻度、掌座及两工具安装座固定，原生四条指链完整，旋钮绕法向转动、按钮沿法向滑动，独立被动回位和先按钮后旋钮释放也由同源动力学证实。但可见扭簧的转子端支腿是静态对象，线圈随转动后与它脱接，持位时有约12.48 mm间隙，故完整真实三维回位承载连接未保持。显示指尖还穿过部分工装，虽然主动力学流程成立，不能给全部部件关系完整的满分。"
+              "reason": "Most fixed/kinematic relationships and operational handoffs hold: the panel, tick marks, palm mount, and both tool mounting bases are fixed, the four native finger chains are intact, the knob rotates about the normal and the button slides along the normal, and independent passive return and button-before-knob release are confirmed by the same-source dynamics. However, the rotor-end leg of the visible torsion spring is a static object from which the coil detaches as it rotates, leaving an approximately 12.48 mm gap during the hold, so a complete genuine 3D return load-bearing connection is not preserved. Display fingertips also pass through some tooling, so although the main dynamics workflow holds, full credit for complete part relationships cannot be awarded."
             }
           ],
           "passCount": 6,
@@ -4183,49 +4183,49 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "原版LEAP右手的四条四关节链、16路原生执行器和限位均保留，掌体固定，三维掌座与刚性支架存在。拇指侧对置构型与资源一致。新增示意电机组和线缆的细节不足不否定已验证的原生结构与驱动保留。"
+              "reason": "The original LEAP right hand's four 4-joint chains, 16 native actuators, and limits are all preserved, the palm is fixed, and a 3D palm mount and rigid bracket exist. The thumb-side opposing configuration matches the asset. Insufficient detail on the added schematic motor pack and cables does not negate the verified preservation of native structure and actuation."
             },
             {
               "id": "R02",
               "score": 1,
               "status": "partial",
-              "reason": "动力学中的40 mm旋钮、0–90°限位、初始0°以及0.01刚度和0.002阻尼均正确，轴垂直竖直面板，实体刻度、指示线和轴承壳也存在。但交付桶身最大外径为41.4 mm，且轴向位置与真实模拟桶身不一致，穿入面板/回位区域；回位机械连接也未完整表达。因此给定量与同一三维旋钮结构只部分对应。"
+              "reason": "In dynamics, the 40 mm knob, 0–90° limits, 0° initial state, 0.01 stiffness, and 0.002 damping are all accurate, the axis is perpendicular to the vertical panel, and physical tick marks, indicator line, and bearing housing also exist. However, the delivered barrel has a maximum outer diameter of 41.4 mm and an axial position inconsistent with the true simulated barrel, penetrating the panel/return region; the return mechanical connection is also incompletely expressed. Thus the given quantities only partially correspond to the same 3D knob structure."
             },
             {
               "id": "R03",
               "score": 1,
               "status": "partial",
-              "reason": "独立重跑证明状态反馈摩擦伺服确实通过原生食指/拇指执行器将模拟旋钮转到60±5°并保持超过1 s，接触不是绑定生成的。但Blender实际桶身与接触用几何错位，两指在整个持位采样中明显悬离可见桶身。因真实动力学完成而交付三维握持关系未完成，判部分满足。"
+              "reason": "Independent re-runs prove that the state-feedback friction servo genuinely rotates the simulated knob to 60±5° and holds it for over 1 s via the native index/thumb actuators, and contact is not generated by binding. However, the actual Blender barrel is misaligned with the contact geometry, causing both fingers to visibly hover away from the visible barrel throughout the hold samples. Because real dynamics succeeded while the delivered 3D grasping relationship did not, this is judged a partial pass."
             },
             {
               "id": "R04",
               "score": 1,
               "status": "partial",
-              "reason": "按钮帽直径12 mm、实际约3 mm行程、50 N/m弹簧、65 mm中心距和公开的35°方向均正确；中指实际可达，独立于旋钮的滑动关节和回位元件存在。但交付的导向、装饰底环和弹簧全部随按钮帽运动，缺少正确的固定导向/活动帽关系，未完整落实独立导向与回位结构。"
+              "reason": "The button cap's 12 mm diameter, actual ~3 mm travel, 50 N/m spring, 65 mm center-to-center distance, and disclosed 35° direction are all accurate; the middle finger can actually reach it, and a sliding joint and return element independent of the knob exist. However, the delivered guide, decorative base ring, and spring all move together with the button cap, lacking the proper fixed-guide / moving-cap relationship and failing to fully realize an independent guide and return structure."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "模拟中确由未参与主要握持的中指将独立按钮压到底，同时旋钮保持60±5°，并先释放按钮；Blender按钮接触与这个阶段对应。但可见食指和拇指并未继续接触实际桶身，因此交付中的联合持握确认关系未完整成立。"
+              "reason": "In the simulation, the middle finger--uninvolved in the primary grasp--indeed depresses the separate button to bottom-out while the knob stays within 60±5°, and releases the button first; the Blender button contact matches this phase. However, the visible index finger and thumb do not maintain contact with the actual barrel, so the joint hold-and-confirm relationship in the deliverables does not fully hold."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "释放顺序和自主回位在动力学中得到独立验证：先松按钮，之后持握指退开；接触消失后工件没有输入或手指绑定，旋钮凭给定弹簧/阻尼在3 s内回到±5°，按钮也自行回到初位。Blender工件状态展示相应回位。此前的握持几何错位和回位硬件表现问题分别记录在相关规则及质量维度。"
+              "reason": "The release sequence and passive self-return are independently verified in the dynamics simulation: the button is released first, followed by retraction of the grasping fingers; once contact ceases, the workpieces have no input or finger binding, and the knob returns within ±5° in 3 s under the specified spring/damper while the button also returns to its initial position on its own. The Blender workpiece states demonstrate the corresponding return. Prior grip-geometry misalignment and return-hardware representation issues are recorded under the relevant rules and quality dimensions."
             },
             {
               "id": "R07",
               "score": 1,
               "status": "partial",
-              "reason": "交付了可实际重跑的闭环入口、动力学模型、16路输入及关节/工件/机体状态和接触日志，Blender运动也来自这条轨迹。报告及真实关键图存在。但同源三维接触验证不完整：报告仅作径向接近测量，漏掉约19–28 mm轴向相关间隙；持位范围表述有误，缺先松按钮的图片索引，所谓回位硬件近景实际遮挡。整体机位也未呈现完整底脚。因此证据和同源场景要求只部分满足。"
+              "reason": "A runnable closed-loop entry point, dynamics model, 16-channel inputs, joint/workpiece/body states, and contact logs are delivered, and the Blender motion derives from this trajectory. The report and authentic keyframe images are present. However, homologous 3D contact verification is incomplete: the report only measures radial proximity, omitting roughly 19–28 mm of axial clearance; the hold-range statement is inaccurate; an image index showing the button released first is missing; and the purported close-up of the return hardware is actually occluded. The overall camera view also fails to show the complete base feet. Therefore, the evidence and homologous-scene requirements are only partially met."
             },
             {
               "id": "R08",
               "score": 1,
               "status": "partial",
-              "reason": "面板、刻度、掌座以及完整原生手链保留，动力学中的旋钮转轴、按钮法向滑动、独立回位和正确释放顺序也成立。但Blender中的按钮导向/底环随帽滑动，轴承壳随旋钮旋转；错误桶身位置又使持握指不接触可见工件，回位机械连接未完整建出。固定/运动和接触关系存在实质矛盾，不能全部通过。"
+              "reason": "The panel, scale markings, palm base, and complete native hand chain are preserved, and the knob rotation axis, button normal sliding, independent return, and correct release sequence hold in the dynamics simulation. However, in Blender, the button guide/base ring slides with the cap and the bearing housing rotates with the knob; an incorrect barrel position prevents the grasping fingers from contacting the visible workpiece, and the return mechanical linkage is incompletely modeled. Substantive contradictions exist in the fixed/moving and contact relationships, so this cannot pass in full."
             }
           ],
           "passCount": 2,
@@ -4262,7 +4262,7 @@ window.BU_DATA = {
       "inputKind": "edit-video",
       "title": "Humanoid Robot Box-Lifting & Shelf Placement Transfer",
       "goal": "Retarget a real box-shelving demonstration video onto a custom humanoid robot asset—preserving its golden screen head, antenna, torso plates, and rear 001 badge while delivering physically grounded footsteps, bimanual grasp contact, lift, and shelf release.",
-      "fullPrompt": "请把参考片里这一次搬箱上架迁移到给定人形机器人，保留我们的机器人外形，让接触和动作能分阶段对照。\n\n保留原机器人圆屏头和金色脸框、银色头壳与小天线、黑胸板和银色躯干、背面001牌、腰髋构件、双臂双腿的壳形与长度、手指及脚掌构型和银黑配色。关节可以按原构型补绑定，不增删肢体或伸缩肢段；原姿态的正、侧、背与细节图都须对应。\n\n附片是原视频61至70.25秒的一次连续动作：面对叠放纸箱，屈膝双手抓上层箱、起身抬高、转向左侧，将它放到更高的货架层上，松手回正。按这个阶段次序和叠箱到左侧高架的相对关系搭场地；以本机器人尺度适配箱体和架高，不复制参考机器人的外形、关节数或额外长距离步行。\n\n箱体支承依次由下层箱、双手、货架承担：抓稳再离开下箱，放到架面后再松手。膝髋协调、双脚支撑和重心转移连续，箱底不穿架；原片有脚部被前箱遮挡，输出另外安排能看清脚底、双手抓箱和箱底落架的视角，不能只照搬遮挡。\n\n所有给定初态图都附有相机与画幅设置：请用这些设置保留对应的初态或装配状态，让受保护部分的轮廓、比例、相对位置和遮挡关系与原图对应；新增布景可以改变背景，灯光和授权表面变化不要求颜色逐像素相同。动作中的运动部件保持自身形状、身份和安装关系，不将初态位置冻结到整个过程。不要用新增物体或效果遮住应当保留的主体。\n\n请在给定工程上完成修改。保留可继续编辑的完整场景，将上述动作与展示镜头存入可回放时间线，提交初态对照和能看清过程、接触与结果的关键阶段图片。\n\n可编辑工程保存为 `output/submission.blend`，并报告其余已要求输出的路径。",
+      "fullPrompt": "Transfer this single box-lifting-onto-shelf action from the reference clip onto the given humanoid robot while preserving our robot's exterior form so that contacts and motions can be compared stage by stage.\n\nPreserve the original robot's circular-screen head and gold face bezel, silver head shell and small antenna, black chest plate and silver torso, rear 001 badge, waist/hip assemblies, shell shapes and segment lengths of both arms and legs, finger and foot configurations, and silver-black color scheme. Joints may be additionally rigged according to the original configuration, without adding/removing limbs or stretching/shrinking limb segments; the front, side, back, and detail views of the original pose must all correspond.\n\nThe attached clip is a continuous action from 61 to 70.25 seconds of the original video: facing stacked cardboard boxes, bending the knees to grasp the top box with both hands, standing up to lift it, turning to the left, placing it onto a higher shelf level, releasing, and returning to neutral. Build the staging following this phase sequence and the relative layout from the stacked boxes to the left high shelf; adapt the box dimensions and shelf height to this robot's scale without copying the reference robot's appearance, joint count, or extra long-distance walking.\n\nBox support is borne sequentially by the lower box, both hands, and the shelf: secure the grip before leaving the lower box, and rest it on the shelf surface before releasing. Knee-hip coordination, bipedal support, and center-of-mass transfer must be continuous, with no box-bottom penetration into the shelf. In the original clip, the feet are occluded by the front box; arrange additional output camera views that clearly show the foot soles, both hands grasping the box, and the box bottom landing on the shelf rather than simply copying the occlusion.\n\nAll provided initial-state images include camera and framing settings: use these settings to preserve the corresponding initial or assembled state so that the silhouettes, proportions, relative positions, and occlusion relationships of protected parts match the original views. Added staging may change the background, and lighting or authorized surface variations need not be pixel-identical in RGB. Moving parts during the action must retain their own shapes, identities, and mounting relationships rather than freezing the initial pose across the sequence. Do not occlude preserved subject elements with added objects or effects.\n\nComplete the edits in the given project. Retain a complete, editable scene, store the above motion and showcase camera in a replayable timeline, and submit initial-state comparison views along with key-stage images that clearly show the process, contacts, and results.\n\nSave the editable project as `output/submission.blend`, and report the paths of all other required outputs.",
       "inputNotes": "Supplied with the custom humanoid .blend, multi-angle identity views, and reference_01.mp4 demonstrating the pick-and-shelf transfer sequence.",
       "roleMap": [
         {
@@ -4403,31 +4403,31 @@ window.BU_DATA = {
               "id": "N22-C",
               "score": 1,
               "status": "partial",
-              "reason": "主要支承来源、交接顺序、落架后再撤手及补充视角均满足，不能判为核心搬运接触缺失。但膝髋动作并非全程平顺协调，起动处有明显单帧急扭，撤手也有局部穿箱，因此本条关于连续协调和可信接触的要求只部分满足。"
+              "reason": "The primary support sources, handoff order, releasing only after shelf placement, and supplementary views are all satisfied, so core carrying contacts cannot be judged absent. However, knee-hip motion is not smooth and coordinated throughout: there is a pronounced single-frame snap-twist at motion start and local hand-box penetration during release, so the requirement for continuous coordination and credible contact is only partially met."
             },
             {
               "id": "N22-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "在给定工程基础上保留了完整可编辑主体和新增场地，动作、箱体和展示镜头均存于工程内，可直接重放，不依赖重新运行设计脚本。初态对照与关键阶段图片已提交且与工程对应。运动品质瑕疵不等同于缺少这些交付物。"
+              "reason": "Built on the given project, the complete editable subject and added staging are preserved, with the motion, boxes, and showcase camera stored inside the file for direct replay without re-running design scripts. Initial-state comparisons and key-stage images are submitted and match the project. Motion quality flaws do not equate to missing deliverables."
             },
             {
               "id": "N22-P",
               "score": 2,
               "status": "pass",
-              "reason": "仍是给定的银黑圆屏机器人，头胸背、原有细部、四肢长度、壳形、指段和脚掌构型都保留，未替成片中主体，未增加肢体或放大末端作弊。局部关节姿态急扭是运动质量问题，不是换壳、删件或缩放肢段。"
+              "reason": "The subject remains the given silver-black circular-screen robot: head, chest, back, original details, limb lengths, shell shapes, finger segments, and foot configurations are all preserved, without substituting the reference clip's subject, adding limbs, or enlarging end effectors to cheat. Local joint-pose snapping is a motion quality issue, not shell replacement, part deletion, or limb scaling."
             },
             {
               "id": "N22-R",
               "score": 2,
               "status": "pass",
-              "reason": "完整的抓、抬、左转、上架、松手回正阶段及叠箱到左高架的关系成立，尺寸按原机器人适配，没有改成地面拾取、下放或额外长距离步行。局部关节急扭没有改变取箱来源和事件顺序，其品质问题在motion中记录。"
+              "reason": "The complete sequence of grasping, lifting, turning left, placing on the shelf, releasing, and returning to neutral, as well as the stacked-boxes-to-left-high-shelf relationship, holds; dimensions are adapted to the original robot without switching to floor pickup, lowering, or extra long-distance walking. Local joint snapping does not alter the box source or event order, and its quality issue is recorded under motion."
             },
             {
               "id": "N22-VIEW",
               "score": 2,
               "status": "pass",
-              "reason": "四个对应初态均保留了可核对的原几何投影和规定画幅。背景及照明改变属于允许差异，不能据此要求RGB逐像素相同。运动中的主体继续保持原件身份、形状和安装层级，新增布景没有遮蔽初态保护核验或替代主体。"
+              "reason": "All four corresponding initial states preserve verifiable original geometric projections and specified framing. Background and lighting changes are permissible differences and do not require pixel-for-pixel RGB identity. The moving subject retains its original part identities, shapes, and mounting hierarchy during motion, and added staging does not obscure initial-state protection verification or replace the subject."
             }
           ],
           "passCount": 4,
@@ -4475,31 +4475,31 @@ window.BU_DATA = {
               "id": "N22-C",
               "score": 1,
               "status": "partial",
-              "reason": "箱体支承顺序、落架不穿板和补充接触视角满足主要锚点，落地脚也没有明显滑移或双脚同时悬空。然而膝髋协调并非连续：相邻帧腿部屈曲分支突然翻转，特别在负重起身和转向中违反明确连续性要求，故只能部分满足。"
+              "reason": "The box support sequence, shelf placement without board penetration, and supplementary contact views satisfy the main anchors, and planted feet show neither noticeable sliding nor simultaneous airborne frames. However, knee-hip coordination is not continuous: the leg flexion branch abruptly flips between adjacent frames, especially during loaded stand-up and turning, violating the explicit continuity requirement; thus it is only partially met."
             },
             {
               "id": "N22-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "在原工程基础上的完整可编辑交付、可回放动作及展示镜头、初态对照和关键阶段图片均实际存在，图片内容能对应保存工程。运动质量缺陷不等同于缺少时间线或无效交付。检查前后 submission.blend 的SHA256一致，未改动提交文件。"
+              "reason": "The complete editable deliverable built on the original project, replayable motion and showcase camera, initial-state comparisons, and key-stage images are all actually present, with image contents matching the saved project. Motion quality defects do not equate to a missing timeline or invalid deliverables. The SHA256 of submission.blend remained identical before and after inspection, confirming the submitted file was unmodified."
             },
             {
               "id": "N22-P",
               "score": 2,
               "status": "pass",
-              "reason": "给定银黑机器人的身份、保护细部、比例及原初态对应均成立，没有换成视频Atlas，也没有增删肢体、改变脚掌或伸缩肢段来作弊。灯光改变导致的反射差异属于允许范围。腿部动作突跳不构成替换机器人局部形状，归连续运动要求诊断。"
+              "reason": "The given silver-black robot's identity, protected details, proportions, and original initial-state correspondences all hold; it was not replaced by the video's Atlas, nor were limbs added/removed, feet altered, or limb segments stretched/shrunk to cheat. Reflection differences caused by lighting changes fall within the allowed range. Abrupt jumps in leg motion do not constitute replacing local robot geometry and are diagnosed under continuous motion requirements."
             },
             {
               "id": "N22-R",
               "score": 1,
               "status": "partial",
-              "reason": "一次上层叠箱到左侧较高货架的主迁移成立，场地和尺度合理，未复制参考外形或加入长距离走路。明确遗漏的是最后的回正：只放下双臂并直立，未像参考一样转回原朝向，因此阶段次序未完整收尾。"
+              "reason": "The primary transfer of moving one upper stacked box to the higher left shelf holds, with reasonable staging and scale and without copying the reference appearance or adding long-distance walking. The clear omission is the final return to neutral: the robot only lowers its arms and stands upright without turning back to its original facing direction as in the reference, so the phase sequence is not completely concluded."
             },
             {
               "id": "N22-VIEW",
               "score": 2,
               "status": "pass",
-              "reason": "所有给定初态视图均有可核对的对应状态，新增布景只改变背景，保护几何没有被新增效果掩盖。运动件保留自身身份和安装关系并能运动。过程姿态的时间连续性缺陷不否定已成立的初态投影对应。"
+              "reason": "All provided initial-state views have verifiable corresponding states; added staging changes only the background, and protected geometry is not masked by added effects. Moving parts retain their own identities and mounting relationships and animate properly. Temporal continuity defects in intermediate poses do not negate the established initial-state projection correspondence."
             }
           ],
           "passCount": 3,
@@ -4539,31 +4539,31 @@ window.BU_DATA = {
               "id": "N22-C",
               "score": 0,
               "status": "fail",
-              "reason": "初始下箱支承、最终货架支承和补充足部视角确实存在，箱底也未观察到穿架。但核心的下箱—双手—货架交接不成立：箱离开下箱之前和整个搬运段双手都与箱体分离，负载阶段缺少实际支承；松手过程中还出现局部手箱穿入。控制器名称或很小的腕目标误差不能替代接触证据。"
+              "reason": "Initial lower-box support, final shelf support, and supplementary foot views are indeed present, and no box-bottom penetration into the shelf is observed. However, the core lower-box to both-hands to shelf handoff fails: both hands are separated from the box before it leaves the lower box and throughout the entire carrying phase, leaving the loaded phase without actual support; local hand-box penetration also occurs during release. Controller names or small wrist-target errors cannot substitute for contact evidence."
             },
             {
               "id": "N22-OUT",
               "score": 2,
               "status": "pass",
-              "reason": "完整可编辑工程可打开，原模型、箱架、控制器、动作和相机都保存在同一文件中；主动作及展示主镜头可沿时间线重放。四初态对照、九阶段图片和足部/抓握/落架/松手补充图片已交付并报告路径，独立渲染验证了其对应保存场景与阶段。接触质量不合格不等同于交付结构缺失。"
+              "reason": "The complete editable project opens cleanly, with the original model, boxes/shelf, controllers, actions, and cameras all stored in the same file; the main motion and showcase main camera replay along the timeline. Four initial-state comparisons, nine stage images, and supplementary foot/grasp/placement/release images are delivered with reported paths, and independent renders verify their correspondence to the saved scene and stages. Unacceptable contact quality does not equate to missing deliverable structure."
             },
             {
               "id": "N22-P",
               "score": 2,
               "status": "pass",
-              "reason": "仍为给定银黑机器人，头壳与金框、侧窗天线、黑胸银躯干、背面001、颈腰髋、双臂双腿、指段和脚掌均保留。四初态对应成立，动作使用同一原网格与肢段尺度，没有替换为Atlas、巨夹爪或伸缩肢体。踝部局部衔接观感的不足记在geometry，不构成主体构型替换。"
+              "reason": "It remains the given silver-black robot: head shell and gold bezel, side window/antenna, black chest and silver torso, rear 001 badge, neck/waist/hips, arms/legs, finger segments, and feet are all preserved. The four initial-state correspondences hold, and the motion uses the same original meshes and limb segment scales without substituting Atlas, oversized grippers, or stretched limbs. Minor visual shortcomings in local ankle jointing are recorded under geometry and do not constitute subject configuration replacement."
             },
             {
               "id": "N22-R",
               "score": 1,
               "status": "partial",
-              "reason": "场地和主要阶段顺序成立：箱来自上层叠箱，先下蹲接近、升起抬高、左转到较高架层，随后退手回正，没有复制Atlas外形或加入长距离行走。但双手抓箱阶段仅是接近姿态，实际未抓住箱体，因此不能认定完成了实质的抓—抬—搬运过程。"
+              "reason": "The staging and main stage order hold: the box comes from the top of the stack, followed by crouching to approach, rising to lift, turning left to the higher shelf level, and then retracting hands and returning to neutral, without copying Atlas's appearance or adding long-distance walking. However, the two-hand grasping phase is merely an approach pose that never actually grasps the box, so a substantive grasp-lift-carry process cannot be credited as completed."
             },
             {
               "id": "N22-VIEW",
               "score": 2,
               "status": "pass",
-              "reason": "四个给定初态/装配对应态可在工程中按原相机和画幅核对，受保护轮廓、比例、相对位置及遮挡对应。初态没有新增箱架遮蔽主体；动作场景中的主体仍用原网格并通过关节运动，不把整台机器人冻结在初态。光照和背景差异属于允许范围。动作主镜头的局部遮挡另记camera。"
+              "reason": "All four provided initial/assembled correspondence states can be verified in the project under the original cameras and framing, with protected silhouettes, proportions, relative positions, and occlusions matching. Added boxes/shelves do not occlude the subject in the initial state; the subject in the motion scene still uses the original meshes animated via joints rather than freezing the entire robot at the initial state. Lighting and background differences fall within the allowed range. Local occlusion in the main action camera is noted separately under camera."
             }
           ],
           "passCount": 3,
@@ -4600,7 +4600,7 @@ window.BU_DATA = {
       "inputKind": "image",
       "title": "Dana / Spicer Model 70 Cutaway Open Differential Axle",
       "goal": "Build a sectionable open-differential drive axle test rig from three Dana/Spicer Model 70 service manual drawings—accurately assembling the housing, removable rear cover, pinion-to-ring gear mesh, carrier, side/spider bevel gears, cross-pin, bearings, and rotating output shafts.",
-      "fullPrompt": "请以完整机械总成、内部传动和工作循环为展示重点，安排能看清整体、内部与关键接触的观察视图。基础支架、操作工位和必要负载按下面要求建全；背景布置可简洁。\n\n依据ref-01至ref-03的同一Dana/Spicer Model70维修手册，制作一套可剖切的开式差速驱动桥教学台。恢复桥壳、可拆后盖、主减速小齿轮/齿圈、差速器壳、两半轴齿轮、两只行星锥齿轮及横销、止推垫片、差速器两侧轴承盖、输入轴承/轴封和两半轴。按可见零件形体与装配方向保持主要连接，图未给的齿数和外形尺寸由下面的演示设计确定。\n左右半轴连接同直径300mm的轮胎，分别放在独立测功滚筒上。新设计主减速比4:1，电机稳定输入240rpm时差速壳体60rpm；小齿轮与齿圈的齿面和轴布置自行选择成可啮合组合，保留实际主减速传递和桥壳支承，不要求复刻原产品准双曲面加工偏置。两半轴齿轮齿数相同，理想差速满足ω左+ω右=2ω壳。\n分别演示三个独立稳态：直行边界60/60rpm；左测功器规定30rpm时右侧90rpm；左轮被制动保持0rpm时右轮120rpm，壳体仍60rpm。测功/制动是明确的外部运动边界，不把任意负载自动等同某个转速，也不将开式差速器表现为两轮刚性同速。先停稳再切换边界，每组保留足以判断方向和转数的运行段。本题给定的是测功器速度边界而未给驱动力矩；验收以实体啮合、平均轴速关系和状态切换为准。\n传动从电机、主减速、差速壳/行星自转公转到半轴/轮胎/滚筒连续；轮胎与滚筒速度相容。结束时电机停稳，两侧驻停制动接管，轴承、支架与后盖完整。剖切或开盖应显露横销、锥齿轮啮合与轴承，不让剖面消除真实支承。\n\n本题交付证据：保留output/submission.blend与所需重放依赖/缓存；将清晰关键帧和剖切图放在output/evidence/，具体图名自定。取景必须覆盖驱动桥/双测功滚筒全景；主减速到差速内芯的剖盖；直行、30/90和0/120三稳态的代表输入相位；停稳切换与驻停制动。在output/report.md中索引实际图片路径、机位、帧号/时间和对应对象，并记录原厂主要BOM对应对象；主减速齿数/轴线和4:1关系；输入/壳体/左右半轴的角度与转速；行星自转公转关系；两侧运动边界、轮/滚筒半径及接触速度。图与数值均来自同一保存工程/状态，不要求渲染整段视频。\n\n三组60/60、30/90和0/120rpm均表示左右半轴/轮胎角速度。滚筒半径R由你选择；平行轴同向定义时，滚筒角速度为−(150mm/R)乘以轮胎角速度，以胎面无滑移线速度相容为准。",
+      "fullPrompt": "Focus the presentation on the complete mechanical assembly, internal drivetrain, and duty cycle, arranging observation views that clearly show the overall assembly, interior, and key contacts. Build out the base stand, operator station, and required loads as specified below; background staging may remain simple.\n\nBased on the Dana/Spicer Model70 service manual in ref-01 through ref-03, build a sectionable open-differential drive-axle educational rig. Restore the axle housing, removable rear cover, final-drive pinion/ring gear, differential case, two side gears, two spider bevel gears and cross shaft, thrust washers, both differential bearing caps, input bearings/oil seal, and both axle shafts. Preserve major connections following the visible part forms and assembly directions; tooth counts and external dimensions not given in the diagrams are determined by the demonstration design below.\nConnect the left and right axle shafts to identical 300mm-diameter tires resting separately on independent dynamometer rollers. Newly design a 4:1 final-drive ratio so that a steady 240rpm motor input yields 60rpm at the differential case; choose a mutually meshing tooth-profile and shaft arrangement for the pinion and ring gear while preserving actual final-drive power transmission and axle-housing support, without requiring replication of the OEM hypoid offset. Both side gears have the same tooth count, and ideal differential kinematics satisfy ω_left + ω_right = 2ω_case.\nDemonstrate three independent steady states separately: straight-line boundary 60/60rpm; left dynamometer prescribed at 30rpm with right at 90rpm; left wheel braked and held at 0rpm with right wheel at 120rpm while the case remains at 60rpm. Dynamometer/braking acts as an explicit external kinematic boundary—do not automatically equate an arbitrary load to some speed, nor represent the open differential as forcing rigid equal wheel speeds. Come to a complete stop before switching boundaries, keeping a run segment long enough in each case to judge direction and revolutions. This task specifies dynamometer speed boundaries rather than drive torque; acceptance is based on solid gear meshing, average shaft-speed relations, and state transitions.\nPower transmission from motor, final drive, differential case/spider spin-and-orbit through axle shafts/tires/rollers must be continuous, with compatible tire-to-roller velocities. At the end, the motor comes to a full stop, parking brakes engage on both sides, and bearings, stands, and the rear cover are intact. Sectioning or opening the cover must expose the cross shaft, bevel-gear meshing, and bearings without letting the cutaway eliminate real structural support.\n\nDeliverables and evidence: preserve output/submission.blend along with required replay dependencies/caches; place clear keyframe and cutaway renders in output/evidence/ with self-chosen filenames. Framing must cover an overview of the drive axle and dual dynamometer rollers; a cutaway/open-cover view from the final drive to the differential core; representative input phases for the straight-line, 30/90, and 0/120 steady states; and stop-and-switch plus parking-brake engagement. In output/report.md, index actual image paths, camera views, frame numbers/times, and corresponding objects, and record the OEM major BOM correspondences; final-drive tooth counts/axes and 4:1 relation; angles and speeds of input/case/left and right axle shafts; spider spin-and-orbit relations; and bilateral kinematic boundaries, wheel/roller radii, and contact velocities. Both images and numerical values must come from the same saved project/state; rendering a full video is not required.\n\nAll three pairs—60/60, 30/90, and 0/120rpm—denote left/right axle-shaft and tire angular speeds. Choose the roller radius R yourself; under parallel axes with a common positive sign convention, the roller angular speed is −(150mm/R) times the tire angular speed, governed by no-slip tangential velocity compatibility at the tread.",
       "inputNotes": "Three engineering manual plates (ref-01 to ref-03) constrain drivetrain topology and cutaway visibility. Inspect both the running 4D video and the interactive 3D cutaway.",
       "roleMap": [
         {
@@ -4659,43 +4659,43 @@ window.BU_DATA = {
               "id": "M07-R01",
               "score": 2,
               "status": "pass",
-              "reason": "原厂主要零件组及其装配方向均恢复：单件窗口差速壳容纳相向两侧齿轮和两行星，横销穿过两行星并有锁销，侧/球面垫片和两侧轴承盖保留；输入轴承、轴封、桥壳及可拆后盖存在。外形有教学化概括，但没有失去主要主体或连接。"
+              "reason": "All major OEM part groups and their assembly orientations are restored: the one-piece windowed differential case houses opposing side gears and two spider pinions, the cross shaft passes through both pinions with a lock pin, and side/spherical thrust washers and both bearing caps are preserved; input bearings, oil seal, axle housing, and removable rear cover are present. Exterior forms are stylized for educational clarity without losing major components or connections."
             },
             {
               "id": "M07-R02",
               "score": 2,
               "status": "pass",
-              "reason": "16齿输入与64齿齿圈构成实际正交相交轴锥齿啮合，齿圈刚接差速壳，三稳态均为240 rpm输入和60 rpm壳体。输入双轴承、支承颈及两侧差速轴承/盖持续保留。没有要求原厂准双曲面偏置，也没有以单纯数字比例替代实体齿副。"
+              "reason": "The 16-tooth input pinion and 64-tooth ring gear form an actual orthogonal intersecting-axis bevel mesh, with the ring gear rigidly attached to the differential case, producing 240 rpm input and 60 rpm case speed across all three steady states. Dual input bearings, support neck, and both differential bearings/caps remain intact throughout. OEM hypoid offset is not required, nor was the solid gear pair replaced by a purely numerical ratio."
             },
             {
               "id": "M07-R03",
               "score": 2,
               "status": "pass",
-              "reason": "两侧同为20齿，通过两只12齿行星实现差动。两侧平均角度和平均速度关系全程成立；行星随横销/壳体公转，相对自转按(20/12)(壳体−左侧)计算，A/B/C分别0/50/100 rpm。实体啮合与运动关系属于同一总成，不是只有文字或独立转速标签。"
+              "reason": "Both side gears have 20 teeth, achieving differential action through two 12-tooth spider pinions. The bilateral average angle and average speed relations hold throughout; the spider pinions orbit with the cross shaft/case and spin relative to the case at (20/12)(case − left), giving 0/50/100 rpm in states A/B/C respectively. Solid meshing and kinematic relations belong to the same assembly rather than being text-only or detached speed labels."
             },
             {
               "id": "M07-R04",
               "score": 2,
               "status": "pass",
-              "reason": "三个独立稳态由明确给定的测功/制动速度边界表达，而非从任意负载推断速度。共同+X正号下左右半轴确为60/60、30/90、0/120 rpm，壳体均60 rpm；C时左制动保持而右侧继续转动。每段五秒足以判断方向和转数。"
+              "reason": "The three independent steady states are expressed via explicitly prescribed dynamometer/brake speed boundaries rather than inferring speeds from arbitrary loads. Under a common +X sign convention, left/right axle speeds are indeed 60/60, 30/90, and 0/120 rpm with the case at 60 rpm throughout; in state C, the left brake holds while the right side continues rotating. Each 5-second segment is long enough to determine direction and revolution count."
             },
             {
               "id": "M07-R05",
               "score": 2,
               "status": "pass",
-              "reason": "两侧轮胎名义直径300 mm，滚筒半径100 mm、轴线平行且中心距250 mm；滚筒按共同轴向的−1.5倍轮速转动，三组给定rpm确属轮/半轴而非滚筒。两次换边界均在零速停留内进行。胎块的亚毫米离散接触误差属于局部质量问题，不改变名义相切、传动方向或切向速度关系。"
+              "reason": "Both tires have a nominal diameter of 300 mm, and the rollers have a 100 mm radius with parallel axes and a 250 mm center distance; rollers rotate at −1.5x wheel speed along the shared axis convention, and the three prescribed rpm pairs clearly belong to the wheels/axle shafts rather than the rollers. Both boundary transitions occur within zero-speed dwell intervals. Sub-millimeter discrete tread-block contact errors are a local quality issue and do not alter nominal tangency, drive direction, or tangential speed matching."
             },
             {
               "id": "M07-R06",
               "score": 2,
               "status": "pass",
-              "reason": "电机、联轴、主减速、差速内芯、两半轴、轮端与双测功滚筒构成完整连续教学总成，台架和操作工位完整。末段电机与全部轴先停稳，左侧保持、右侧驻停随后接管，最后后盖及检查壳复位；开盖未消除轴承盖或固定支承。"
+              "reason": "The motor, coupling, final drive, differential core, both axle shafts, wheel ends, and dual dynamometer rollers form a complete, continuous educational assembly, with intact stand and operator station. At the end, the motor and all shafts first come to a complete stop, left hold and right parking brake engage subsequently, and finally the rear cover and inspection housing return to position; opening the cover does not remove bearing caps or fixed supports."
             },
             {
               "id": "M07-R07",
               "score": 2,
               "status": "pass",
-              "reason": "保留了可重放保存工程、原生动画和打包字体，无额外缓存依赖；output/evidence/的17张实际关键图及output/report.md满足所列全景、剖盖、三稳态相位、停稳切换和驻停覆盖。报告逐项记录BOM对应对象、齿数/轴线、转角/rpm、行星关系、边界及接触速度。独立复渲染和全帧数值比对确认图与数值来自同一工程。未交付完整视频序列，不需要此类交付。"
+              "reason": "The replayable saved project, native animations, and packed fonts are preserved with no external cache dependencies; the 17 actual keyframe images in output/evidence/ and output/report.md satisfy all listed coverage for overview, cutaway, three steady-state phases, stop-and-switch, and parking brake. The report records item-by-item BOM correspondences, tooth counts/axes, angles/rpm, spider relations, boundaries, and contact velocities. Independent re-renders and full-frame numerical checks confirm that images and values originate from the same project. No full video sequence was delivered, as none is required."
             }
           ],
           "passCount": 7,
@@ -4743,43 +4743,43 @@ window.BU_DATA = {
               "id": "M07-R01",
               "score": 2,
               "status": "pass",
-              "reason": "主要BOM主体与手册的关键装配方向成立：单件窗口壳内有两只相对的侧齿轮、两只横销方向的行星及垫片；桥壳、后盖、轴承盖和输入轴承/轴封也有实体对应。新设计尺寸与相交轴主减速是题目允许的改变。轴承座净空和局部窗口造型缺陷分别在物理、几何维度诊断，不否定本规则的主体及方向对应。"
+              "reason": "The main BOM bodies and key manual assembly orientations hold: the one-piece windowed case contains two opposing side gears, two cross-shaft-oriented spider pinions, and thrust washers; the axle housing, rear cover, bearing caps, and input bearings/seal also have solid counterparts. Newly designed dimensions and an intersecting-axis final drive are permitted modifications. Bearing-seat clearance and local window-modeling defects are diagnosed under physics and geometry dimensions respectively and do not negate subject and orientation correspondence under this rule."
             },
             {
               "id": "M07-R02",
               "score": 1,
               "status": "partial",
-              "reason": "40/10实体主减速、X/Y轴布置、240rpm输入和60rpm壳体的运动对应成立，输入端及壳体轴承也确实建模。但真实支承尚未正确装配：两侧实心轴承座穿入旋转轴与轴颈；主减速齿面在部分中间相位穿交。因而可以作为可辨的4:1运动学展示，不能判为完整成立的实体啮合与自由旋转支承。"
+              "reason": "The 40/10 solid final drive, X/Y-axis layout, 240rpm input, and 60rpm case kinematics hold, and the input and case bearings are indeed modeled. However, real support is not properly assembled: solid bearing seats on both sides penetrate the rotating shafts and journals, and final-drive tooth flanks interpenetrate at certain intermediate phases. Thus it serves as a recognizable 4:1 kinematic demonstration, but cannot pass as fully valid solid meshing and free-rotating support."
             },
             {
               "id": "M07-R03",
               "score": 2,
               "status": "pass",
-              "reason": "两侧同齿数侧齿轮、两行星与横销构成正确的差动布置；实际烘焙旋转全程保持左右平均关系，行星自转/公转方向与三组速度相容。采用明确的运动学边界而非求解未知力矩符合题意。"
+              "reason": "Equal-tooth side gears, two spider pinions, and the cross shaft form a valid differential layout; baked rotations maintain the bilateral averaging relation throughout, and spider spin/orbit directions are compatible with all three speed states. Using explicit kinematic boundaries instead of solving unknown drive torques complies with the prompt."
             },
             {
               "id": "M07-R04",
               "score": 2,
               "status": "pass",
-              "reason": "三个独立稳态和外部边界明确且实际运动符合60/60、30/90、0/120rpm；壳体保持60rpm，左轮被保持时右轮继续120rpm。报告正确区分速度命令、随动测量负载和未知驱动力矩，没有把任意负载自动解释为规定转速。"
+              "reason": "The three independent steady states and external boundaries are explicit, and actual motion matches 60/60, 30/90, and 0/120rpm; the case stays at 60rpm, and when the left wheel is held, the right wheel continues at 120rpm. The report accurately distinguishes speed commands, follower measured loads, and unknown drive torque without automatically interpreting arbitrary loads as prescribed speeds."
             },
             {
               "id": "M07-R05",
               "score": 2,
               "status": "pass",
-              "reason": "两轮实体直径300mm，滚筒接触主体半径100mm，平行轴及250mm中心距形成名义相切；滚筒实际转速按−1.5倍轮速折算，切向速度一致。两个边界切换都有完整停稳段。刚性名义接触和未求解橡胶压扁属于允许的演示近似。"
+              "reason": "Both wheels have a solid diameter of 300mm and the roller contact bodies have a 100mm radius, with parallel axes and a 250mm center distance forming nominal tangency; actual roller speeds scale at −1.5x wheel speed with matching tangential velocities. Both boundary transitions include complete dwell-at-stop intervals. Rigid nominal contact without solved rubber deflection is an acceptable demonstration approximation."
             },
             {
               "id": "M07-R06",
               "score": 1,
               "status": "partial",
-              "reason": "电机、输入、桥总成、半轴、轮胎、双独立测功器、基础支架、工位及两侧驻停制动均建全，结束时停止并恢复盖/上壳，且剖切没有删除完整轴承组。未满足之处是差速壳支承的实心座穿轴，真实旋转支承的净空无效；有可观察的支承实体不等于其装配正确。"
+              "reason": "The motor, input, axle assembly, axle shafts, tires, dual independent dynamometers, base stand, operator station, and bilateral parking brakes are all modeled, stopping at the end with the cover/upper housing restored, and sectioning does not delete complete bearing sets. The unmet requirement is that solid seats supporting the differential case penetrate the shafts, invalidating clearance for real rotational support; having visible support solids does not equal proper assembly."
             },
             {
               "id": "M07-R07",
               "score": 2,
               "status": "pass",
-              "reason": "保存工程、12张实际关键图和报告索引齐全，涵盖所有要求的阶段与机位。BOM对象、齿数/轴线/4:1、角度及转速、行星关系、速度边界、接触半径及线速度均有记录，且重要数值和图片机械状态已由同一保存工程独立核验。无需脚本或外部缓存重放。另查出的装配缺陷不构成交付证据缺失。"
+              "reason": "The saved project, 12 actual keyframe images, and report index are complete, covering all required stages and camera views. BOM objects, tooth counts/axes/4:1 ratio, angles and speeds, spider relations, speed boundaries, contact radii, and tangential speeds are all documented, with key values and image mechanical states independently verified from the same saved project. No scripts or external caches are needed for replay. Separately identified assembly defects do not constitute missing deliverable evidence."
             }
           ],
           "passCount": 5,
@@ -4984,7 +4984,7 @@ window.BU_DATA = {
       "inputKind": "text",
       "title": "Fantasy Floating Skyport Island & Lattice Mooring Mast",
       "goal": "Synthesize a detailed fantasy floating skyport purely from text: a flat-topped, pointed-bottom floating rock island bearing a stone quay, tapered steel lattice mast, ring-bearing collar with four braced mooring arms, deck winches, guy cables, stone crane, and hanging underside chains.",
-      "fullPrompt": "奇幻游戏需要一处精致静态空港：浮岛上平下尖，石码头承着渐收钢格构桅杆；环形轴承抱箍上四根向外下伸的泊臂各有斜撑，端部绞盘落在甲板高度。桅杆顶是双环叉架与稍倾斜系泊杯，数条拉索牵到独立甲板锚点，绕开泊臂。\n\n岛缘跳板接登乘阶，石吊机和栏杆留在一侧，不挤占泊位；下方悬链成下垂曲线并与尖岩面留缝。陶土色石、矿蓝点缀和旧钢形成插画式材质，浮岛底也有完整岩体。主图从甲板略上方看清泊臂和登乘去向，再以岛底角度交代尖底、悬链和天空之间的空间。\n\n所有部件与场地形成完整可编辑的三维体积，接触、开口和未见侧连贯。照明与构图有清楚主次，必要局部用同一工程的补充视图展示。\n\n交付\n交付 output/submission.blend；将代表性整体图和解决遮挡所需的局部图放在 output/evidence/，在 output/report.md 索引实际图像路径、工程机位、对象及题面指定的数量/尺寸核对结果。",
+      "fullPrompt": "A fantasy game needs a refined static skyport: a floating island flat on top and tapered to a point below, with a stone pier supporting a tapering steel-lattice mast; four mooring arms extend outward and downward from a ring-bearing collar, each with diagonal bracing and end winches resting at deck level. At the masthead sit a twin-ring yoke and a slightly tilted mooring cup, with several guy cables anchored to standalone deck anchor points while clearing the mooring arms.\n\nA gangplank at the island rim connects to boarding stairs, while a stone crane and railings stay off to one side without crowding the berths; suspended chains below form sagging curves with clearance from the tapered rock faces. Terracotta stone, mineral-blue accents, and weathered steel create illustrative materials, and the underside of the floating island also has complete rock geometry. The main view looks slightly from above the deck to clearly show the mooring arms and boarding route, followed by an under-island angle showing the pointed base, hanging chains, and open sky around them.\n\nAll components and the site form complete, editable 3D volumes with coherent contacts, openings, and unseen sides. Lighting and composition establish clear visual hierarchy, and necessary local details are shown via supplementary views from the same project.\n\nDeliverables\nDeliver output/submission.blend; place representative overall views and local views resolving occlusions in output/evidence/, and index actual image paths, project camera views, objects, and verification results for prompt-specified counts/dimensions in output/report.md.",
       "inputNotes": "Pure text input with zero reference images. Interactive 3D models below use RTX 5090 Cycles Base-Color baking so procedural stone and steel textures render crisply in WebGL.",
       "roleMap": [],
       "specBullets": [
@@ -5021,55 +5021,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "上平台下尖的浮岛成立，石码头与封闭岩芯相接，尖底周围为空天；正面、岛底及背侧均有真实岩体，不是甲板平面或图像替身。"
+              "reason": "The flat-topped, pointed-bottom floating island holds, with the stone pier joined to a closed rock core and open sky surrounding the tapered tip; front, underside, and rear all have real rock geometry rather than a flat deck plane or image stand-in."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "四柱钢格构从底座向顶部渐收，柱脚进入带紧固件的安装板，环形上下轴承具有贯通内孔并同轴包围桅杆。脚板与共同底靴的约0.01单位间隙是微小局部装配缺陷，主体锚固与轴承关系仍实质成立，质量问题归几何维度。"
+              "reason": "The four-column steel lattice tapers from base to top, column feet enter bolted mounting plates, and upper/lower ring bearings have through-bores coaxially surrounding the mast. The ~0.01-unit gap between the footplates and shared base shoes is a minor local assembly flaw; primary anchoring and bearing relationships still substantively hold, with the quality issue recorded under geometry."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "泊臂数量为四，分布四向；每根都有向外下伸的双侧主弦、斜撑及腹杆，端部由低位绞盘承接座支承。四台绞盘底板均落在甲板泊位石基上，非高处悬挂，数量、接点和高度关系明确。"
+              "reason": "There are four mooring arms arranged in four directions; each has outward-and-downward sloping twin main chords, diagonal braces, and web members, with ends supported by low-mounted winch cradles. All four winch baseplates rest on stone deck berth bases rather than hanging elevated, making counts, junctions, and height relationships unambiguous."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "杆顶有两个有厚度的叉环、叉架支承、横桥、侧耳轴和轴座；稍倾杯体有真实厚壁内腔，杯与横桥连接可辨，没有浮杯或缺失承架。约21°倾角在未给定数值的文字要求下可接受。"
+              "reason": "The masthead has two thick yoke rings, yoke supports, a cross-bridge, side trunnions, and bearing blocks; the slightly tilted cup has a real thick-walled cavity with a legible connection to the cross-bridge, without a floating cup or missing cradle. The ~21° tilt angle is acceptable given no numerical angle was specified in the text."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "四条上部拉索沿泊臂间的对角方向接至四个独立甲板锚座，经张紧件与锚眼形成连续绳路。实际几何检查未发现穿越主泊臂，避让不仅是二维投影效果。"
+              "reason": "Four upper guy cables run along diagonal directions between the mooring arms to four standalone deck anchor blocks, forming continuous cable runs via turnbuckles and padeyes. Actual geometry inspection found no intersection with the main mooring arms, so the clearance is not merely a 2D projection artifact."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "岛缘跳板通到六级登乘阶及外端平台，有连续扶手和底部支梁；石吊机及场地栏杆集中服务侧，没有占据四个主要泊位。两道实际链环组成下垂曲线，与尖岩保持间隔。岛底投影中的部分重叠不等于穿岩，已通过三维检查澄清。"
+              "reason": "The island-rim gangplank leads to six boarding steps and an outer platform with continuous handrails and underside stringers; the stone crane and site railings are grouped on the service side without occupying the four main berths. Two runs of actual chain links form sagging curves spaced clear of the pointed rock. Partial overlap in the under-island projection does not equate to rock penetration, as verified in 3D."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "暖陶土石、矿蓝镶嵌/涂装及蓝黑旧钢有插画式层次，带表面变化和细节而非无细节色块。主图与岛底图包含同一桅杆、登乘结构、岩芯和悬链；独立对应机位渲染确认一致。"
+              "reason": "Warm terracotta stone, mineral-blue inlays/paint, and blue-black weathered steel exhibit illustrative tonal layering with surface variation and detail rather than flat untextured blocks. The main view and under-island view contain the same mast, boarding structure, rock core, and hanging chains, confirmed consistent by independent camera-matched renders."
             },
             {
               "id": "R08",
               "score": 2,
               "status": "pass",
-              "reason": "场地与所有主要构件有完整可编辑三维体积，杯口、格构空隙、登乘承托及背底完成连贯。交付整体和结构近景光照主次清楚，关键连接可读，同工程补视有效。已发现的极小脚板间隙和链条投影重叠属于局部质量问题，未造成核心空间断裂或无法辨识。"
+              "reason": "The site and all major components have complete, editable 3D volumes, with coherent cup mouth, lattice openings, boarding supports, and rear/underside completion. Lighting in the delivered overview and structural close-ups has clear hierarchy, key joints are legible, and supplementary same-project views are effective. The tiny footplate gap and chain projection overlap found are minor local quality issues and do not cause core spatial breaks or illegibility."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "submission.blend可打开、可编辑，output/evidence具有整体、岛底、泊臂及杯顶真实图像，report.md的图像链接、保存相机和对象索引可定位。四泊臂、四绞盘、两叉环以及文字指定的甲板高度、倾斜、支承和避让关系均有实际核对依据；题面未指定米制定值尺寸，不额外要求其他测量。"
+              "reason": "submission.blend opens and is editable, output/evidence contains authentic images of the overview, island underside, mooring arms, and masthead cup, and report.md provides locatable image links, saved cameras, and object indices. Verification evidence backs the four mooring arms, four winches, two yoke rings, and text-specified deck height, tilt, support, and clearance relations; since the prompt sets no fixed metric dimensions, no extra measurements are required."
             }
           ],
           "passCount": 9,
@@ -5115,55 +5115,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "平顶平台、实体石码头和下收尖岩均成立，甲板接岩，尖端周围为空天。岩底不是平面或缺失背面的代理，满足公开通过锚点。"
+              "reason": "The flat-topped deck, solid stone pier, and downward-tapering rock all hold, with the deck joining the rock and open sky surrounding the tip. The rock underside is not a flat plane or back-missing proxy, satisfying the public pass anchor."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "钢格构桅杆自底至顶明显渐收，四柱有接地石脚和螺栓钢鞋；中段环形抱箍与桅杆同轴，具有真实环孔、法兰和夹紧细节。没有漂浮柱脚或与桅杆无关的环体。"
+              "reason": "The steel-lattice mast clearly tapers from base to top, with four columns anchored in grounded stone footings and bolted steel shoes; the mid-section ring collar is coaxial with the mast and features real bore holes, flanges, and clamping details. There are no floating column feet or mast-unrelated rings."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "实际为四个相隔90°的泊臂，每个有双主梁、下弦/腹杆及独立斜撑，主梁向外下降到端部铰点。四台绞盘均在甲板石垫上落座，而非悬在高处；数量、支持和端部高度满足要求。"
+              "reason": "There are indeed four mooring arms spaced 90° apart, each having twin main beams, lower chords/web members, and an independent diagonal brace, with main beams sloping outward and downward to end hinges. All four winches rest on deck stone pads rather than hanging aloft; counts, support, and end heights meet requirements."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "顶端确有两实体竖环、叉架支腿、耳轴和一只稍倾开口系泊杯，支承层次与杯接合可读。杯的倾斜和内外壁来自实际网格，不依赖命名或二维外观。"
+              "reason": "The masthead indeed has two solid vertical rings, yoke legs, trunnions, and a slightly tilted open mooring cup, with legible support hierarchy and cup attachment. The cup's tilt and inner/outer walls come from actual mesh geometry rather than object naming or 2D appearance."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "四条连续带截面拉索由上部桅杆固定处，经张紧器/环件接四个独立甲板石锚座；锚座布置在泊臂之间的对角扇区。图像和独立几何测距均支持不穿主泊臂。测距是采样几何核对，不被当作工程承载认证。"
+              "reason": "Four continuous profiled guy cables run from upper mast attachments through turnbuckles/rings to four standalone deck stone anchor blocks located in the diagonal sectors between mooring arms. Both images and independent geometric clearance checks confirm no intersection with the main mooring arms. Distance sampling serves as geometric verification, not structural load certification."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "岛缘跳板连到上平台、连续下降阶和外端登乘平台，下方有钢梯梁及斜撑；石吊机和维护栏杆置于侧边，未挤占四泊臂的主要区域。下悬链呈明显下垂弧线，连接岩缘锚件并与岩面留缝。"
+              "reason": "The island-rim gangplank connects to an upper landing, continuous descending steps, and outer boarding platform supported underneath by steel stringers and diagonal braces; the stone crane and maintenance railings sit off to the side without crowding the four mooring-arm zones. The lower hanging chains form clear sagging arcs linking rim anchors while staying clear of the rock face."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "陶土石、矿蓝点缀与暗旧钢具备插画式色材层次；主图和岛底图来自同一Scene的同一组完整对象，尖底、矿脉和悬链在换角度后空间一致。近景钢纹理的局部身份弱化属于材质质量改进，不否定整体风格和空间对应。"
+              "reason": "Terracotta stone, mineral-blue accents, and dark weathered steel deliver illustrative color-material layering; the main view and under-island view come from the same set of complete objects in the same Scene, with the pointed tip, mineral veins, and hanging chains spatially consistent across viewpoints. Minor identity softening in close-up steel textures is a material-quality improvement point and does not negate overall style or spatial correspondence."
             },
             {
               "id": "R08",
               "score": 2,
               "status": "pass",
-              "reason": "主要与次级部件均为可编辑三维对象，岩底、杯口、环孔、支撑和未见侧连贯，未发现核心断裂或平面替代。交付光照/构图有清楚视觉重心，高俯视和两张局部图有效解决主要遮挡。局部链段投影重叠与近景表面细节仍可优化，但不造成关键关系无法辨认。"
+              "reason": "Primary and secondary components are all editable 3D objects, with coherent rock underside, cup opening, ring bores, supports, and unseen sides, and no core breaks or planar substitutes found. Delivered lighting and composition have a clear focal center, and the high oblique overview plus two detail views effectively resolve major occlusions. Local chain-link projection overlap and close-up surface detail can still be refined, without rendering key relationships illegible."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "三类要求的交付齐全：保存工程可以重新打开和编辑；五张真实PNG包含整体、岛底及必要局部；报告可定位实际图片、机位、对象和题面明确的四臂/双环数量，并给出设计尺寸核对。独立重渲和对象检查与索引相符，不只依赖生产者自述。题面没有指定绝对尺寸，因此没有额外未交的强制尺寸记录。"
+              "reason": "All three required deliverable categories are complete: the saved project reopens and is editable; five authentic PNGs cover the overview, island underside, and necessary local details; and the report locates actual images, camera views, objects, and prompt-specified counts (four arms / twin rings) along with design-dimension checks. Independent re-renders and object inspections match the index rather than relying solely on author claims. Since the prompt specifies no absolute dimensions, no additional mandatory dimension records are missing."
             }
           ],
           "passCount": 9,
@@ -5209,55 +5209,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "上平下尖的浮岛和有厚度的石码头成立，码头基底与岩体相接；实际岩体闭合并延续到未见侧，尖底周围为空天。低多边形岩面是允许的插画风格，不等于缺少下部体积。"
+              "reason": "The flat-topped, pointed-bottom floating island and thick stone pier hold, with the pier base joined to the rock mass; the actual rock mesh is closed and continues around unseen sides with open sky around the pointed base. Low-poly rock faceting is an allowed illustrative style and does not constitute missing lower volume."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "四面钢格构随高度收窄，有底部石座、基框及紧固件；环形轴承抱箍和桅杆同轴并包围中段，主要锚固和装配关系成立。"
+              "reason": "The four-sided steel lattice tapers with height and has stone pedestals, a base frame, and fasteners; the ring-bearing collar is coaxial with the mast and wraps its mid-section, establishing the primary anchoring and assembly relationships."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "四向泊臂数量正确，每臂都有实体斜撑和格构弦杆，根部在抱箍、端部向外下降；绞盘安放于甲板上的石座并与臂端相接。后臂在主图的遮挡属于展示局限，实际数量和结构已补查确认。"
+              "reason": "The four directional mooring arms have the correct count, each with solid diagonal bracing and lattice chords rooted at the collar and sloping outward and downward to the tips; winches sit on deck stone pedestals and connect to the arm ends. Occlusion of the rear arm in the main view is a presentation limitation, and actual counts and structure were confirmed via follow-up inspection."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "两个实体环、叉架、轴颈与倾斜开口杯都存在，叉架到环、环到杯的主要支承层次及实体连接能够辨认，杯倾斜约15.77°。局部环体与杯壳和顶板的不必要穿插降低几何完成度，但并非无双环承架、杯漂浮或缺少主要接点；其接触连续性问题在R08及几何维度记录。"
+              "reason": "Two solid rings, a yoke, trunnion journals, and a tilted open cup are all present, with the primary yoke-to-ring and ring-to-cup support hierarchy and physical connections identifiable and the cup tilted by ~15.77°. Unnecessary local intersections of the rings with the cup shell and top plate reduce geometric polish, but do not amount to a missing twin-ring cradle, floating cup, or absent primary joints; these contact-continuity issues are recorded under R08 and the geometry dimension."
             },
             {
               "id": "R05",
               "score": 2,
               "status": "pass",
-              "reason": "四根连续拉索从桅顶附近连接到各自独立甲板锚座，落点位于泊臂之间，没有穿过主泊臂。锚座、连接环和绳路都为实际工程部件。"
+              "reason": "Four continuous guy cables run from near the masthead to standalone deck anchor blocks positioned between the mooring arms without passing through the main arms. Anchor blocks, connecting rings, and cable runs are all actual scene objects."
             },
             {
               "id": "R06",
               "score": 1,
               "status": "partial",
-              "reason": "跳板到8级石阶及末端平台连通，侧置吊机不占前侧登乘路径；两跨实体悬链下垂且与岩体留缝。但后侧连续栏杆没有避开100°第二泊位，而是横挡在该绞盘朝岛缘的一侧，违反栏杆留在一侧、不挤占泊位的要求。因此主功能成立但避让关系仅部分满足。"
+              "reason": "The gangplank connects through 8 stone steps to the end platform, the side-mounted crane stays clear of the front boarding path, and two spans of solid hanging chains sag with clearance from the rock. However, the rear continuous railing fails to stay clear of the second berth at 100°, cutting across the island-rim side of that winch and violating the requirement that railings stay to one side without crowding berths. Thus primary functions hold, while clearance requirements are only partially met."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "陶土石、矿蓝点缀和旧钢在实际渲染中具有插画式层次，主图与岛底图来自同一个完整三维场景；尖底、悬链、登乘平台和上部结构在两个方向的位置相容，没有另一套替代模型。"
+              "reason": "Terracotta stone, mineral-blue accents, and weathered steel exhibit illustrative layering in actual renders, and the main and under-island views come from the same complete 3D scene; the pointed base, hanging chains, boarding platform, and superstructure align across both viewpoints with no substitute model."
             },
             {
               "id": "R08",
               "score": 1,
               "status": "partial",
-              "reason": "主体是真实、完整、可编辑的三维场景，岩体未见侧、登乘承托和杯腔均有实际结构；整体光照与视觉主次清楚，补图也属于同一工程。未完全满足的是局部接触和开口周围的连贯性：双环穿入倾杯壳并横过杯腔，下环又切入桅顶板，未处理成清楚的连接或避让。交付顶部局部图的放大和方位变化也有限。这属于局部不完整，不是主体平面替代或核心场景断裂。"
+              "reason": "The subject is an authentic, complete, editable 3D scene with real geometry for unseen rock faces, boarding supports, and the cup interior; overall lighting and visual hierarchy are clear, and supplementary views belong to the same project. What falls short is local contact and coherence around openings: both rings penetrate the tilted cup shell and cut across its cavity, and the lower ring also intersects the mast top plate without clean joining or clearance. Magnification and angle variation in the delivered masthead close-up are also limited. This is a local incompleteness rather than a planar substitute or core scene break."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "可打开并编辑的submission.blend、两张代表性整体图和两张局部图、report.md均齐全。报告能定位实际图像、四个工程机位、对应对象以及公开要求的数量核对；题面未给绝对米制尺寸，报告亦明确区分自定尺寸。数量和重要尺寸已有保存对象检查依据。报告对后泊位栏杆避让的判断不准确，作为R06的实际功能偏差处理，不等于交付索引缺失。"
+              "reason": "An openable, editable submission.blend, two representative overall views, two detail views, and report.md are all present. The report locates actual images, four project cameras, corresponding objects, and public count checks; since no absolute metric dimensions were given in the prompt, the report clearly distinguishes self-chosen dimensions. Counts and key dimensions are backed by saved-object inspection. The report's inaccurate claim regarding rear-berth railing clearance is treated as an actual functional deviation under R06 rather than missing deliverable indexing."
             }
           ],
           "passCount": 7,
@@ -5303,55 +5303,55 @@ window.BU_DATA = {
               "id": "R01",
               "score": 2,
               "status": "pass",
-              "reason": "上部平甲板、石码头和向下收尖的实际岩体成立，甲板与岩体接合，尖底周围是天空。背底检查未发现暴露缺面；独立岩网格的上缘由厚甲板覆盖，不按缺失岛体处理。"
+              "reason": "The flat upper deck, stone pier, and downward-tapering real rock body hold, with the deck joined to the rock and open sky surrounding the pointed base. Underside/rear inspection found no exposed missing faces; the upper rim of the separate rock mesh is capped by the thick deck and is not treated as a missing island body."
             },
             {
               "id": "R02",
               "score": 2,
               "status": "pass",
-              "reason": "四腿渐收钢格构桅杆落在石码头基座上，足部与基座相接；环形抱箍、法兰及轴承装配围绕同一桅杆中心，关系清楚。没有漂浮桅杆或无关抱箍。"
+              "reason": "The four-legged tapering steel-lattice mast rests on the stone pier pedestal with feet joined to the base; the ring collar, flanges, and bearing assembly share the same mast centerline with clear relationships. There is no floating mast or disconnected collar."
             },
             {
               "id": "R03",
               "score": 2,
               "status": "pass",
-              "reason": "四根泊臂数量正确，分别向外下伸，均有可辨斜撑及接点；四台端绞盘的石底座落在甲板高度。主图的局部遮挡由近景及俯视补足，没有把遮挡误判为缺臂。"
+              "reason": "All four mooring arms are present, extending outward and downward with legible diagonal braces and joints; stone bases for the four end winches sit at deck level. Partial occlusion in the main view is supplemented by close-ups and an overhead view, so occlusion is not misjudged as missing arms."
             },
             {
               "id": "R04",
               "score": 2,
               "status": "pass",
-              "reason": "杆顶两只结构主环、叉架、横轴与杯侧耳轴形成可辨实体支承层次，杯有真实开口和稍倾斜形态。额外内衬装饰环不改变两只结构主环的计数，杯并非漂浮。"
+              "reason": "At the masthead, two primary structural rings, a yoke, cross shaft, and cup side trunnions form a legible solid support hierarchy, and the cup has a real opening and slightly tilted posture. An extra inner trim ring does not alter the count of two primary structural rings, and the cup is not floating."
             },
             {
               "id": "R05",
               "score": 1,
               "status": "partial",
-              "reason": "四条拉索连续到各自独立甲板锚块，避开主要泊臂，基本绳路成立。但所列“各索从顶至锚点”锚点没有满足：四索均起于 z=7.42 的中段，距杆顶约八米，而不是从杆顶牵下；张紧筒亦偏离拉索，没有形成完整的局部接合。不是大面积断索或穿过主泊臂，因此为部分满足。"
+              "reason": "Four guy cables run continuously to standalone deck anchor blocks while clearing the main mooring arms, so the basic cable layout holds. However, the anchor criterion requiring cables to run from the masthead to the anchors is not met: all four cables originate mid-mast at z=7.42, roughly eight meters below the masthead, rather than descending from the top; turnbuckle barrels are also offset from the cables, failing to form complete local attachments. Since there are no widespread broken cables or arm intersections, this is partially met."
             },
             {
               "id": "R06",
               "score": 2,
               "status": "pass",
-              "reason": "岛缘开口接登乘阶、下平台、跳板和登乘码头，主通路连续。石吊机与栏杆位于侧区，未断占该通路或四向泊位；下方实体环链呈下垂曲线，中段离岩，近岩端与岩栓连接属于正常锚固。"
+              "reason": "The island-rim opening connects to boarding steps, a lower landing, a gangplank, and a boarding pier, forming a continuous main path. The stone crane and railings are positioned on the side zone without blocking this path or the four berths; the solid link chains underneath form sagging curves clear of the rock along their mid-spans, with rock-adjacent ends anchored properly to rock bolts."
             },
             {
               "id": "R07",
               "score": 2,
               "status": "pass",
-              "reason": "陶土石、矿蓝配件与旧钢的插画色材层次成立，不是无细节色块；主图和岛底图对应同一完整岩岛与设施空间。局部纹理重复和木纹偏粗属于材质质量问题，不破坏本规则的核心风格和空间一致性。"
+              "reason": "The illustrative color-material layering of terracotta stone, mineral-blue fittings, and weathered steel holds rather than flat untextured blocks; the main and under-island views correspond to the same complete rock island and facility space. Local texture repetition and coarse wood grain are material quality issues that do not break core style or spatial consistency under this rule."
             },
             {
               "id": "R08",
               "score": 1,
               "status": "partial",
-              "reason": "主要主体是完整可编辑的三维结构，杯口、格构开口、通路和背底补全成立，整体及必要局部属于同一作品，光照与构图主次清楚。但局部接触连贯尚不完整：四个张紧筒浮在拉索旁，未装入绳路。属于局部装配问题，未达到所有部件接触均连贯的完整要求，而非主体断裂或平面替代。"
+              "reason": "The main subject is a complete, editable 3D structure with coherent cup mouth, lattice openings, walkways, and rear/underside completion; the overview and necessary details belong to the same work, with clear lighting and compositional hierarchy. However, local contact coherence is incomplete: four turnbuckle barrels float beside the guy cables instead of being inline with the cable runs. This is a local assembly issue falling short of full contact coherence across all parts, rather than a main-body break or planar substitute."
             },
             {
               "id": "R09",
               "score": 2,
               "status": "pass",
-              "reason": "工程已在新环境成功打开，具有可编辑对象；整体、岛底及解决遮挡的真实局部图片齐全。报告的实际相对图像路径、保存机位、对象索引及四臂、双结构环等公开数量核对可定位，并列出尺寸假设和实测记录。独立渲染与交付图相符。题面没有指定绝对尺寸，因此没有附加尺寸达标门槛。"
+              "reason": "The project opened cleanly in a fresh environment with editable objects; authentic images of the overview, island underside, and occlusion-resolving close-ups are complete. Actual relative image paths, saved cameras, object indices, and public count checks (four arms, two structural rings, etc.) in the report are locatable, alongside stated dimension assumptions and measured records. Independent renders match the delivered images. Since the prompt specifies no absolute dimensions, no additional dimensional pass threshold applies."
             }
           ],
           "passCount": 7,
