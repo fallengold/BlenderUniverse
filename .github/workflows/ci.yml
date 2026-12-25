@@ -38,7 +38,7 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Lint
-        run: uv run --no-sync ruff check src scripts/check_wheel.py
+        run: uv run --no-sync ruff check src scripts/check_wheel.py scripts/prepare_dataset.py
 
       - name: Test
         run: uv run --no-sync pytest -q

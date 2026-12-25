@@ -1,6 +1,25 @@
 # BlenderUniverse
 
-Execution, trajectory capture, and independent evaluation framework for **BlenderUniverse**. It manages task scheduling, isolated workspaces, delivery handoff, and rubric-based artifact evaluation across four agent runners (`hermes`, `codex`, `cc`, `openclaw`) in both headless Blender CLI and managed Blender MCP/Desktop modes.
+<p align="center">
+  <strong>A Comprehensive Benchmark for Code-Based 3D Creation and Editing</strong>
+</p>
+
+<p align="center">
+  <a href="https://fallengold.github.io/BlenderUniverse/"><strong>Project Page</strong></a> &middot;
+  <a href="https://huggingface.co/datasets/FALLENGOLD/BlenderUniverse"><strong>Dataset (Hugging Face)</strong></a> &middot;
+  <a href="https://github.com/fallengold/blender-driver"><strong>Blender Driver</strong></a> &middot;
+  Paper (Coming Soon)
+</p>
+
+<p align="center">
+  <a href="https://fallengold.github.io/BlenderUniverse/">
+    <img src="docs/assets/teaser.webp" alt="Representative tasks in BlenderUniverse" width="100%" />
+  </a>
+</p>
+
+Execution, trajectory capture, and independent evaluation framework for **BlenderUniverse** (254 verifiable 3D & 4D tasks, 2,031 task-specific rules). It manages task scheduling, isolated workspaces, delivery handoff, and rubric-based artifact evaluation across four agent runners (`hermes`, `codex`, `cc`, `openclaw`) in both headless Blender CLI and managed Blender MCP/Desktop modes.
+
+Browse interactive 4D videos, 3D deliverables, and rule-by-rule evaluation verdicts on the [**BlenderUniverse Project Page**](https://fallengold.github.io/BlenderUniverse/).
 
 ```text
 Harbor Task -> Producer -> Optional Critique / Repair -> Saved .blend -> Independent Evaluator -> Archive
@@ -17,6 +36,7 @@ Native execution on the host is the default workflow (no Docker required). Optio
 | `externals/hermes-agent/` | Git submodule: Hermes Agent runtime (`v0.18.0` + runtime/compression/Anthropic fixes) |
 | `externals/openclaw-adaptation/` | Minimal neutral workspace templates for OpenClaw |
 | `configs/` | Base configs (`agent.yaml`, `blender-universe.yaml`), runner overlays, prompts |
+| `scripts/` | Dataset download/restoration (`prepare_dataset.py`), runtime installation, wheel checks |
 | `docker/` | Layered `Dockerfile` extending `blender-driver` and two-container Harbor runner script |
 | `docs/` | Architecture, Harbor/evaluation protocol, and trajectory format reference |
 
@@ -44,7 +64,7 @@ Requirements:
 
 ### 2. Prepare the dataset
 
-Download or clone `BlenderUniverse-v1-public` as a sibling directory (or update `benchmark:` in your config YAML):
+Download the dataset from Hugging Face ([`FALLENGOLD/BlenderUniverse`](https://huggingface.co/datasets/FALLENGOLD/BlenderUniverse)) into the sibling directory expected by `configs/*.yaml` (or update `benchmark:` in your config YAML):
 
 ```text
 workspace/
@@ -52,15 +72,27 @@ workspace/
 └── BlenderUniverse-v1-public/
 ```
 
-Restore externally prepared task assets if needed:
-
 ```bash
-python3 ../BlenderUniverse-v1-public/prepare_resources.py --check
+# 1. Download dataset snapshot into ../BlenderUniverse-v1-public
+uv run --with huggingface_hub python scripts/prepare_dataset.py --download --download-only
+
+# 2. Audit shipped vs. externally restorable resources across all 254 tasks
+python3 scripts/prepare_dataset.py --check
+
+# 3. Restore anonymous / direct external assets (Bilibili, HTTP, PDF, Minecraft)
+python3 scripts/prepare_dataset.py \
+  --providers bilibili,http_file,http_pdf_page,hf_dataset_row,minecraft_assets
+
+# 4. Optional: restore BlenderKit Royalty-Free scenes with your own API key
+export BLENDERKIT_API_KEY=...
+python3 scripts/prepare_dataset.py --providers blenderkit --blender-bin /opt/blender/blender
 ```
 
-### 3. Configure credentials
+See the dataset `README.md` and `tasks_manifest.tsv` for full restoration options (`--providers`, `BLENDERKIT_API_KEY`, `HF_TOKEN`, `--local-source`).
 
-Standard configs reference environment variable names only. Export keys in your shell before running:
+### 3. Configure model endpoints and credentials
+
+Edit `model.id` and `base_url` (and `evaluation.evaluator.model`) in `configs/blender-universe.yaml`. Standard configs reference environment variable names only; export keys in your shell before running:
 
 ```bash
 export MODEL_API_KEY=...
@@ -73,8 +105,8 @@ export EVALUATOR_MODEL_API_KEY=...
 make validate
 make validate-benchmarks
 
-# Single task (Hermes default)
-./blender-universe run --config configs/blender-universe.yaml --jobs 1 ../BlenderUniverse-v1-public/tasks/<task-id>
+# Single ready task (Hermes default; production + independent evaluation)
+./blender-universe run --config configs/blender-universe.yaml --jobs 1 ../BlenderUniverse-v1-public/tasks/ig-IG05
 
 # Batch manifest with concurrency
 ./blender-universe run --config configs/blender-universe.yaml --tasks-file tasks.txt --jobs 4
@@ -151,6 +183,18 @@ make clean   # remove caches and build artifacts
 | [docs/HARBOR_AND_EVALUATION.md](docs/HARBOR_AND_EVALUATION.md) | Harbor 1.4 source format, public/private isolation, and evaluator protocol |
 | [docs/TRAJECTORY_FORMAT.md](docs/TRAJECTORY_FORMAT.md) | Canonical trajectory segment schema, context segmentation, and run archives |
 
+## Citation
+
+```bibtex
+@misc{guo2026blenderuniverse,
+  title        = {{BlenderUniverse}: A Comprehensive Benchmark for Code-Based {3D} Creation and Editing},
+  author       = {Guo, Zilin and Zhang, Tianrui and Rong, Yi and Zhou, Siyu and Liu, Yichen and
+                  Liu, Xinhang and Wu, Zehuan and Lu, Lewei and Tang, Chi-Keung and Xu, Dan},
+  year         = {2026},
+  howpublished = {\url{https://fallengold.github.io/BlenderUniverse/}}
+}
+```
+
 ## License
 
-Released under the [MIT License](LICENSE).
+Code is released under the [MIT License](LICENSE). Original benchmark specifications and rubrics in the [dataset repository](https://huggingface.co/datasets/FALLENGOLD/BlenderUniverse) are released under CC BY 4.0.
